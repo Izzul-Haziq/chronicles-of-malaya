@@ -11,7 +11,9 @@ config_version=5
 [application]
 
 config/name="Chronicles of Malaya"
+run/main_scene="uid://c6843jtrq610l"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
