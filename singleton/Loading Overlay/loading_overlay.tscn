@@ -43,7 +43,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [node name="Loading Overlay" type="CanvasLayer" unique_id=1589726092]
@@ -79,4 +79,4 @@ grow_vertical = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/Throbber Node" unique_id=375640636]
 scale = Vector2(1.75, 1.75)
 sprite_frames = SubResource("SpriteFrames_x3qhv")
-frame_progress = 0.4018082
+frame_progress = 0.3599943
