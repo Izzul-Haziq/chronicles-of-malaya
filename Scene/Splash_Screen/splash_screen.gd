@@ -7,5 +7,5 @@ func _ready() -> void:
 	animation_player.play("Splash")
 
 func Splash_finished(_anim_name : String) -> void:
-	SceneTransition.change_scene_to_packed(Global.TEST_SCENE)
+	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 	#get_tree().change_scene_to_file("res://Scene/test_scene.tscn") #temporary
