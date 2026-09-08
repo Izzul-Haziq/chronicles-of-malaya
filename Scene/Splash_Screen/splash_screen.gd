@@ -7,5 +7,8 @@ func _ready() -> void:
 	animation_player.play("Splash")
 
 func Splash_finished(_anim_name : String) -> void:
-	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
+	if !FirebaseManager.UserData:
+		SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
+	else:
+		SceneTransition.change_scene_to_packed(Global.MAIN_MENU)
 	#get_tree().change_scene_to_file("res://Scene/test_scene.tscn") #temporary
