@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://kmc6uuhcwjpf"]
+
+[ext_resource type="Script" uid="uid://cncympmjapkja" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.gd" id="1_fqp7c"]
+
+[node name="LogIn Panel" type="Panel" unique_id=1165357245]
+custom_minimum_size = Vector2(444, 300)
+anchors_preset = -1
+anchor_left = 0.153125
+anchor_top = 0.083333336
+anchor_right = 0.846875
+anchor_bottom = 0.9166667
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fqp7c")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=259181253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 23
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 23
+
+[node name="VContainer" type="VBoxContainer" parent="MarginContainer" unique_id=685055218]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="LabelSignup" type="Label" parent="MarginContainer/VContainer" unique_id=639600778]
+layout_mode = 2
+text = "Log in"
+
+[node name="EmailLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=386210929]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+placeholder_text = "Email"
+
+[node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=989430429]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+placeholder_text = "Password"
+
+[node name="LogInButton" type="Button" parent="MarginContainer/VContainer" unique_id=984145126]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+text = "Log in"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VContainer" unique_id=283673107]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/VContainer/LogInButton" to="." method="_on_log_in_button_pressed"]
