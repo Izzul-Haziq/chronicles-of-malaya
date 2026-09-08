@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://o5oi0a1npxks"]
+
+[ext_resource type="Script" uid="uid://bhqx8xbn7iudg" path="res://Scene/Auth Menu/auth_menu.gd" id="1_qmgoq"]
+[ext_resource type="PackedScene" uid="uid://cx27a5dk841u3" path="res://Scene/Auth Menu/SignUp Panel/sign_up_panel.tscn" id="2_em785"]
+[ext_resource type="PackedScene" uid="uid://kmc6uuhcwjpf" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.tscn" id="3_r4728"]
+
+[node name="Auth Menu" type="Control" unique_id=1848538986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qmgoq")
+
+[node name="Main Panel" type="Panel" parent="." unique_id=297795807]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2546875
+anchor_top = 0.041666668
+anchor_right = 0.7453125
+anchor_bottom = 0.9583333
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Main Panel" unique_id=1143766455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Vbox" type="VBoxContainer" parent="Main Panel/MarginContainer" unique_id=1693940639]
+layout_mode = 2
+theme_override_constants/separation = 75
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Sign Up Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1678925161]
+layout_mode = 2
+text = "Sign up"
+
+[node name="Log In Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1218622412]
+layout_mode = 2
+text = "Log In"
+
+[node name="SignUp Panel" parent="." unique_id=1165357245 instance=ExtResource("2_em785")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -167.0
+offset_right = 222.0
+offset_bottom = 167.0
+
+[node name="LogIn Panel" parent="." unique_id=798030693 instance=ExtResource("3_r4728")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -150.0
+offset_right = 222.0
+offset_bottom = 150.0
+
+[node name="Back Button" type="Button" parent="." unique_id=201808442]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 45.0
+grow_vertical = 0
+text = "Back"
+
+[node name="Button" type="Button" parent="." unique_id=759360360]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Logout"
+
+[connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Sign Up Button" to="." method="_on_sign_up_button_pressed"]
+[connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Log In Button" to="." method="_on_log_in_button_pressed"]
+[connection signal="pressed" from="Back Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
