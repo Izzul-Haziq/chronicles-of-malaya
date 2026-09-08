@@ -22,6 +22,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 Firebase="*uid://cvb26atjckwlq"
 Global="*uid://dmnthoe4m8y74"
 SceneTransition="*uid://dgadg82c83fsd"
+LoadingOverlay="*uid://dcam6j2h440qe"
 
 [display]
 

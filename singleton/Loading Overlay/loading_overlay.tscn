@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dcam6j2h440qe"]
+
+[ext_resource type="Script" uid="uid://b2b8sbqftxy0m" path="res://singleton/Loading Overlay/loading_overlay.gd" id="1_cwc4q"]
+[ext_resource type="Texture2D" uid="uid://dql6i1s64xysr" path="res://src/Pixel UI pack 3/03.png" id="1_fl0ti"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwc4q"]
+atlas = ExtResource("1_fl0ti")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52el4"]
+atlas = ExtResource("1_fl0ti")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_600e7"]
+atlas = ExtResource("1_fl0ti")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xv5yh"]
+atlas = ExtResource("1_fl0ti")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc5ut"]
+atlas = ExtResource("1_fl0ti")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3qhv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwc4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52el4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_600e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xv5yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc5ut")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Loading Overlay" type="CanvasLayer" unique_id=1589726092]
+script = ExtResource("1_cwc4q")
+
+[node name="Control" type="Control" parent="." unique_id=606329701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1786087806]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.42745098)
+
+[node name="Throbber Node" type="Control" parent="Control" unique_id=1651919377]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/Throbber Node" unique_id=375640636]
+scale = Vector2(1.75, 1.75)
+sprite_frames = SubResource("SpriteFrames_x3qhv")
+frame_progress = 0.4018082
