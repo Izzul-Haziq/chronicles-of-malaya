@@ -1,8 +1,8 @@
 extends Node
 
-const TEST_SCENE = preload("uid://ct3rpuc63it2x")
-const AUTH_MENU = preload("uid://o5oi0a1npxks")
-const MAIN_MENU = preload("uid://c60voppny3tta")
+var TEST_SCENE = load("uid://ct3rpuc63it2x")
+var AUTH_MENU = load("uid://o5oi0a1npxks")
+var MAIN_MENU = load("uid://c60voppny3tta")
 var CHAPTER_SELECT = load("uid://7ttx2g8octq1")
 
 func disable_UI(UI, isdisable : bool):
