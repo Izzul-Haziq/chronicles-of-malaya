@@ -1,14 +1,14 @@
 extends Panel
 
+signal auth_finished
 
 func _ready():
-	if !Firebase.Auth.check_auth_file():
-		Firebase.Auth.login_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.login_failed.connect(on_login_failed)
 
 func on_login_succeeded(auth):
 	Firebase.Auth.save_auth(auth)
-	#TransationMenu.change_scene_to_file("res://Menu/Main_Menu/main_menu.tscn")
+	
+	auth_finished.emit()
 
 
 func on_login_failed(error_code, message):

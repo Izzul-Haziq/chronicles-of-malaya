@@ -1,6 +1,8 @@
 extends Panel
 @onready var teacher_check_box: CheckBox = %TeacherCheckBox
 
+signal auth_finished
+
 func _ready() -> void:
 	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
 	Firebase.Auth.signup_failed.connect(on_signup_failed)
@@ -45,6 +47,8 @@ func on_signup_succeeded(auths) -> void:
 		await collection.commit(new_user_doc)
 		FirebaseManager.SignUp_Data.emit()
 		LoadingOverlay.Authenticationing.emit(false)
+		
+		auth_finished.emit()
 
 
 func on_signup_failed(error_code, message) -> void:
