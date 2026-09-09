@@ -2,9 +2,19 @@
 
 [ext_resource type="Script" uid="uid://ca77m5ldvbvjx" path="res://Scene/Main_Menu/main_menu.gd" id="1_nl8lf"]
 [ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="1_oj4b3"]
+[ext_resource type="Shader" uid="uid://cckfoyivx80yx" path="res://Scene/Main_Menu/Blur.gdshader" id="2_2qgh5"]
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_hqf77"]
 [ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3qhv"]
+shader = ExtResource("2_2qgh5")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 1.0
+shader_parameter/darkness = 0.8
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 0.2
+shader_parameter/fade_intensity = 2.0
 
 [node name="Main Menu" type="Control" unique_id=1349730665]
 layout_mode = 3
@@ -14,6 +24,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nl8lf")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=329711038]
+material = SubResource("ShaderMaterial_x3qhv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MainView" type="Control" parent="." unique_id=488011082]
 layout_mode = 1
@@ -69,14 +88,15 @@ text = "Exit"
 [node name="LogoutButton" type="Button" parent="MainView" unique_id=1832128050]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.8015625
-anchor_top = 0.8138889
-anchor_right = 0.94375
-anchor_bottom = 0.9
+anchor_left = 0.828125
+anchor_top = 0.8611111
+anchor_right = 0.9703125
+anchor_bottom = 0.94722223
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2_hqf77")
 text = "Log out"
+metadata/_edit_use_anchors_ = true
 
 [node name="StartMenu" type="Control" parent="." unique_id=1042006688]
 unique_name_in_owner = true
@@ -120,7 +140,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 text = "RPG"
 
-[node name="RPG2" type="Button" parent="StartMenu/MarginContainer/HBoxContainer" unique_id=1113803084]
+[node name="Quiz" type="Button" parent="StartMenu/MarginContainer/HBoxContainer" unique_id=1113803084]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 text = "Quiz"
@@ -142,4 +162,5 @@ flat = true
 [connection signal="pressed" from="MainView/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="MainView/LogoutButton" to="." method="_on_logout_button_pressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/HBoxContainer/RPG" to="StartMenu" method="_on_rpg_pressed"]
 [connection signal="pressed" from="StartMenu/Back" to="StartMenu" method="_on_back_pressed"]
