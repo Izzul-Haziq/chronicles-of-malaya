@@ -2,6 +2,7 @@ extends Node
 
 const TEST_SCENE = preload("uid://ct3rpuc63it2x")
 const AUTH_MENU = preload("uid://o5oi0a1npxks")
+const MAIN_MENU = preload("uid://c60voppny3tta")
 
 func disable_UI(UI, isdisable : bool):
 	if UI is Control:
@@ -15,3 +16,6 @@ func disable_UI(UI, isdisable : bool):
 				node.editable = !isdisable
 			elif node is Button:
 				node.disabled = isdisable
+
+func close_app(): ## For safety measure incase need to safe data
+	get_tree().quit()

@@ -5,6 +5,17 @@ extends Control
 @onready var log_in_panel: Panel = $"LogIn Panel"
 @onready var back_button: Button = $"Back Button"
 
+func _ready() -> void:
+	sign_up_panel.auth_finished.connect(change_scene)
+	log_in_panel.auth_finished.connect(change_scene)
+	
+	if Firebase.Auth.check_auth_file():
+		change_scene()
+	else:
+		Firebase.Auth.login_succeeded.connect(log_in_panel.on_login_succeeded)
+
+func change_scene() -> void:
+	SceneTransition.change_scene_to_packed(Global.MAIN_MENU)
 
 func _on_sign_up_button_pressed() -> void:
 	main_panel.hide()

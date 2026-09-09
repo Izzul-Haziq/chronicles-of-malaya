@@ -42,4 +42,4 @@ func logout_account():
 	Firebase.Auth.logout()
 	UserData.clear()
 	print("Logged out and userdata wipped")
-	#TransationMenu.change_scene_to_file("res://Authentication/Auth_Menu/auth_menu.tscn", 2)
+	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
