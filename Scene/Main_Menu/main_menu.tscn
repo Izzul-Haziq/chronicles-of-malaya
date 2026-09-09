@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://c60voppny3tta"]
+
+[ext_resource type="Script" uid="uid://ca77m5ldvbvjx" path="res://Scene/Main_Menu/main_menu.gd" id="1_nl8lf"]
+[ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="1_oj4b3"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_hqf77"]
+[ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
+[ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
+
+[node name="Main Menu" type="Control" unique_id=1349730665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nl8lf")
+
+[node name="MainView" type="Control" parent="." unique_id=488011082]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainView" unique_id=256582449]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -252.0
+offset_top = -35.0
+offset_right = 26.384644
+offset_bottom = 119.0
+grow_horizontal = 0
+texture = ExtResource("1_oj4b3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainView" unique_id=2144100662]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0453125
+anchor_right = 0.2609375
+anchor_bottom = 1.0027778
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="Button" parent="MainView/VBoxContainer" unique_id=754788075]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("2_hqf77")
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="MainView/VBoxContainer" unique_id=624883314]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("2_hqf77")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="MainView/VBoxContainer" unique_id=1939535198]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("2_hqf77")
+text = "Exit"
+
+[node name="LogoutButton" type="Button" parent="MainView" unique_id=1832128050]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8015625
+anchor_top = 0.8138889
+anchor_right = 0.94375
+anchor_bottom = 0.9
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_hqf77")
+text = "Log out"
+
+[node name="StartMenu" type="Control" parent="." unique_id=1042006688]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_2qgh5")
+
+[node name="bg" type="ColorRect" parent="StartMenu" unique_id=321992870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="MarginContainer" type="MarginContainer" parent="StartMenu" unique_id=1858869078]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StartMenu/MarginContainer" unique_id=446667566]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="RPG" type="Button" parent="StartMenu/MarginContainer/HBoxContainer" unique_id=509840132]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "RPG"
+
+[node name="RPG2" type="Button" parent="StartMenu/MarginContainer/HBoxContainer" unique_id=1113803084]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Quiz"
+
+[node name="Back" type="Button" parent="StartMenu" unique_id=1164253908]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -82.0
+offset_right = 82.0
+offset_bottom = -10.0
+grow_vertical = 0
+icon = ExtResource("5_xo8jb")
+flat = true
+
+[connection signal="pressed" from="MainView/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MainView/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MainView/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="MainView/LogoutButton" to="." method="_on_logout_button_pressed"]
+[connection signal="pressed" from="StartMenu/Back" to="StartMenu" method="_on_back_pressed"]
