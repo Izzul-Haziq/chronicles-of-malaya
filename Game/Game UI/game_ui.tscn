@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://cumc5iy2pns5o"]
+
+[ext_resource type="Script" uid="uid://cyt753picf8dl" path="res://Game/Game UI/game_ui.gd" id="1_lnxu2"]
+[ext_resource type="Texture2D" uid="uid://bkn5iyj20qvun" path="res://src/Local/UI/menu button.png" id="2_b3ilk"]
+[ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="3_y4pax"]
+[ext_resource type="Script" uid="uid://dpt2t0k6ydwxr" path="res://Game/Game UI/menu.gd" id="4_b3ilk"]
+[ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="5_y4pax"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x3qhv"]
+texture = ExtResource("2_b3ilk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d5k2i"]
+texture = ExtResource("2_b3ilk")
+modulate_color = Color(0.5609549, 0.5609549, 0.5609549, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17kgg"]
+texture = ExtResource("2_b3ilk")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l8rjg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x3qhv"]
+font = ExtResource("3_y4pax")
+font_size = 9
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4pax"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5k2i"]
+bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17kgg"]
+bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux6vc"]
+bg_color = Color(0.7445374, 0.5516989, 0.18968612, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvjv5"]
+bg_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_nhn57"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 2
+Button/fonts/font = ExtResource("3_y4pax")
+Button/styles/focus = SubResource("StyleBoxEmpty_y4pax")
+Button/styles/hover = SubResource("StyleBoxFlat_d5k2i")
+Button/styles/normal = SubResource("StyleBoxFlat_17kgg")
+Button/styles/pressed = SubResource("StyleBoxFlat_ux6vc")
+Label/constants/outline_size = 2
+Label/fonts/font = ExtResource("3_y4pax")
+Panel/styles/panel = SubResource("StyleBoxFlat_rvjv5")
+
+[node name="Game UI" type="CanvasLayer" unique_id=747073086]
+script = ExtResource("1_lnxu2")
+
+[node name="Control" type="Control" parent="." unique_id=944394364]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=1399851145]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1265625
+anchor_top = 0.67777777
+anchor_right = 0.1890625
+anchor_bottom = 0.7888889
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+metadata/_edit_use_anchors_ = true
+
+[node name="MenuButton" type="Button" parent="Control" unique_id=1163844932]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.91875
+anchor_right = 0.95
+anchor_bottom = 0.07777778
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_x3qhv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d5k2i")
+theme_override_styles/hover = SubResource("StyleBoxTexture_17kgg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l8rjg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Control/MenuButton" unique_id=1483124713]
+layout_mode = 0
+anchor_left = -1.55
+anchor_top = 0.21428572
+anchor_right = -0.25
+anchor_bottom = 0.5714286
+text = "Menu"
+label_settings = SubResource("LabelSettings_x3qhv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" type="Control" parent="." unique_id=1861388456]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_nhn57")
+script = ExtResource("4_b3ilk")
+
+[node name="ColorRect" type="ColorRect" parent="Menu" unique_id=1580817229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58431375)
+
+[node name="Panel" type="Panel" parent="Menu" unique_id=1679072848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2921875
+anchor_top = 0.072222225
+anchor_right = 0.7078125
+anchor_bottom = 0.92777777
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/Panel" unique_id=164818870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Panel/MarginContainer" unique_id=692105197]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=244166140]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=7411924]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="MainMenuButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1397753256]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Back to 
+Main Menu"
+
+[node name="Settings" parent="Menu" unique_id=261381751 instance=ExtResource("5_y4pax")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Control/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/ResumeButton" to="Menu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/SettingsButton" to="Menu" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/MainMenuButton" to="Menu" method="_on_main_menu_button_pressed"]
