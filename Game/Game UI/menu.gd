@@ -6,11 +6,6 @@ func _ready() -> void:
 	hide()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_resume_button_pressed() -> void:
 	hide()
 
