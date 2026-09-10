@@ -1,8 +1,61 @@
 [gd_scene format=3 uid="uid://o5oi0a1npxks"]
 
+[ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="1_342ke"]
 [ext_resource type="Script" uid="uid://bhqx8xbn7iudg" path="res://Scene/Auth Menu/auth_menu.gd" id="1_qmgoq"]
 [ext_resource type="PackedScene" uid="uid://cx27a5dk841u3" path="res://Scene/Auth Menu/SignUp Panel/sign_up_panel.tscn" id="2_em785"]
 [ext_resource type="PackedScene" uid="uid://kmc6uuhcwjpf" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.tscn" id="3_r4728"]
+[ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_em785"]
+[ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="6_gg23k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hw5v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg23k"]
+bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utf2i"]
+bg_color = Color(0.7445374, 0.5516989, 0.18968612, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_342ke"]
+bg_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_r4728"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 2
+Button/fonts/font = ExtResource("1_342ke")
+Button/styles/focus = SubResource("StyleBoxEmpty_1hw5v")
+Button/styles/hover = SubResource("StyleBoxFlat_gg23k")
+Button/styles/normal = SubResource("StyleBoxFlat_gg23k")
+Button/styles/pressed = SubResource("StyleBoxFlat_utf2i")
+Label/constants/outline_size = 2
+Label/fonts/font = ExtResource("1_342ke")
+Panel/styles/panel = SubResource("StyleBoxFlat_342ke")
 
 [node name="Auth Menu" type="Control" unique_id=1848538986]
 layout_mode = 3
@@ -11,6 +64,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_r4728")
 script = ExtResource("1_qmgoq")
 
 [node name="Main Panel" type="Panel" parent="." unique_id=297795807]
@@ -43,10 +97,12 @@ alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Sign Up Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1678925161]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Sign up"
 
 [node name="Log In Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1218622412]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Log In"
 
@@ -77,14 +133,24 @@ offset_right = 222.0
 offset_bottom = 150.0
 
 [node name="Back Button" type="Button" parent="." unique_id=201808442]
+visible = false
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -31.0
-offset_right = 45.0
+anchors_preset = -1
+anchor_left = 0.00625
+anchor_top = 0.8388889
+anchor_right = 0.1265625
+anchor_bottom = 0.925
 grow_vertical = 0
 text = "Back"
+icon = ExtResource("4_em785")
+flat = true
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="LogoGameV2" type="Sprite2D" parent="." unique_id=1431092646]
+visible = false
+position = Vector2(649, 335)
+texture = ExtResource("6_gg23k")
 
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Sign Up Button" to="." method="_on_sign_up_button_pressed"]
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Log In Button" to="." method="_on_log_in_button_pressed"]

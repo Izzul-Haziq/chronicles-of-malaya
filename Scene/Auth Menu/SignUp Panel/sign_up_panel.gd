@@ -62,6 +62,7 @@ func on_signup_failed(error_code, message) -> void:
 func _on_signup_button_pressed() -> void:
 	var email = %EmailLineEdit.text
 	var password = %PasswordLineEdit.text
+	%StatusLabel.text = ""
 	Firebase.Auth.signup_with_email_and_password(email, password)
 	LoadingOverlay.Authenticationing.emit(true)
 	Global.disable_UI([%UsernameLineEdit, %EmailLineEdit, %PasswordLineEdit, %SignupButton], true)
