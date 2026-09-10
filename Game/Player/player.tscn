@@ -17,3 +17,5 @@ offset = Vector2(0, -32)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081473236]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_x3qhv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=355406946]
