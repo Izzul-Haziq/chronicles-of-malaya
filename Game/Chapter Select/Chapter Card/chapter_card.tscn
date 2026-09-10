@@ -31,6 +31,7 @@ anchor_right = 0.3125
 anchor_bottom = 0.6944444
 offset_right = -160.0
 offset_bottom = -209.99998
+mouse_filter = 1
 script = ExtResource("1_43wdk")
 Chapter_name = "Chapter"
 is_unavailable = false
