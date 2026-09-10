@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bva2g8sqcpq2i"]
+
+[ext_resource type="PackedScene" uid="uid://c5bixq1p7fkqk" path="res://Game/Player/player.tscn" id="1_avmky"]
+
+[sub_resource type="TileSet" id="TileSet_x3qhv"]
+tile_size = Vector2i(32, 32)
+
+[node name="Chapter 1 Map" type="Node2D" unique_id=1830826156]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=93424730]
+tile_set = SubResource("TileSet_x3qhv")
+
+[node name="Player" parent="." unique_id=1423001084 instance=ExtResource("1_avmky")]
