@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_hqf77"]
 [ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
+[ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="7_xo8jb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x3qhv"]
 shader = ExtResource("2_2qgh5")
@@ -157,6 +158,11 @@ offset_bottom = -10.0
 grow_vertical = 0
 icon = ExtResource("5_xo8jb")
 flat = true
+
+[node name="Settings" parent="." unique_id=261381751 instance=ExtResource("7_xo8jb")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="MainView/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
