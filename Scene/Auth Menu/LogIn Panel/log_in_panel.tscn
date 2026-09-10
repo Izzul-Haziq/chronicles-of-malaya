@@ -48,6 +48,7 @@ placeholder_text = "Password"
 
 [node name="LogInButton" type="Button" parent="MarginContainer/VContainer" unique_id=984145126]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 10
 text = "Log in"

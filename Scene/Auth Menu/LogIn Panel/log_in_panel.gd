@@ -21,5 +21,6 @@ func on_login_failed(error_code, message):
 func _on_log_in_button_pressed():
 	var email = %EmailLineEdit.text
 	var password = %PasswordLineEdit.text
+	%StatusLabel.text = ""
 	Firebase.Auth.login_with_email_and_password(email, password)
 	Global.disable_UI([%EmailLineEdit, %PasswordLineEdit, %LogInButton], true)
