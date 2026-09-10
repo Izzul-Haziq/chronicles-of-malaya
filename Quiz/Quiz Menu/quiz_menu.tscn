@@ -96,7 +96,7 @@ theme_override_constants/separation = 15
 [node name="TitleLabel" type="Label" parent="MarginContainer/Vbox" unique_id=219689102]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Quiz"
+text = "Chapter's Quiz"
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Vbox" unique_id=276077480]
@@ -109,18 +109,22 @@ layout_mode = 2
 [node name="Quiz Card" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=749115647 instance=ExtResource("2_bb013")]
 layout_mode = 2
 Quiz_name = "Chapter 1 Quiz"
+is_locked = true
 
 [node name="Quiz Card2" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=110611508 instance=ExtResource("2_bb013")]
 layout_mode = 2
 Quiz_name = "Chapter 2 Quiz"
+is_locked = true
 
 [node name="Quiz Card3" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=1772917841 instance=ExtResource("2_bb013")]
 layout_mode = 2
 Quiz_name = "Chapter 3 Quiz"
+is_locked = true
 
 [node name="Quiz Card4" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=224085516 instance=ExtResource("2_bb013")]
 layout_mode = 2
 Quiz_name = "Chapter 4 Quiz"
+is_locked = true
 
 [node name="BackButton" type="Button" parent="." unique_id=1174876003]
 layout_mode = 1
