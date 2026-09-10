@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b3vq5ld2qhvqp" path="res://Game/Chapter Select/Chapter Card/chapter_card.tscn" id="1_16daw"]
 [ext_resource type="Script" uid="uid://dpvph6pxc3v0r" path="res://Game/Chapter Select/chapter_select.gd" id="1_ij2bu"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="2_hdvin"]
+[ext_resource type="PackedScene" uid="uid://bva2g8sqcpq2i" path="res://Game/Chapter_Scene/Chapter 1/chapter_1_map.tscn" id="3_41o4l"]
 
 [node name="ChapterSelect" type="Control" unique_id=1351415803]
 layout_mode = 3
@@ -37,6 +38,7 @@ theme_override_constants/separation = 30
 [node name="ChapterCard" parent="ScrollContainer/HBoxContainer" unique_id=710949093 instance=ExtResource("1_16daw")]
 layout_mode = 2
 Chapter_name = "Chapter 1: Warisan Negara  Bangsa"
+Chapter_Scene = ExtResource("3_41o4l")
 
 [node name="ChapterCard2" parent="ScrollContainer/HBoxContainer" unique_id=1665892204 instance=ExtResource("1_16daw")]
 layout_mode = 2
