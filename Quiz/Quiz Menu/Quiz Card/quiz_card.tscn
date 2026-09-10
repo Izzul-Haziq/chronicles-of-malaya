@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bbd3cirsf6oie"]
+
+[ext_resource type="Script" uid="uid://2bkyy0g4fsrr" path="res://Quiz/Quiz Menu/Quiz Card/quiz_card.gd" id="1_1fdlf"]
+[ext_resource type="Texture2D" uid="uid://ccg0uwa2um42f" path="res://Quiz/Quiz Menu/Quiz Card/Quiz card.png" id="2_olv7l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pe0rn"]
+texture = ExtResource("2_olv7l")
+
+[sub_resource type="Theme" id="Theme_l8rjg"]
+Panel/styles/panel = SubResource("StyleBoxTexture_pe0rn")
+
+[node name="Quiz Card" type="Control" unique_id=749115647]
+custom_minimum_size = Vector2(440, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1fdlf")
+Quiz_name = "Title"
+
+[node name="Panel" type="Panel" parent="." unique_id=1147131464]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_l8rjg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=318647624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=14869573]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1741643565]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=250324767]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+
+[node name="ProgressLabel" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=29693213]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 8
+text = "Progress"
+
+[node name="Enter" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=725109264]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "Enter"

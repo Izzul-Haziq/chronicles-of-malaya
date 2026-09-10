@@ -9,3 +9,8 @@ func _on_back_pressed() -> void:
 
 func _on_rpg_pressed() -> void:
 	SceneTransition.change_scene_to_packed(Global.CHAPTER_SELECT)
+
+
+func _on_quiz_pressed() -> void:
+	SceneTransition.change_scene_to_packed(Global.QUIZ_MENU, 2.0)
+	

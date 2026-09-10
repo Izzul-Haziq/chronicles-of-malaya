@@ -4,6 +4,7 @@ var TEST_SCENE = load("uid://ct3rpuc63it2x")
 var AUTH_MENU = load("uid://o5oi0a1npxks")
 var MAIN_MENU = load("uid://c60voppny3tta")
 var CHAPTER_SELECT = load("uid://7ttx2g8octq1")
+var QUIZ_MENU = load("uid://csrkilu7mcpx2")
 
 func disable_UI(UI, isdisable : bool):
 	if UI is Control:
