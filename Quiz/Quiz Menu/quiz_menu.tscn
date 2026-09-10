@@ -120,7 +120,7 @@ Quiz_name = "Chapter 3 Quiz"
 
 [node name="Quiz Card4" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=224085516 instance=ExtResource("2_bb013")]
 layout_mode = 2
-Quiz_name = "Chapter 5 Quiz"
+Quiz_name = "Chapter 4 Quiz"
 
 [node name="BackButton" type="Button" parent="." unique_id=1174876003]
 layout_mode = 1
