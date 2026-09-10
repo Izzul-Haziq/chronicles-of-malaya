@@ -12,5 +12,5 @@ func _on_rpg_pressed() -> void:
 
 
 func _on_quiz_pressed() -> void:
-	SceneTransition.change_scene_to_packed(Global.QUIZ_MENU, 2.0)
+	SceneTransition.change_scene_to_packed(Global.QUIZ_MAIN, 2.0)
 	
