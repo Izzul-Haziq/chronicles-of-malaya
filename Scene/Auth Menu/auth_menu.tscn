@@ -86,20 +86,6 @@ offset_right = 45.0
 grow_vertical = 0
 text = "Back"
 
-[node name="Button" type="Button" parent="." unique_id=759360360]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -62.0
-offset_top = -31.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Logout"
-
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Sign Up Button" to="." method="_on_sign_up_button_pressed"]
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Log In Button" to="." method="_on_log_in_button_pressed"]
 [connection signal="pressed" from="Back Button" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
