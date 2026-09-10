@@ -29,15 +29,9 @@ func _on_log_in_button_pressed() -> void:
 	back_button.show()
 
 
-
 func _on_back_button_pressed() -> void:
 	log_in_panel.hide()
 	sign_up_panel.hide()
 	back_button.hide()
 	main_panel.show()
-	pass # Replace with function body.
-
-
-func _on_button_pressed() -> void:
-	FirebaseManager.logout_account()
 	pass # Replace with function body.

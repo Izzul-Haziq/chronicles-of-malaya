@@ -14,7 +14,7 @@ func on_login_succeeded(auth):
 func on_login_failed(error_code, message):
 	print(error_code)
 	print(message)
-	%StateLabel.text = message
+	%StatusLabel.text = message
 	Global.disable_UI([%EmailLineEdit, %PasswordLineEdit, %LogInButton], false)
 
 
