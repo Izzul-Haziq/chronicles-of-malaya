@@ -20,7 +20,6 @@ offset_bottom = 40.0
 mouse_filter = 1
 script = ExtResource("1_1fdlf")
 Quiz_name = "Title"
-is_locked = null
 
 [node name="Panel" type="Panel" parent="." unique_id=1147131464]
 layout_mode = 1
@@ -74,6 +73,7 @@ theme_override_font_sizes/font_size = 14
 text = "Enter"
 
 [node name="Lock" type="Control" parent="." unique_id=37965088]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
