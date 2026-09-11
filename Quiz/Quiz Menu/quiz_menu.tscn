@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="1_gf0bt"]
 [ext_resource type="PackedScene" uid="uid://bbd3cirsf6oie" path="res://Quiz/Quiz Menu/Quiz Card/quiz_card.tscn" id="2_bb013"]
 [ext_resource type="Script" uid="uid://dtqh6iw0jw7et" path="res://Quiz/Quiz Menu/quiz_menu.gd" id="2_j2rpt"]
+[ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_mjaof"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_mjaof"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb013"]
@@ -76,6 +77,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_vvo3e")
 script = ExtResource("2_j2rpt")
+
+[node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("3_mjaof")]
+layout_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=559052359]
 layout_mode = 1

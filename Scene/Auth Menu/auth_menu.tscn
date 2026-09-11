@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="1_342ke"]
 [ext_resource type="Script" uid="uid://bhqx8xbn7iudg" path="res://Scene/Auth Menu/auth_menu.gd" id="1_qmgoq"]
 [ext_resource type="PackedScene" uid="uid://cx27a5dk841u3" path="res://Scene/Auth Menu/SignUp Panel/sign_up_panel.tscn" id="2_em785"]
+[ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_gg23k"]
 [ext_resource type="PackedScene" uid="uid://kmc6uuhcwjpf" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.tscn" id="3_r4728"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_em785"]
 [ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="6_gg23k"]
@@ -66,6 +67,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_r4728")
 script = ExtResource("1_qmgoq")
+
+[node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("3_gg23k")]
+layout_mode = 1
 
 [node name="Main Panel" type="Panel" parent="." unique_id=297795807]
 layout_mode = 1

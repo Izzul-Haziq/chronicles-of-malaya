@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://nlalrrslqkoy"]
+
+[ext_resource type="Texture2D" uid="uid://bo7p6dghg6cqn" path="res://src/Local/Art/FYP_GAME_BACKGROUND.png" id="1_alxto"]
+[ext_resource type="Shader" uid="uid://cckfoyivx80yx" path="res://Scene/Main_Menu/Blur.gdshader" id="2_7efwd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qe5je"]
+shader = ExtResource("2_7efwd")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 1.5000000712500001
+shader_parameter/darkness = 0.398000018905
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 1.0
+shader_parameter/fade_intensity = 2.0
+
+[node name="BlurBG" type="Control" unique_id=1037318395]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ArtBG" type="TextureRect" parent="." unique_id=542324036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.936737
+offset_right = 3.9367676
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_alxto")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Blur" type="ColorRect" parent="." unique_id=1701833262]
+material = SubResource("ShaderMaterial_qe5je")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
