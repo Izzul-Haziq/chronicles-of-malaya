@@ -20,5 +20,6 @@ func disable_UI(UI, isdisable : bool):
 			elif node is Button:
 				node.disabled = isdisable
 
-func close_app(): ## For safety measure incase need to safe data
+func close_app(): ##TODO For safety measure incase need to safe data
+	await SceneTransition.fade_out()
 	get_tree().quit()
