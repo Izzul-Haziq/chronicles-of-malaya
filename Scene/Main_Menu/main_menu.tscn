@@ -251,6 +251,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
+[node name="Username" type="Label" parent="." unique_id=249434254]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Username"
+
 [connection signal="pressed" from="MainView/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

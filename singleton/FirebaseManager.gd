@@ -36,6 +36,7 @@ func pull_userdata(_Auths = "null"):
 			print("No User found")
 	print(UserData)
 	Data_Updated.emit()
+	parse_data(UserData)
 	LoadingOverlay.FetchingSending_data.emit(false)
 
 func logout_account():
@@ -43,3 +44,20 @@ func logout_account():
 	UserData.clear()
 	print("Logged out and userdata wipped")
 	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
+
+#############################################################
+################## UserData #################################
+#############################################################
+
+var Role : int # 0 = Student, 1 = Teacher, 2 = Abnormal
+var Username : String
+var Email : String
+var Register_Time : Dictionary[String,int]
+
+func parse_data(user_data : Dictionary) -> void:
+	Role = user_data["Role"]
+	Username = user_data["Username"]
+	Email = user_data["Email"]
+	Register_Time.merge(user_data["Register_Timestamp"]) 
+
+##TODO add func called frequently to check new quiz result
