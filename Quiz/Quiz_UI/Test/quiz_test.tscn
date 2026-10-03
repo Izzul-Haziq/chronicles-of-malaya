@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dlqisbfgjajuv"]
+
+[ext_resource type="Script" uid="uid://be8blt8nu54tp" path="res://Quiz/Quiz_UI/Test/quiz_test.gd" id="1_mgsy2"]
+
+[node name="Quiz Test" type="Control" unique_id=6620166]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mgsy2")

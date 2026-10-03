@@ -96,9 +96,16 @@ theme_override_constants/margin_bottom = 25
 
 [node name="Vbox" type="VBoxContainer" parent="Main Panel/MarginContainer" unique_id=1693940639]
 layout_mode = 2
-theme_override_constants/separation = 75
+theme_override_constants/separation = 45
 alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Main Panel/MarginContainer/Vbox" unique_id=825685776]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Authentication"
+horizontal_alignment = 1
 
 [node name="Sign Up Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1678925161]
 custom_minimum_size = Vector2(0, 35)
