@@ -30,7 +30,7 @@ func update_icon(toggle: bool) -> void:
 	if question_type == "single":
 		icon_label.text = "○" if !toggle else "⦿"
 	elif question_type == "multiple":
-		icon_label.text = "☐" if !toggle else "☑"
+		icon_label.text = "☐" if !toggle else "\u2611"
 	else:
 		icon_label.text = "-"
 
