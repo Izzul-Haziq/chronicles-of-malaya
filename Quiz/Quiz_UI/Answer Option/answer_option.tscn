@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://btnbdbwfwl7ap"]
+
+[ext_resource type="Script" uid="uid://bifa2uulknn6t" path="res://Quiz/Quiz_UI/Answer Option/answer_option.gd" id="1_88fly"]
+
+[node name="Answer Option" type="PanelContainer" unique_id=1077688946]
+custom_minimum_size = Vector2(480, 45)
+anchors_preset = -1
+anchor_right = 0.75
+anchor_bottom = 0.125
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 1
+script = ExtResource("1_88fly")
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1483085667]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1945663167]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1506793549]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1220700998]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+text = "○"
+vertical_alignment = 1
+
+[node name="AnswerText" type="Label" parent="MarginContainer/HBoxContainer" unique_id=201904551]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(376, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 11
+text = "Option 1 Lorem ipsum dolor sit amet, consect"
+vertical_alignment = 1
+autowrap_mode = 3

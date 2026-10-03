@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bk2b5dcjwvcd4"]
+
+[ext_resource type="Script" uid="uid://cdm7jbbxfavm2" path="res://Quiz/Quiz_UI/Question_Card/question_card.gd" id="1_0sco3"]
+
+[node name="Question Card" type="PanelContainer" unique_id=1348991322]
+custom_minimum_size = Vector2(500, 300)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -120.0
+offset_right = 250.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0sco3")
+question_type = "single"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=593423610]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=1403939978]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=1146521196]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Question Header" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1710690780]
+layout_mode = 2
+
+[node name="Qnumber" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Question Header" unique_id=1537083199]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Question 1"
+
+[node name="hearderSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1398864056]
+layout_mode = 2
+
+[node name="ImageContainer" type="CenterContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=562269776]
+layout_mode = 2
+
+[node name="ImageDiagram" type="TextureRect" parent="MarginContainer/ScrollContainer/VBoxContainer/ImageContainer" unique_id=1346959429]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuestionText" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=376843170]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ad quis mollit quos animi deleniti beatae nemo. Elit amet ipsum voluptas illo. Aliquip architecto reprehenderit adipisci aliquip eos blanditiis magnam.
+Nisi ratione modi aliquip eiusmod sit veniam fugit. Amet nulla mollit deleniti magna reprehenderit aute adipisci. Consectetur fugit eiusmod quia odio iusto pariatur atque dignissimos architecto sequi eius aspernatur. "
+autowrap_mode = 3
+
+[node name="QuestionSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=57208517]
+layout_mode = 2
+
+[node name="AnswerContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=2057290508]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
