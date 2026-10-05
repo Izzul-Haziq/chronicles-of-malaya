@@ -25,6 +25,7 @@ Global="*uid://dmnthoe4m8y74"
 FirebaseManager="*uid://cxvc3cqbmye7h"
 SceneTransition="*uid://dgadg82c83fsd"
 LoadingOverlay="*uid://dcam6j2h440qe"
+QuizManager="*uid://h4bw5sii78o4"
 
 [display]
 
