@@ -34,6 +34,5 @@ func update_icon(toggle: bool) -> void:
 	else:
 		icon_label.text = "-"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func is_selected() -> bool:
+	return button.button_pressed

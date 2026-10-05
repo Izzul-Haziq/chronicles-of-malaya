@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bi357ay4m8ue"]
+
+[ext_resource type="Script" uid="uid://dic8e1o0p56ra" path="res://Quiz/Quiz_UI/Quiz Game/quiz_game.gd" id="1_g3iyl"]
+[ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="2_3heqh"]
+
+[node name="Quiz Game" type="Control" unique_id=744956168]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g3iyl")
+
+[node name="Card_Track" parent="." unique_id=1267061194 instance=ExtResource("2_3heqh")]
+layout_mode = 1
