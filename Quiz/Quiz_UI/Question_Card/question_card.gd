@@ -1,7 +1,7 @@
 extends PanelContainer
 class_name questions_card
 
-var question_ID : String
+#var question_ID : String
 
 @export_enum("single", "multiple") var question_type : String
 
@@ -14,17 +14,17 @@ var image_url : String
 
 var options : Array #id ,text
 
-var explanation : String
+var explanation : String = ""
 
-func setup(ID: String,question_dict : Dictionary):
-	question_ID = ID
-	question_type = question_dict["type"]
+func setup(question_dict : Dictionary):
+	#question_ID = ID
+	question_type = question_dict["type"] #
 	question_number = question_dict["order"]
 	points = question_dict["points"]
 	correct_option_id = question_dict["correct_option_id"]
 	question = question_dict["question"]
 	options = question_dict["options"]
-	explanation = question_dict["explanation"]
+	explanation = question_dict["explanation"] #
 	
 	if question_dict["image_url"]: image_url = question_dict["image_url"]
 
@@ -68,9 +68,12 @@ func init_options(answer_option : Dictionary, button_group:ButtonGroup):
 	answer_container.add_child(init_Opt)
 	Options_node.append(init_Opt)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func get_selected_ids() -> Array:
+	var ids: Array = []
+	for opt in answer_container.get_children():
+		if opt.is_selected():
+			ids.append(opt.answer_id)
+	return ids
 
 func sumbit():
 	pass #this called when player submit
