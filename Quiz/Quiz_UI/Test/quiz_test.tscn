@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dlqisbfgjajuv"]
 
 [ext_resource type="Script" uid="uid://be8blt8nu54tp" path="res://Quiz/Quiz_UI/Test/quiz_test.gd" id="1_mgsy2"]
+[ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="2_el2gv"]
 
 [node name="Quiz Test" type="Control" unique_id=6620166]
 layout_mode = 3
@@ -10,3 +11,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mgsy2")
+
+[node name="Card_Track" parent="." unique_id=1267061194 node_paths=PackedStringArray("left_button", "right_button") instance=ExtResource("2_el2gv")]
+layout_mode = 1
+left_button = NodePath("../left")
+right_button = NodePath("../right")
+
+[node name="left" type="Button" parent="." unique_id=257261466]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 34.0
+grow_vertical = 0
+text = "left"
+
+[node name="right" type="Button" parent="." unique_id=1640796185]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "right"
+
+[node name="upload" type="Button" parent="." unique_id=154005278]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "upload"
+
+[editable path="Card_Track"]
