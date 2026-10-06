@@ -98,8 +98,13 @@ func list_quizzes(teacher_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from(QUIZZES)
 	query.where(TEACHER_FIELD, FirestoreQuery.OPERATOR.EQUAL, teacher_id)
-	var docs = await Firebase.Firestore.query(query).result_query
-	return _docs_to_dicts(docs)
+	var docs : Array = await _run_query(query)
+	if not docs is Array:
+		push_error("FirebaseManager: list_quizzes failed for '%s'" % teacher_id)
+		return []
+	var list := _docs_to_dicts(docs)
+	list.sort_custom(func(a, b): return _time_unix(a, "updated_at") > _time_unix(b, "updated_at"))   # newest first
+	return list
 
 
 # ------------------------------------------------------ CREATE / UPDATE
@@ -175,10 +180,28 @@ func add_result(data: Dictionary) -> bool:
 func list_results(quiz_id: String, teacher_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
-	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id)
-	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)
-	var docs = await Firebase.Firestore.query(query).result_query
-	return _docs_to_dicts(docs)
+	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
+	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)    # last one stays chain = -1
+	var docs: Array = await _run_query(query)       # or your existing await Firebase.Firestore.query(query) line
+	if not docs is Array:
+		push_error("FirebaseManager: list_results failed for quiz '%s'" % quiz_id)
+		return []
+	var list := _docs_to_dicts(docs)
+	list.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
+	return list
+
+func list_results_student(quiz_id: String, student_id: String) -> Array:
+	var query := FirestoreQuery.new()
+	query.from(RESULTS)
+	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
+	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)    # last one stays chain = -1
+	var docs: Array = await _run_query(query)       # or your existing await Firebase.Firestore.query(query) line
+	if not docs is Array:
+		push_error("FirebaseManager: list_results failed for quiz '%s'" % quiz_id)
+		return []
+	var list := _docs_to_dicts(docs)
+	list.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
+	return list
 
 
 # ------------------------------------------------------------ HELPERS
@@ -204,20 +227,16 @@ func _stamp_server_time(col: FirestoreCollection, doc_id: String, field: String)
 	if not doc is FirestoreDocument:
 		return false
 	doc.add_field_transform(ServerTimestampTransform.new(doc_id, true, field))
-	var res = await col.update(doc)
+	var res = await col.commit(doc)
 	return res is FirestoreDocument
 
 
 func _query_question_docs(quiz_id: String) -> Array:
-	await get_tree().process_frame      # leave the plugin's callback before starting a new request
 	var query := FirestoreQuery.new()
 	query.from("questions")
 	query.sub_collection_path = "%s/%s" % [QUIZZES, quiz_id]
 	query.order_by("order")
-	#var task = await Firebase.Firestore.query(query)
-	#var docs = await task.result_query
-	var docs = await Firebase.Firestore.query(query)
-	return docs if docs is Array else []
+	return await _run_query(query)
 
 
 func _delete_questions_except(quiz_id: String, keep_ids: Array) -> void:
@@ -234,3 +253,18 @@ func _docs_to_dicts(docs: Array) -> Array:
 		d["id"] = doc.doc_name
 		out.append(d)
 	return out
+
+func _time_unix(d: Dictionary, field: String) -> int:
+	var v = d.get(field)
+	if v is Dictionary and not v.is_empty():
+		return int(Time.get_unix_time_from_datetime_dict(v))
+	if v is String and v != "":
+		return int(Time.get_unix_time_from_datetime_string(v.substr(0, 19)))   # cut off fraction and Z
+	return 0
+
+func _run_query(query: FirestoreQuery) -> Array:
+	var docs = await Firebase.Firestore.query(query)
+	if not docs is Array:
+		push_error("FirebaseManager: query failed")
+		return []
+	return docs
