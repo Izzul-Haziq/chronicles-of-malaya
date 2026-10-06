@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>FirebaseManager: Quiz Data API</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 60em; margin: 2em auto; padding: 0 1em; }
+  table { border-collapse: collapse; margin: 1em 0; }
+  th, td { border: 1px solid #bbb; padding: .35em .6em; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  pre { background: #f6f6f6; border: 1px solid #ddd; padding: .7em; overflow-x: auto; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+  blockquote { border-left: 4px solid #d99; background: #fff5f5; margin: 1em 0; padding: .5em 1em; }
+  hr { border: 0; border-top: 1px solid #ccc; margin: 2em 0; }
+  h1, h2, h3 { scroll-margin-top: 1em; }
+</style>
+</head>
+<body>
+
+<h1 id="firebasemanager-quiz-data-api">FirebaseManager: Quiz Data API</h1>
+
+<table>
+  <tbody>
+	<tr><th>Autoload</th><td><code>FirebaseManager</code> (<code>FirebaseManager.gd</code>)</td></tr>
+	<tr><th>Backend</th><td>Firebase Firestore through the GodotFirebase plugin (4.x branch)</td></tr>
+	<tr><th>Last verified</th><td>2026-10-06, 34 of 34 checks passing in <code>firebase_test.gd</code></td></tr>
+	<tr><th>Covers</th><td><code>get_quiz</code>, <code>list_quizzes</code>, <code>upload_quiz</code>, <code>delete_quiz</code>, <code>add_result</code>, <code>list_results</code>, plus the helpers and the user-data part of the same file</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h2 id="contents">Contents</h2>
+
+<ol>
+  <li><a href="#1-setup-and-requirements">Setup and requirements</a></li>
+  <li><a href="#2-rules-every-function-follows">Rules every function follows</a></li>
+  <li><a href="#3-data-model">Data model</a></li>
+  <li><a href="#4-quick-reference">Quick reference</a></li>
+  <li><a href="#5-function-reference">Function reference</a>
+	<ul>
+	  <li><a href="#get_quiz">get_quiz</a> | <a href="#list_quizzes">list_quizzes</a> | <a href="#upload_quiz">upload_quiz</a> | <a href="#delete_quiz">delete_quiz</a> | <a href="#add_result">add_result</a> | <a href="#list_results">list_results</a></li>
+	</ul>
+  </li>
+  <li><a href="#6-time-values">Time values</a></li>
+  <li><a href="#7-common-flows">Common flows (copy and adapt)</a></li>
+  <li><a href="#8-cost-and-speed">Cost and speed</a></li>
+  <li><a href="#9-helper-functions-private">Helper functions (private)</a></li>
+  <li><a href="#10-user-data-same-file">User data (same file)</a></li>
+  <li><a href="#11-security-rules">Security rules</a></li>
+  <li><a href="#12-plugin-quirks-worth-knowing">Plugin quirks worth knowing</a></li>
+  <li><a href="#13-troubleshooting">Troubleshooting</a></li>
+  <li><a href="#14-testing">Testing</a></li>
+  <li><a href="#15-known-limitations">Known limitations</a></li>
+</ol>
+
+<hr/>
+
+<h2 id="1-setup-and-requirements">1. Setup and requirements</h2>
+
+<p><b>Project setup</b></p>
+
+<ul>
+  <li><code>FirebaseManager.gd</code> is registered under <i>Project Settings &gt; Globals</i> with the name <code>FirebaseManager</code>.</li>
+  <li><code>FsCodec</code> (<code>class_name FsCodec</code>) exists as a script. It converts Firestore documents to plain dictionaries.</li>
+  <li>The GodotFirebase plugin is enabled, with your Firebase config filled in.</li>
+  <li>The Firestore security rules from <a href="#11-security-rules">section 11</a> are published.</li>
+</ul>
+
+<p><b>Needed at call time</b></p>
+
+<ul>
+  <li>The user must be <b>signed in</b>. Every call fails with <code>Unauthorized</code> or a permission error otherwise.</li>
+  <li>The signed-in user's ID is <code>Firebase.Auth.auth.localid</code>. It is used as <code>teacherId</code> and <code>studentId</code>.</li>
+</ul>
+
+<p><b>Constants at the top of the quiz section</b></p>
+
+<pre><code class="language-gdscript">const QUIZZES := "quizzes"           # top-level collection name
+const RESULTS := "results"           # top-level collection name
+const TEACHER_FIELD := "teacherId"   # the quiz field that holds the owner's UID</code></pre>
+
+<p>If you rename <code>teacherId</code> in your data, change <code>TEACHER_FIELD</code> <b>and</b> the security rules.</p>
+
+<hr/>
+
+<h2 id="2-rules-every-function-follows">2. Rules every function follows</h2>
+
+<ol>
+  <li>
+	<p><b>Every function is a coroutine. Always <code>await</code> it.</b></p>
+	<pre><code class="language-gdscript">var quiz: Dictionary = await FirebaseManager.get_quiz(id)   # correct
+var quiz: Dictionary = FirebaseManager.get_quiz(id)         # wrong: you get an unfinished coroutine, not data</code></pre>
+  </li>
+  <li>
+	<p><b>Functions don't crash on failure. They return an empty value.</b> The empty value depends on the return type:</p>
+    <table>
+      <thead>
+        <tr><th>Return type</th><th>Failure value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Dictionary</code></td><td><code>{}</code></td></tr>
+        <tr><td><code>Array</code></td><td><code>[]</code></td></tr>
+        <tr><td><code>String</code></td><td><code>""</code></td></tr>
+        <tr><td><code>bool</code></td><td><code>false</code></td></tr>
+      </tbody>
+    </table>
+    <p><b>You must check for it.</b> An unchecked <code>{}</code> or <code>[]</code> just looks like "nothing there".</p>
+  </li>
+  <li>
+	<p><b>An empty result is sometimes ambiguous.</b> <code>[]</code> from <code>list_quizzes()</code> means either "no quizzes" or "the request failed" (permission, network, wrong field). The return value alone can't tell them apart. Look in the Output panel for the matching error.</p>
+  </li>
+  <li>
+	<p><b>Your input is never modified.</b> <code>upload_quiz()</code> works on a deep copy.</p>
+  </li>
+  <li>
+	<p><b>Everything returned is plain Godot data</b> (Dictionary, Array, String, int, float, bool). No plugin classes leave <code>FirebaseManager</code>.</p>
+  </li>
+  <li>
+	<p><b>Requests run one after another.</b> A function with many documents (like <code>upload_quiz()</code> with 20 questions) makes dozens of network requests and can take several seconds. Show a loading indicator and disable the button that triggered it. Do not call two writes for the same quiz at the same time.</p>
+  </li>
+</ol>
+
+<hr/>
+
+<h2 id="3-data-model">3. Data model</h2>
+
+<h3 id="31-where-things-live-in-firestore">3.1 Where things live in Firestore</h3>
+
+<pre><code>users/{uid}                               one document per account
+quizzes/{quizId}                          one document per quiz
+quizzes/{quizId}/questions/{questionId}   one document per question (subcollection)
+results/{resultId}                        one document per finished attempt</code></pre>
+
+<p>Deleting a quiz document does <b>not</b> delete its <code>questions</code> subcollection or its results. <code>delete_quiz()</code> removes the questions itself. Results are kept on purpose.</p>
+
+<h3 id="32-quiz-as-a-dictionary">3.2 Quiz (as a Dictionary)</h3>
+
+<table>
+  <thead>
+	<tr><th>Key</th><th>Type</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>id</code></td><td>String</td><td>The document name. <b>Not stored as a field.</b> Added when reading, used when writing. Empty or missing means "new quiz".</td></tr>
+	<tr><td><code>name</code></td><td>String</td><td>Your choice.</td></tr>
+	<tr><td><code>teacherId</code></td><td>String</td><td><b>Required by the security rules.</b> Must equal the signed-in UID when creating. Cannot be changed afterwards.</td></tr>
+	<tr><td><code>updated_at</code></td><td>Dictionary</td><td>Set by the server on every <code>upload_quiz()</code>. Read-only. See <a href="#6-time-values">section 6</a>.</td></tr>
+	<tr><td><i>(any other key)</i></td><td>any supported type</td><td><code>subject</code>, <code>description</code>, <code>time_limit_sec</code>, ... stored as given.</td></tr>
+	<tr><td><code>questions</code></td><td>Array of Dictionary</td><td>Only exists in the dictionary you pass to or get from <code>get_quiz()</code> and <code>upload_quiz()</code>. Questions are stored in their own subcollection, not inside the quiz document.</td></tr>
+  </tbody>
+</table>
+
+<p><code>list_quizzes()</code> returns quizzes <b>without</b> the <code>questions</code> key.</p>
+
+<h3 id="33-question">3.3 Question</h3>
+
+<table>
+  <thead>
+	<tr><th>Key</th><th>Type</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>id</code></td><td>String</td><td>The document name. Empty or missing means "new question".</td></tr>
+	<tr><td><code>order</code></td><td>int</td><td><b>Set automatically</b> from the position in the array (1, 2, 3...). Anything you put here is overwritten.</td></tr>
+	<tr><td><code>type</code></td><td>String</td><td>Convention: <code>"single"</code> or <code>"multiple"</code>. Not validated here.</td></tr>
+	<tr><td><code>question</code></td><td>String</td><td>The text shown to the student.</td></tr>
+	<tr><td><code>options</code></td><td>Array of Dictionary</td><td>See below.</td></tr>
+	<tr><td><code>correct_option_id</code></td><td>String</td><td>For single choice. For multiple choice use <code>correct_option_ids</code> (Array).</td></tr>
+	<tr><td><code>points</code></td><td>int</td><td></td></tr>
+	<tr><td><i>(any other key)</i></td><td>any supported type</td><td><code>explanation</code>, <code>image_url</code>, <code>difficulty</code>, ...</td></tr>
+  </tbody>
+</table>
+
+<p><code>type</code>, <code>options</code>, <code>correct_option_id</code> and <code>points</code> are the names the game uses. <code>FirebaseManager</code> does not check them. It stores whatever you send.</p>
+
+<h3 id="34-option">3.4 Option</h3>
+
+<table>
+  <thead>
+	<tr><th>Key</th><th>Type</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>id</code></td><td>String</td><td>Unique <b>within the question</b>, such as <code>"o1"</code>. Answers are compared by this id, never by position.</td></tr>
+	<tr><td><code>text</code></td><td>String</td><td></td></tr>
+  </tbody>
+</table>
+
+<h3 id="35-result">3.5 Result</h3>
+
+<table>
+  <thead>
+	<tr><th>Key</th><th>Type</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>id</code></td><td>String</td><td>Added on read.</td></tr>
+	<tr><td><code>quizId</code></td><td>String</td><td><b>Required by the security rules.</b></td></tr>
+	<tr><td><code>teacherId</code></td><td>String</td><td><b>Required.</b> Must equal the quiz's real <code>teacherId</code>.</td></tr>
+    <tr><td><code>studentId</code></td><td>String</td><td><b>Required.</b> Must equal the signed-in UID.</td></tr>
+    <tr><td><code>score</code></td><td>number</td><td><b>Always include it.</b> The rules compare it when the server stamps <code>submitted_at</code>.</td></tr>
+    <tr><td><code>submitted_at</code></td><td>Dictionary</td><td>Set by the server. Read-only.</td></tr>
+    <tr><td><i>(any other key)</i></td><td>any supported type</td><td><code>total</code>, <code>duration_sec</code>, <code>answers</code>, ...</td></tr>
+  </tbody>
+</table>
+
+<h3 id="36-value-types-you-can-store">3.6 Value types you can store</h3>
+
+<table>
+  <thead>
+    <tr><th>Godot type</th><th>Works</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>String</code>, <code>bool</code>, <code>null</code></td><td>yes</td><td></td></tr>
+    <tr><td><code>int</code></td><td>yes</td><td></td></tr>
+    <tr><td><code>float</code></td><td>yes</td><td>Stored as a double.</td></tr>
+    <tr><td><code>Dictionary</code></td><td>yes</td><td>Becomes a nested map. Keys must be Strings.</td></tr>
+    <tr><td><code>Array</code></td><td>yes</td><td>Of any supported type, including Dictionaries.</td></tr>
+    <tr><td>Array <b>inside</b> an Array (<code>[[1,2],[3,4]]</code>)</td><td><b>no</b></td><td>Firestore rejects it. Use an array of Dictionaries instead.</td></tr>
+    <tr><td><code>Vector2</code>, <code>Color</code>, <code>Texture2D</code>, <code>Node</code>, <code>Callable</code></td><td><b>no</b></td><td>Convert first, e.g. <code>color.to_html()</code>.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="37-fields-that-never-disappear-on-their-own">3.7 Fields that never disappear on their own</h3>
+
+<p>An update only touches the keys you send. If you stop sending <code>image_url</code>, the old value <b>stays in Firestore</b>. To clear a field, send an empty value (<code>"image_url": ""</code>).</p>
+
+<hr/>
+
+<h2 id="4-quick-reference">4. Quick reference</h2>
+
+<table>
+  <thead>
+    <tr><th>Function</th><th>Takes</th><th>Returns</th><th>Failure value</th><th>Who may call (rules)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>get_quiz(quiz_id)</code></td><td>quiz ID</td><td>the whole quiz (fields + <code>questions</code>)</td><td><code>{}</code></td><td>any signed-in user</td></tr>
+    <tr><td><code>list_quizzes(teacher_id)</code></td><td>teacher UID</td><td>Array of quizzes (no questions), newest first</td><td><code>[]</code></td><td>any signed-in user</td></tr>
+	<tr><td><code>upload_quiz(quiz)</code></td><td>quiz Dictionary</td><td>the quiz ID</td><td><code>""</code></td><td>the quiz's teacher (create: <code>teacherId</code> must be you)</td></tr>
+	<tr><td><code>delete_quiz(quiz_id)</code></td><td>quiz ID</td><td><code>true</code> if the quiz was found and removed</td><td><code>false</code></td><td>the quiz's teacher</td></tr>
+    <tr><td><code>add_result(data)</code></td><td>result Dictionary</td><td><code>true</code> if the result was created</td><td><code>false</code></td><td>a student, for themselves only</td></tr>
+	<tr><td><code>list_results(quiz_id, teacher_id)</code></td><td>quiz ID, teacher UID</td><td>Array of results, newest first</td><td><code>[]</code></td><td>the quiz's teacher (<code>teacher_id</code> must be you)</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h2 id="5-function-reference">5. Function reference</h2>
+
+<h3 id="get_quiz">get_quiz</h3>
+
+<pre><code class="language-gdscript">func get_quiz(quiz_id: String) -&gt; Dictionary</code></pre>
+
+<p>Loads one complete quiz: the quiz document and all of its questions.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+	<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>quiz_id</code></td><td>String</td><td>The quiz's document ID. Get it from <code>list_quizzes()</code> (<code>quiz.id</code>) or from <code>upload_quiz()</code>'s return value.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Returns</b> a <code>Dictionary</code>:</p>
+
+<pre><code class="language-gdscript">{
+	"id": "f4c10a87a60f087b11f2",
+	"name": "Kesultanan Melaka",
+	"teacherId": "OXZ5gq...",
+	"subject": "Sejarah",
+	"updated_at": { ...date dictionary... },
+	"questions": [
+		{ "id": "a8bd...", "order": 1, "question": "...", "options": [ {...}, {...} ], ... },
+		{ "id": "901a...", "order": 2, ... },
+	],
+}</code></pre>
+
+<p>Questions are sorted by <code>order</code>, ascending.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+	<tr><th>Situation</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+	<tr><td>Quiz exists with questions</td><td>Full dictionary as above.</td></tr>
+	<tr><td>Quiz exists but has no questions</td><td>Dictionary with <code>"questions": []</code>.</td></tr>
+	<tr><td>Quiz does not exist</td><td><code>{}</code>. Logs <code>quiz '...' not found</code>.</td></tr>
+	<tr><td>Quiz exists but you may not read it (rules), or you are offline</td><td><code>{}</code>. Looks the same as "not found". Check the Output log.</td></tr>
+	<tr><td>Quiz document loads but the <b>questions query fails</b></td><td>The quiz <b>without questions</b> (<code>"questions": []</code>). Not <code>{}</code>. A quiz with zero questions is unusual in a real quiz, so treat it as a failed load.</td></tr>
+	<tr><td>Quiz was saved before <code>updated_at</code> existed</td><td>No <code>updated_at</code> key. Use <code>.get("updated_at")</code>.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Always check the result before building the UI:</b></p>
+
+<pre><code class="language-gdscript">var quiz: Dictionary = await FirebaseManager.get_quiz(quiz_id)
+if quiz.is_empty() or quiz.questions.is_empty():
+	status_label.text = "This quiz is not available."
+	return</code></pre>
+
+<p><b>Cost:</b> 1 read for the quiz plus 1 read per question.</p>
+
+<hr/>
+
+<h3 id="list_quizzes">list_quizzes</h3>
+
+<pre><code class="language-gdscript">func list_quizzes(teacher_id: String) -&gt; Array</code></pre>
+
+<p>Lists the quizzes owned by one teacher. Meant for browse screens. It does <b>not</b> load questions, so it is cheap.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+	<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>teacher_id</code></td><td>String</td><td>The owner's UID, matched against <code>TEACHER_FIELD</code>. For the signed-in teacher use <code>Firebase.Auth.auth.localid</code>.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Returns</b> an <code>Array</code> of quiz dictionaries, <b>sorted newest first</b> by <code>updated_at</code>. Each one has an <code>id</code> and all stored fields, but <b>no <code>questions</code> key</b>. Quizzes without an <code>updated_at</code> sort last.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+    <tr><th>Situation</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>The teacher has quizzes</td><td>Array, newest first.</td></tr>
+    <tr><td>The teacher has no quizzes</td><td><code>[]</code>.</td></tr>
+    <tr><td>The query failed (not signed in, permission, offline)</td><td><code>[]</code>. Logs <code>list_quizzes failed</code>.</td></tr>
+    <tr><td>A quiz document is missing the owner field (wrong name, or saved without <code>teacherId</code>)</td><td>That quiz is never listed.</td></tr>
+  </tbody>
+</table>
+
+<pre><code class="language-gdscript">var uid: String = Firebase.Auth.auth.localid
+var quizzes: Array = await FirebaseManager.list_quizzes(uid)
+for quiz in quizzes:
+	print(quiz.id, "  ", quiz.name)</code></pre>
+
+<p><b>Notes</b></p>
+
+<ul>
+  <li>There is no paging or limit. Fine for dozens of quizzes.</li>
+  <li>To list another teacher's quizzes (for students browsing), pass that teacher's UID. The rules let any signed-in user read quizzes.</li>
+</ul>
+
+<p><b>Cost:</b> 1 read per quiz returned.</p>
+
+<hr/>
+
+<h3 id="upload_quiz">upload_quiz</h3>
+
+<pre><code class="language-gdscript">func upload_quiz(quiz: Dictionary) -&gt; String</code></pre>
+
+<p>Creates a quiz or updates an existing one ("upsert"), including all of its questions.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>quiz</code></td><td>Dictionary</td><td>The quiz in the shape from <a href="#3-data-model">section 3</a>. Same shape as <code>get_quiz()</code> returns, so you can load, edit and upload again.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Input rules</b></p>
+
+<table>
+  <thead>
+    <tr><th>Key</th><th>What happens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>quiz.id</code> empty or missing</td><td>A new ID is generated and the quiz is <b>created</b>.</td></tr>
+    <tr><td><code>quiz.id</code> set</td><td>If a quiz with that ID exists it is <b>updated</b>, otherwise it is <b>created under that ID</b>.</td></tr>
+    <tr><td><code>quiz.updated_at</code></td><td>Ignored. The server sets it.</td></tr>
+    <tr><td><code>quiz.questions</code> (Array)</td><td>Each question is saved. <code>question.id</code> empty means a new question, set means update-or-create.</td></tr>
+    <tr><td><code>question.order</code></td><td>Ignored and overwritten with the array position (1, 2, 3...). Reorder by reordering the array.</td></tr>
+    <tr><td>Questions that exist in Firestore but are <b>not</b> in your array</td><td><b>Deleted.</b> The array you pass is the complete list.</td></tr>
+    <tr><td>A key you stop sending</td><td>The old value stays in Firestore (see <a href="#37-fields-that-never-disappear-on-their-own">3.7</a>).</td></tr>
+  </tbody>
+</table>
+
+<p><b>Order of operations</b></p>
+
+<ol>
+  <li>Save the quiz document (create or update).</li>
+  <li>Save each question in array order, setting <code>order</code>.</li>
+  <li>Delete questions that were not in your array.</li>
+  <li>Stamp <code>updated_at</code> using the server clock (last, so it only moves if everything above succeeded).</li>
+</ol>
+
+<p><b>Returns</b> the quiz ID as a <code>String</code>. For a new quiz, <b>keep this value</b> (<code>quiz.id = saved_id</code>), otherwise the next save creates a second quiz.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+    <tr><th>Situation</th><th>Result</th><th>State left in Firestore</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Everything succeeded</td><td>The quiz ID.</td><td>Complete and stamped.</td></tr>
+    <tr><td>Saving the quiz document failed (rules, auth, offline)</td><td><code>""</code></td><td>Nothing written.</td></tr>
+    <tr><td>Saving <b>a question</b> failed</td><td><code>""</code></td><td><b>Partial.</b> The quiz document and the questions before the failing one are saved. Later questions, the cleanup step and the stamp did not run.</td></tr>
+    <tr><td>Everything saved, only the <code>updated_at</code> stamp failed</td><td>The quiz ID, plus a warning in the log</td><td>Complete, but <code>updated_at</code> is old or missing.</td></tr>
+    <tr><td>Cleanup of removed questions failed</td><td>The quiz ID</td><td>Removed questions may still exist. Not detected.</td></tr>
+  </tbody>
+</table>
+
+<p><code>""</code> is the only failure signal. There is no rollback.</p>
+
+<p><b>Example: create</b></p>
+
+<pre><code class="language-gdscript">var quiz := {
+	"id": "",
+	"name": "Kesultanan Melaka",
+	"teacherId": Firebase.Auth.auth.localid,     # must be your own UID
+	"subject": "Sejarah",
+	"questions": [
+		{
+			"id": "",
+			"type": "single",
+			"question": "Who founded Kesultanan Melaka?",
+			"options": [
+				{"id": "o1", "text": "Parameswara"},
+				{"id": "o2", "text": "Hang Tuah"},
+			],
+			"correct_option_id": "o1",
+			"points": 1,
+		},
+	],
+}
+var saved_id: String = await FirebaseManager.upload_quiz(quiz)
+if saved_id == "":
+	status_label.text = "Save failed. Try again."
+else:
+	quiz.id = saved_id        # remember it, so the next save is an update</code></pre>
+
+<p><b>Example: edit</b></p>
+
+<pre><code class="language-gdscript">var quiz: Dictionary = await FirebaseManager.get_quiz(quiz_id)
+quiz.name = "New name"
+quiz.questions.remove_at(1)                 # deletes question 2 from Firestore on save
+quiz.questions.append({ "id": "", "question": "A new one", "options": [] })
+await FirebaseManager.upload_quiz(quiz)</code></pre>
+
+<p><b>Retry-safe pattern for new quizzes.</b> If a new quiz fails midway, the generated ID is lost (you got <code>""</code>), and a half-saved quiz exists. It will show up in <code>list_quizzes()</code>. To avoid that, generate the ID yourself <b>before</b> the first save, so a retry updates the same quiz:</p>
+
+<pre><code class="language-gdscript">if quiz.get("id", "") == "":
+	quiz.id = FirebaseManager._new_id()       # private helper, safe to call
+var saved_id: String = await FirebaseManager.upload_quiz(quiz)   # retrying is now harmless</code></pre>
+
+<p><b>Rules that can make this fail:</b> on create <code>teacherId</code> must equal your UID. On update the stored <code>teacherId</code> cannot be changed. Only the quiz's teacher can write its questions.</p>
+
+<p><b>Cost (approximate, n questions):</b> reads about <code>2n + 2</code>, writes about <code>n + 2</code>, plus one write for each question removed.</p>
+
+<p><b>Do not</b> call <code>upload_quiz()</code> twice at once for the same quiz. The cleanup step of one call can delete questions the other call just added. Disable the Save button while it runs.</p>
+
+<hr/>
+
+<h3 id="delete_quiz">delete_quiz</h3>
+
+<pre><code class="language-gdscript">func delete_quiz(quiz_id: String) -&gt; bool</code></pre>
+
+<p>Deletes a quiz and all of its questions.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+	<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>quiz_id</code></td><td>String</td><td>The quiz to delete.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Order of operations:</b> delete every question, then look up the quiz document, then delete it. Questions go first because Firestore keeps a subcollection when its parent is deleted, and the security rules for questions need the parent quiz to still exist.</p>
+
+<p><b>Returns</b> <code>true</code> if the quiz document was found and the delete was sent, <code>false</code> if it was not found.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+	<tr><th>Situation</th><th>Result</th><th>State left</th></tr>
+  </thead>
+  <tbody>
+	<tr><td>Quiz and questions exist</td><td><code>true</code></td><td>Everything removed.</td></tr>
+	<tr><td>Quiz does not exist</td><td><code>false</code></td><td>Nothing. (Logs a <code>GET DOCUMENT</code> error.)</td></tr>
+	<tr><td>You are not the quiz's teacher</td><td>Server refuses the delete. See the warning below.</td><td>Questions may already be gone while the quiz document remains.</td></tr>
+    <tr><td>Connection drops midway</td><td>May return early or hang</td><td>Some questions deleted, quiz document still there. Run it again.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Results are not deleted.</b> Students' history stays, so your results screen must tolerate a <code>quizId</code> that no longer exists.</p>
+
+<blockquote>
+  <p><b>Warning.</b> The plugin's <code>delete()</code> has a bug in its failure path: when the server refuses a delete, it throws a script error (<code>Trying to return a value of type "Nil" from a function whose return type is "bool"</code>). That error happens inside the plugin's callback, so your <code>await</code> may <b>never return</b>. Treat a deletion that "does nothing" as a rules problem (<a href="#13-troubleshooting">troubleshooting</a>), and let only the quiz's own teacher reach this call. Show a loading state that cannot get stuck forever.</p>
+</blockquote>
+
+<pre><code class="language-gdscript">var ok: bool = await FirebaseManager.delete_quiz(quiz_id)
+if not ok:
+	status_label.text = "Quiz not found."</code></pre>
+
+<p>The <code>true</code> result means "the delete request was sent". It does not re-check that the document is gone.</p>
+
+<p><b>Cost:</b> one read and one write per question, plus one read and one write for the quiz.</p>
+
+<hr/>
+
+<h3 id="add_result">add_result</h3>
+
+<pre><code class="language-gdscript">func add_result(data: Dictionary) -&gt; bool</code></pre>
+
+<p>Saves one finished attempt as a new result document. The server stamps <code>submitted_at</code>.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>data</code></td><td>Dictionary</td><td>The result. Must include <code>quizId</code>, <code>teacherId</code>, <code>studentId</code>, <code>score</code>. Anything else is stored too.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Required values (enforced by the security rules)</b></p>
+
+<table>
+  <thead>
+    <tr><th>Key</th><th>Must be</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>studentId</code></td><td>The signed-in user's UID.</td></tr>
+	<tr><td><code>teacherId</code></td><td>The quiz's real <code>teacherId</code> (copy it from the loaded quiz: <code>quiz.teacherId</code>).</td></tr>
+    <tr><td><code>quizId</code></td><td>The ID of an existing quiz. The rules look the quiz up to check <code>teacherId</code>.</td></tr>
+    <tr><td><code>score</code></td><td>Always include it. Without it, the follow-up step that stamps <code>submitted_at</code> is refused.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Returns</b> <code>true</code> if the result document was created, <code>false</code> otherwise.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+    <tr><th>Situation</th><th>Result</th><th>State left</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Created and stamped</td><td><code>true</code></td><td>Result with <code>submitted_at</code>.</td></tr>
+    <tr><td>Created, stamp failed (e.g. <code>score</code> missing)</td><td><code>true</code></td><td>Result <b>without</b> <code>submitted_at</code>.</td></tr>
+    <tr><td>Create refused (wrong <code>studentId</code>, wrong <code>teacherId</code>, quiz missing, not signed in)</td><td><code>false</code></td><td>Nothing written.</td></tr>
+  </tbody>
+</table>
+
+<pre><code class="language-gdscript">var ok: bool = await FirebaseManager.add_result({
+	"quizId": quiz.id,
+	"teacherId": quiz.teacherId,                 # copied from the quiz, never typed by hand
+	"studentId": Firebase.Auth.auth.localid,
+	"score": QuizManager.calculate_score(),
+	"total": quiz.questions.size(),
+	"duration_sec": 142,                         # any extra field is fine
+	"answers": QuizManager.selected,             # nested dictionaries and arrays are fine
+})</code></pre>
+
+<p><b>Notes</b></p>
+
+<ul>
+  <li>Every call creates a <b>new</b> result. Nothing stops a double submit, so disable the Submit button once pressed.</li>
+  <li>The function does not return the new result's ID. Use <code>list_results()</code> if you need it later.</li>
+  <li>Add new fields freely. Old results simply won't have them, so read with <code>result.get("duration_sec", 0)</code>.</li>
+</ul>
+
+<p><b>Cost:</b> 2 writes (create and stamp), 1 read (the stamp's lookup), plus 1 read for the rules' quiz lookup.</p>
+
+<hr/>
+
+<h3 id="list_results">list_results</h3>
+
+<pre><code class="language-gdscript">func list_results(quiz_id: String, teacher_id: String) -&gt; Array</code></pre>
+
+<p>Lists the results of <b>one quiz</b> that belong to <b>one teacher</b>.</p>
+
+<p><b>Parameters</b></p>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>quiz_id</code></td><td>String</td><td>Only results for this quiz.</td></tr>
+	<tr><td><code>teacher_id</code></td><td>String</td><td><b>Must be the signed-in teacher's own UID.</b> The security rules only allow a query that proves it reads your own results, so this value cannot be someone else's.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Returns</b> an <code>Array</code> of result dictionaries, each with an <code>id</code>, <b>sorted newest first</b> by <code>submitted_at</code>. Results without a <code>submitted_at</code> sort last.</p>
+
+<p><b>Outcomes</b></p>
+
+<table>
+  <thead>
+    <tr><th>Situation</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Results exist</td><td>Array, newest first.</td></tr>
+    <tr><td>No results yet</td><td><code>[]</code>.</td></tr>
+    <tr><td>Query failed (not signed in, <code>teacher_id</code> is not you, offline)</td><td><code>[]</code>. Logs <code>list_results failed</code>.</td></tr>
+	<tr><td>Another quiz's results</td><td>Never included. Both filters apply (<code>quizId</code> AND <code>teacherId</code>).</td></tr>
+  </tbody>
+</table>
+
+<pre><code class="language-gdscript">var uid: String = Firebase.Auth.auth.localid
+var results: Array = await FirebaseManager.list_results(quiz.id, uid)
+for r in results:
+	print(r.id, " score: ", r.get("score", 0), "/", r.get("total", "?"))</code></pre>
+
+<p><b>For a student's own history</b> this function does not apply. It filters by teacher. A student version would filter by <code>studentId</code> instead. That function is not written yet (<a href="#15-known-limitations">limitations</a>).</p>
+
+<p><b>Cost:</b> 1 read per result returned.</p>
+
+<hr/>
+
+<h2 id="6-time-values">6. Time values</h2>
+
+<p><code>updated_at</code> (on quizzes) and <code>submitted_at</code> (on results) are written by the <b>server's clock</b> in UTC. Players cannot fake them by changing their device clock.</p>
+
+<p>In your setup they come back as a <b>Dictionary</b> of date parts (year, month, day, hour, minute, second), not a number. Convert it before comparing or showing it.</p>
+
+<p><b>To a Unix number</b> (for sorting and comparing):</p>
+
+<pre><code class="language-gdscript">var unix: int = int(Time.get_unix_time_from_datetime_dict(quiz.updated_at))</code></pre>
+
+<p><b>To readable local text:</b></p>
+
+<pre><code class="language-gdscript">func updated_text(quiz: Dictionary) -&gt; String:
+	if not quiz.has("updated_at"):
+		return "never"
+	var unix := int(Time.get_unix_time_from_datetime_dict(quiz.updated_at))
+	unix += Time.get_time_zone_from_system().bias * 60       # UTC -&gt; device time zone
+	return Time.get_datetime_string_from_unix_time(unix, true)   # "2026-10-06 14:30:00"</code></pre>
+
+<p><b>Always guard with <code>has()</code> or <code>get()</code>.</b> Older documents, or ones whose stamp failed, have no value, and reading <code>quiz.updated_at</code> directly would crash.</p>
+
+<p><code>FirebaseManager</code> also has a private helper, <code>_time_unix(dict, field)</code>, that returns 0 for a missing value and also accepts an ISO string, in case the plugin or codec ever returns the date as text.</p>
+
+<hr/>
+
+<h2 id="7-common-flows">7. Common flows</h2>
+
+<h3 id="71-teacher-create-or-edit-a-quiz">7.1 Teacher: create or edit a quiz</h3>
+
+<pre><code class="language-gdscript">func _on_save_pressed() -&gt; void:
+	save_button.disabled = true
+	LoadingOverlay.FetchingSending_data.emit(true)
+
+	if current_quiz.get("id", "") == "":
+		current_quiz.id = FirebaseManager._new_id()    # retry-safe
+	current_quiz.teacherId = Firebase.Auth.auth.localid
+
+	var saved_id: String = await FirebaseManager.upload_quiz(current_quiz)
+
+	LoadingOverlay.FetchingSending_data.emit(false)
+	save_button.disabled = false
+	if saved_id == "":
+		status_label.text = "Save failed. You can press Save again."</code></pre>
+
+<h3 id="72-student-browse-open-finish">7.2 Student: browse, open, finish</h3>
+
+<pre><code class="language-gdscript"># browse
+var quizzes: Array = await FirebaseManager.list_quizzes(teacher_uid)
+
+# open one
+var quiz: Dictionary = await FirebaseManager.get_quiz(quizzes[0].id)
+if quiz.is_empty() or quiz.questions.is_empty():
+	return
+
+# finish
+await FirebaseManager.add_result({
+	"quizId": quiz.id,
+	"teacherId": quiz.teacherId,
+	"studentId": Firebase.Auth.auth.localid,
+	"score": score,
+})</code></pre>
+
+<h3 id="73-teacher-see-results-of-a-quiz">7.3 Teacher: see results of a quiz</h3>
+
+<pre><code class="language-gdscript">var results: Array = await FirebaseManager.list_results(quiz.id, Firebase.Auth.auth.localid)
+for r in results:
+	var when := "unknown"
+	if r.has("submitted_at"):
+		var unix := int(Time.get_unix_time_from_datetime_dict(r.submitted_at))
+		when = Time.get_datetime_string_from_unix_time(unix, true)     # UTC, see section 6 for local time
+	print(r.get("studentId"), "  score ", r.get("score"), "  at ", when)</code></pre>
+
+<h3 id="74-teacher-delete-a-quiz-with-a-confirmation">7.4 Teacher: delete a quiz (with a confirmation)</h3>
+
+<pre><code class="language-gdscript">if await _confirm("Delete this quiz and its questions?"):
+	var ok: bool = await FirebaseManager.delete_quiz(quiz.id)</code></pre>
+
+<hr/>
+
+<h2 id="8-cost-and-speed">8. Cost and speed</h2>
+
+<p>Firestore bills per document read and write. The numbers below are approximate. <code>n</code> is the number of questions, <code>r</code> the number of results.</p>
+
+<table>
+  <thead>
+	<tr><th>Function</th><th>Reads</th><th>Writes</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>get_quiz</code></td><td>1 + n</td><td>0</td></tr>
+	<tr><td><code>list_quizzes</code></td><td>number of quizzes returned</td><td>0</td></tr>
+	<tr><td><code>upload_quiz</code></td><td>about 2n + 2</td><td>about n + 2, plus one per removed question</td></tr>
+	<tr><td><code>delete_quiz</code></td><td>n + 1</td><td>n + 1</td></tr>
+	<tr><td><code>add_result</code></td><td>2 (stamp lookup + rules' quiz lookup)</td><td>2</td></tr>
+    <tr><td><code>list_results</code></td><td>r</td><td>0</td></tr>
+  </tbody>
+</table>
+
+<p>Every call is a chain of separate network requests, one after another. <code>upload_quiz()</code> for 20 questions is roughly 40 to 60 requests, so expect a few seconds. Always show a loading indicator.</p>
+
+<hr/>
+
+<h2 id="9-helper-functions-private">9. Helper functions (private)</h2>
+
+<p>These start with an underscore. The public functions use them. You normally don't call them. Names are as in the reference code, and your file may differ slightly.</p>
+
+<table>
+  <thead>
+	<tr><th>Helper</th><th>What it does</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>_new_id()</code></td><td>Random 20-character document ID. Safe to call yourself for the retry-safe pattern.</td></tr>
+	<tr><td><code>_upsert_doc(col, doc_id, data)</code></td><td>If the document exists, updates only the keys in <code>data</code>. If not, creates it under <code>doc_id</code>. Returns <code>true</code> on success.</td></tr>
+	<tr><td><code>_stamp_server_time(col, doc_id, field)</code></td><td>Writes the server's time into <code>field</code> using a <code>ServerTimestampTransform</code> and <code>commit()</code>.</td></tr>
+    <tr><td><code>_query_question_docs(quiz_id)</code></td><td>Fetches the question documents of a quiz, ordered by <code>order</code>. Returns <code>[]</code> on failure.</td></tr>
+    <tr><td><code>_delete_questions_except(quiz_id, keep_ids)</code></td><td>Deletes every question whose ID is not in <code>keep_ids</code>. An empty <code>keep_ids</code> deletes all.</td></tr>
+    <tr><td><code>_docs_to_dicts(docs)</code></td><td>Converts plugin documents to plain dictionaries and adds each <code>id</code>.</td></tr>
+    <tr><td><code>_time_unix(dict, field)</code></td><td>Reads a date value from a dictionary as a Unix number, or 0 if missing.</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h2 id="10-user-data-same-file">10. User data (same file)</h2>
+
+<p>The top of <code>FirebaseManager.gd</code> loads the signed-in user's profile from <code>users/{uid}</code>.</p>
+
+<p><b>Signals</b></p>
+
+<table>
+  <thead>
+	<tr><th>Signal</th><th>Emitted when</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>Log_in_success</code></td><td>The login finished and loading the profile begins.</td></tr>
+	<tr><td><code>Data_Updated</code></td><td>The profile was loaded into <code>UserData</code>.</td></tr>
+	<tr><td><code>SignUp_Data</code></td><td>Emitted by the signup screen after the new profile document is saved. Triggers a profile load.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Variables (valid after <code>Data_Updated</code>)</b></p>
+
+<table>
+  <thead>
+	<tr><th>Variable</th><th>Type</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>UserData</code></td><td>Dictionary</td><td>Raw profile fields.</td></tr>
+	<tr><td><code>Role</code></td><td>int</td><td><code>0</code> student, <code>1</code> teacher, <code>2</code> abnormal.</td></tr>
+	<tr><td><code>Username</code>, <code>Email</code></td><td>String</td><td></td></tr>
+	<tr><td><code>Register_Time</code></td><td>Dictionary[String, int]</td><td>Date parts from <code>Register_Timestamp</code>.</td></tr>
+  </tbody>
+</table>
+
+<p><b>Functions</b></p>
+
+<table>
+  <thead>
+	<tr><th>Function</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>pull_userdata()</code></td><td>Loads <code>users/{uid}</code>. Runs automatically after login and signup.</td></tr>
+	<tr><td><code>logout_account()</code></td><td>Logs out, clears <code>UserData</code>, returns to the auth menu.</td></tr>
+	<tr><td><code>parse_data(user_data)</code></td><td>Copies profile fields into the typed variables above.</td></tr>
+  </tbody>
+</table>
+
+<p>Use <code>FirebaseManager.Role == 1</code> to show teacher screens. Note that this only controls the <b>screens</b>. The security rules do not check the role yet (<a href="#15-known-limitations">limitations</a>).</p>
+
+<hr/>
+
+<h2 id="11-security-rules">11. Security rules</h2>
+
+<p>The code can only ask. <b>The rules decide.</b> Publish these in <i>Firebase console &gt; Firestore Database &gt; Rules</i>, replacing the whole contents, then click <b>Publish</b> (it can take up to a minute to apply).</p>
+
+<pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+	match /users/{userId} {
+	  allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+	}
+
+	match /quizzes/{quizId} {
+	  allow read: if request.auth != null;
+
+	  allow create: if request.auth != null
+					&amp;&amp; request.resource.data.teacherId == request.auth.uid;
+
+	  allow update: if request.auth != null
+					&amp;&amp; resource.data.teacherId == request.auth.uid
+					&amp;&amp; request.resource.data.teacherId == resource.data.teacherId;
+
+	  allow delete: if request.auth != null
+					&amp;&amp; resource.data.teacherId == request.auth.uid;
+
+	  match /questions/{questionId} {
+		allow read: if request.auth != null;
+		allow write: if request.auth != null
+					 &amp;&amp; get(/databases/$(database)/documents/quizzes/$(quizId)).data.teacherId == request.auth.uid;
+	  }
+	}
+
+	match /results/{resultId} {
+	  allow create: if request.auth != null
+					&amp;&amp; request.resource.data.studentId == request.auth.uid
+					&amp;&amp; request.resource.data.teacherId ==
+					   get(/databases/$(database)/documents/quizzes/$(request.resource.data.quizId)).data.teacherId;
+
+	  allow read: if request.auth != null
+				  &amp;&amp; (resource.data.studentId == request.auth.uid
+					  || resource.data.teacherId == request.auth.uid);
+
+	  allow update: if request.auth != null
+					&amp;&amp; ((resource.data.studentId == request.auth.uid
+						 &amp;&amp; request.resource.data.score == resource.data.score)
+						|| resource.data.teacherId == request.auth.uid);
+
+	  allow delete: if request.auth != null
+					&amp;&amp; resource.data.teacherId == request.auth.uid;
+	}
+  }
+}</code></pre>
+
+<p><b>Who can do what</b></p>
+
+<table>
+  <thead>
+	<tr><th>Collection</th><th>Read</th><th>Create</th><th>Update</th><th>Delete</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>users/{uid}</code></td><td>that user</td><td>that user</td><td>that user</td><td>that user</td></tr>
+	<tr><td><code>quizzes</code></td><td>any signed-in user</td><td>any signed-in user, with their own UID as <code>teacherId</code></td><td>the quiz's teacher (cannot change <code>teacherId</code>)</td><td>the quiz's teacher</td></tr>
+	<tr><td><code>quizzes/.../questions</code></td><td>any signed-in user</td><td>the quiz's teacher</td><td>the quiz's teacher</td><td>the quiz's teacher</td></tr>
+	<tr><td><code>results</code></td><td>the student who made it, or the quiz's teacher</td><td>a student, for themselves, with the quiz's real <code>teacherId</code></td><td>the student (only if <code>score</code> is unchanged, which allows the <code>submitted_at</code> stamp), or the teacher</td><td>the quiz's teacher</td></tr>
+  </tbody>
+</table>
+
+<p><b>Two things to remember when editing rules</b></p>
+
+<ul>
+  <li><b>Never use <code>request.resource</code> in a delete rule.</b> There is no incoming document on a delete, so the rule errors and Firestore denies the request.</li>
+  <li><b>A query must prove it only asks for allowed documents.</b> That is why <code>list_results()</code> always includes the <code>teacherId</code> filter.</li>
+</ul>
+
+<hr/>
+
+<h2 id="12-plugin-quirks-worth-knowing">12. Plugin quirks worth knowing</h2>
+
+<p>These came from the GodotFirebase plugin (4.x) and explain several choices in the code.</p>
+
+<table>
+  <thead>
+	<tr><th>Quirk</th><th>What it means for you</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><code>await Firebase.Firestore.query(query)</code> <b>returns the array directly.</b></td><td>Do not write <code>.result_query</code> after it. <code>query()</code> is itself a coroutine, and <code>query(...).result_query</code> raises <i>"Trying to call an async function without await"</i>.</td></tr>
+	<tr><td>Several <code>where()</code> calls need <code>chain</code>.</td><td>Every <code>where()</code> except the last needs a fourth argument <code>FirestoreQuery.OPERATOR.AND</code>. Without it only the last filter is applied, silently.</td></tr>
+	<tr><td><code>collection.update()</code> <b>ignores field transforms.</b></td><td>Server timestamps are applied with <code>collection.commit(document)</code>, after <code>add_field_transform(...)</code>.</td></tr>
+	<tr><td><code>commit()</code> returns a Dictionary of changes, not a document.</td><td>Do not test its return value with <code>is FirestoreDocument</code>.</td></tr>
+	<tr><td><code>delete()</code> returns <code>null</code> from a <code>bool</code> function when the server refuses.</td><td>Causes a script error and can stall your <code>await</code>. Prevent it with correct rules.</td></tr>
+	<tr><td>A missing document logs an error.</td><td><code>ERROR: ... GET DOCUMENT ... get_document returned null for ...</code> appears whenever a document isn't found. In this code that includes the normal "does it exist yet?" checks inside <code>upload_quiz()</code>. <b>They are expected. Ignore them.</b></td></tr>
+    <tr><td><code>from(collection, all_descendants = true)</code></td><td>By default a query covers the collection and any nested collection with the same name. Fine today. If you ever nest collections with duplicate names, pass <code>false</code>.</td></tr>
+    <tr><td><code>order_by()</code> on several fields needs a composite index.</td><td>The error in the Output panel contains a link that creates the index in one click.</td></tr>
+	<tr><td><code>document.keys()</code> and <code>document.get_value(key)</code></td><td>The plugin's own way to read a document's fields. Use them instead of reaching into <code>document.document</code>.</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h2 id="13-troubleshooting">13. Troubleshooting</h2>
+
+<table>
+  <thead>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Trying to call an async function without "await"</code> on a query line</td><td><code>.result_query</code> after <code>query()</code>, or a missing <code>await</code> on a <code>FirebaseManager</code> call</td><td>Use <code>await Firebase.Firestore.query(query)</code>, and <code>await</code> every function in this document.</td></tr>
+    <tr><td><code>upload_quiz()</code> returns <code>""</code> and the log shows <code>ADD DOCUMENT</code> error</td><td>Security rules refuse the write: no rule for <code>quizzes</code>, rules expired (test mode), not signed in, or <code>teacherId</code> is not your UID</td><td>Publish the rules in <a href="#11-security-rules">section 11</a>. Check <code>Firebase.Auth.auth.localid</code> is not empty and equals <code>teacherId</code>.</td></tr>
+    <tr><td><code>updated_at</code> is missing</td><td>Timestamp written with <code>update()</code> instead of <code>commit()</code></td><td>Use <code>commit()</code> in <code>_stamp_server_time()</code>.</td></tr>
+	<tr><td>Warning <i>"saved but updated_at was not stamped"</i>, yet the field exists</td><td>The check on <code>commit()</code>'s return value was too strict</td><td>Harmless. Don't judge success by <code>commit()</code>'s return value.</td></tr>
+	<tr><td><code>list_results()</code> returns results of other quizzes</td><td>The <code>quizId</code> filter was dropped (no <code>chain</code>)</td><td>Give the first <code>where()</code> <code>FirestoreQuery.OPERATOR.AND</code> as its last argument.</td></tr>
+	<tr><td><code>list_results()</code> is refused or returns <code>[]</code> although results exist</td><td><code>teacher_id</code> is not the signed-in UID, or the <code>teacherId</code> stored in the results is wrong</td><td>Pass <code>Firebase.Auth.auth.localid</code>. In <code>add_result()</code>, copy <code>teacherId</code> from the loaded quiz.</td></tr>
+	<tr><td><code>delete_quiz()</code> does nothing, or the log shows <i>"Trying to return a value of type Nil ... bool"</i></td><td>The server refused the delete (rules), and the plugin's failure path errors</td><td>Check the delete rules. They must not use <code>request.resource</code>. Only the quiz's teacher can delete.</td></tr>
+	<tr><td><code>list_quizzes()</code> returns <code>[]</code> but quizzes exist</td><td><code>TEACHER_FIELD</code> does not match the real field name, or the stored value is not that teacher's UID</td><td>Open one quiz in the console and compare the field name and value.</td></tr>
+    <tr><td><code>get_quiz()</code> returns <code>{}</code></td><td>Quiz deleted, wrong ID, or not allowed to read</td><td>Check the ID. Look in the Output log.</td></tr>
+    <tr><td><code>get_quiz()</code> returns the quiz but <code>questions</code> is empty</td><td>The question query failed, or the quiz truly has none</td><td>Treat as unavailable, or check the log for a query error.</td></tr>
+    <tr><td><code>submitted_at</code> missing on a result</td><td><code>score</code> was not in the result, so the stamp was refused</td><td>Always include <code>score</code>.</td></tr>
+    <tr><td>A field you removed in the editor is still in Firestore</td><td>Updates only touch the keys you send</td><td>Send an empty value instead of leaving the key out.</td></tr>
+    <tr><td>After a failed save, a half-finished quiz appears in the list</td><td><code>upload_quiz()</code> is not atomic and the ID was lost with the <code>""</code> result</td><td>Use the retry-safe pattern from <a href="#upload_quiz"><code>upload_quiz</code></a>. Delete the leftover with <code>delete_quiz()</code>.</td></tr>
+    <tr><td>Console shows <i>"The query requires an index"</i></td><td>A query uses <code>order_by</code> with another filter</td><td>Open the link in the error message and create the index.</td></tr>
+    <tr><td><code>GET DOCUMENT ... null</code> errors during <code>upload_quiz()</code></td><td>Normal "does it exist yet?" checks on new documents</td><td>Ignore.</td></tr>
+    <tr><td><code>get_quiz ... not found</code> red error after deleting</td><td>You asked for a quiz that no longer exists</td><td>Expected. Change <code>push_error</code> to <code>push_warning</code> if you want it quieter.</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h2 id="14-testing">14. Testing</h2>
+
+<p><code>firebase_test.gd</code> runs every function in order against your real Firestore and prints <code>PASS</code> or <code>FAIL</code> per check.</p>
+
+<p><b>How to run</b></p>
+
+<ol>
+  <li>Sign in first. The script stops with an error if nobody is signed in.</li>
+  <li>Attach <code>firebase_test.gd</code> to a <code>Node</code> in a scene you only reach after login (a temporary child on your teacher menu works). It starts by itself.</li>
+  <li>Read the Output panel. The last line gives the totals.</li>
+</ol>
+
+<p><b>What it covers (34 checks)</b></p>
+
+<table>
+  <thead>
+    <tr><th>Step</th><th>Function</th><th>Checks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>cleanup</td><td>Deletes leftover quizzes whose name starts with <code>[TEST]</code>.</td></tr>
+    <tr><td>1</td><td><code>upload_quiz</code> (create)</td><td>Returns an ID.</td></tr>
+    <tr><td>2</td><td><code>get_quiz</code></td><td>Fields, extra field, 2 questions in order, <code>order</code>, IDs, options, <code>updated_at</code> present and a date.</td></tr>
+    <tr><td>3</td><td><code>list_quizzes</code></td><td>Quiz listed, no questions inside.</td></tr>
+    <tr><td>4</td><td><code>upload_quiz</code> (edit)</td><td>Same ID, name changed, removed question gone, new question added, kept question keeps ID, <code>updated_at</code> moves forward.</td></tr>
+    <tr><td>5</td><td><code>add_result</code>, <code>list_results</code></td><td>Saved, extra field kept, <code>submitted_at</code> stamped, another quiz ID returns nothing.</td></tr>
+    <tr><td>6</td><td><code>delete_quiz</code></td><td>Returns true, quiz gone, questions gone.</td></tr>
+  </tbody>
+</table>
+
+<p><b>After a run</b></p>
+
+<ul>
+  <li>Each run leaves one result marked <code>"test": true</code>. Delete it in the console, or as the quiz's teacher.</li>
+  <li>The <code>GET DOCUMENT ... null</code> errors and one <code>quiz ... not found</code> error are expected. Judge by the <code>PASS</code>/<code>FAIL</code> lines.</li>
+  <li>Run it again after changing the rules, the plugin version or <code>FirebaseManager.gd</code>. It is the quickest way to find out what broke.</li>
+</ul>
+
+<hr/>
+
+<h2 id="15-known-limitations">15. Known limitations</h2>
+
+<table>
+  <thead>
+	<tr><th>Limitation</th><th>Detail</th></tr>
+  </thead>
+  <tbody>
+	<tr><td><b>Writes are not atomic</b></td><td><code>upload_quiz()</code> and <code>delete_quiz()</code> are several separate writes. A dropped connection can leave a partly saved or partly deleted quiz. For atomic saves use a Cloud Function or a batched write.</td></tr>
+	<tr><td><b><code>add_result()</code> doesn't return the new ID</b></td><td>Use <code>list_results()</code> if you need it.</td></tr>
+    <tr><td><b><code>delete_quiz()</code> keeps results</b></td><td>By design. Your UI must handle a result whose quiz no longer exists.</td></tr>
+	<tr><td><b>No student-side result list</b></td><td><code>list_results()</code> filters by teacher. A student history needs a second function filtering by <code>studentId</code>, and the student's UID must be the filter (the rules require it).</td></tr>
+	<tr><td><b>No <code>update_result()</code></b></td><td>Teacher feedback or regrading on an existing result is not written yet. The helper <code>_upsert_doc()</code> is the building block.</td></tr>
+	<tr><td><b>No paging</b></td><td><code>list_quizzes()</code> and <code>list_results()</code> return everything that matches. Fine for dozens or low hundreds.</td></tr>
+	<tr><td><b>Scoring is client-side</b></td><td>The app calculates the score, so a modified client could send a false one. For graded or competitive use, validate on the server (Cloud Function).</td></tr>
+	<tr><td><b>Roles are not enforced by the rules</b></td><td>Any signed-in user can create a quiz with their own UID as <code>teacherId</code>. To restrict this to teachers, add a role check against <code>users/{uid}</code> to the <code>quizzes</code> create rule.</td></tr>
+	<tr><td><b>Removed fields stay</b></td><td>See <a href="#37-fields-that-never-disappear-on-their-own">3.7</a>.</td></tr>
+	<tr><td><b>Not atomic against double calls</b></td><td>Two simultaneous <code>upload_quiz()</code> calls for the same quiz can conflict. Disable the Save button while it runs.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
