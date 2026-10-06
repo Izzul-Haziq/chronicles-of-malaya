@@ -7,7 +7,7 @@ class_name questions_card
 
 var question_number : int
 var points : int
-var correct_option_id : String
+var correct_option_id : Array
 
 var question : String
 var image_url : String
@@ -51,11 +51,6 @@ func show_options():
 	
 	for answers in options:
 		init_options(answers, group)
-	
-	#for questions in options:
-		#init_options(question, options[question], group)
-	
-	##TODO do shuffle the node child
 
 
 var Answer_Opt = preload("uid://btnbdbwfwl7ap")
@@ -70,9 +65,9 @@ func init_options(answer_option : Dictionary, button_group:ButtonGroup):
 
 func get_selected_ids() -> Array:
 	var ids: Array = []
-	for opt in answer_container.get_children():
+	for opt : Answer_Option in answer_container.get_children():
 		if opt.is_selected():
-			ids.append(opt.answer_id)
+			ids.append(opt.question_id)
 	return ids
 
 func sumbit():

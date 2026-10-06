@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bmas1chm7fgte"]
+
+[ext_resource type="Script" uid="uid://dgftwrqr3wccm" path="res://Quiz/Quiz_Edit/Question_Edit_Card/question_edit_card.gd" id="1_vdqa1"]
+
+[node name="Question_edit_card" type="PanelContainer" unique_id=110449309 node_paths=PackedStringArray("add_opt")]
+custom_minimum_size = Vector2(500, 300)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vdqa1")
+add_opt = NodePath("MarginContainer/ScrollContainer/VBoxContainer/Add_Opt")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1401493221]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=1639018930]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=1094937641]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Question Header" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1481197792]
+layout_mode = 2
+
+[node name="Qnumber" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Question Header" unique_id=1204705752]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Question"
+
+[node name="Delete" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/Question Header" unique_id=1458080530]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Delete"
+
+[node name="hearderSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1017103119]
+layout_mode = 2
+
+[node name="ImageContainer" type="CenterContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=892088196]
+layout_mode = 2
+
+[node name="ImageDiagram" type="TextureRect" parent="MarginContainer/ScrollContainer/VBoxContainer/ImageContainer" unique_id=1743650908]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuestionEdit" type="TextEdit" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1484180718]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(470, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+placeholder_text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ad quis mollit quos animi deleniti beatae nemo. Elit amet ipsum voluptas illo. Aliquip architecto reprehenderit adipisci aliquip eos blanditiis magnam.
+Nisi ratione modi aliquip eiusmod sit veniam fugit. Amet nulla mollit deleniti magna reprehenderit aute adipisci. Consectetur fugit eiusmod quia odio iusto pariatur atque dignissimos architecto sequi eius aspernatur. "
+wrap_mode = 1
+
+[node name="QuestionSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=282399673]
+layout_mode = 2
+
+[node name="TypeCheck" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=541125948]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Multiple Choice?"
+
+[node name="QuestionSeparator2" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1362244851]
+layout_mode = 2
+
+[node name="AnswerContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1819051062]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Add_Opt" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=332518629]
+layout_mode = 2
+text = "Add option"
