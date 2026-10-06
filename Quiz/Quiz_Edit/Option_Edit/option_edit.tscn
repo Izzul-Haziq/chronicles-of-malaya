@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dsjwydia5m4ci"]
+
+[ext_resource type="Script" uid="uid://da08snoq53v4m" path="res://Quiz/Quiz_Edit/Option_Edit/option_edit.gd" id="1_h20gv"]
+[ext_resource type="FontFile" uid="uid://batt3fv61uebp" path="res://src/Local/Font/DejaVuSans.ttf" id="1_tqcsy"]
+
+[node name="Option_Edit" type="PanelContainer" unique_id=2089750792]
+custom_minimum_size = Vector2(480, 45)
+anchors_preset = -1
+anchor_right = 0.75
+anchor_bottom = 0.125
+offset_right = -440.0
+offset_bottom = -5.0
+script = ExtResource("1_h20gv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=474379223]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=487932256]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1090859807]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1171899059]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_tqcsy")
+text = "○"
+vertical_alignment = 1
+
+[node name="AnswerText" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1194288516]
+unique_name_in_owner = true
+visible = false
+custom_maximum_size = Vector2(376, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 11
+text = "Option 1 Lorem ipsum dolor sit amet, consect"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AnswerEdit" type="LineEdit" parent="MarginContainer/HBoxContainer" unique_id=1234405713]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+placeholder_text = "Add answer text"

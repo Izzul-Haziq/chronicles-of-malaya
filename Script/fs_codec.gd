@@ -36,6 +36,7 @@ static func from_value(v: Dictionary):
 		return arr
 	if v.has("mapValue"):
 		return from_fields(v.mapValue.get("fields", {}))
+	if v.has("timestampValue"): return v.timestampValue    # ISO string like "2026-10-05T08:30:12.123456Z"
 	return null
 
 static func from_fields(f: Dictionary) -> Dictionary:
