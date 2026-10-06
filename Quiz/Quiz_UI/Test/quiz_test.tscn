@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://be8blt8nu54tp" path="res://Quiz/Quiz_UI/Test/quiz_test.gd" id="1_mgsy2"]
 [ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="2_el2gv"]
+[ext_resource type="Script" uid="uid://d26e21ka72va7" path="res://Quiz/Quiz_UI/Test/firebase_test.gd" id="3_el2gv"]
 
 [node name="Quiz Test" type="Control" unique_id=6620166]
 layout_mode = 3
@@ -45,5 +46,8 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "upload"
+
+[node name="Firebase Test" type="Node" parent="." unique_id=209463260]
+script = ExtResource("3_el2gv")
 
 [editable path="Card_Track"]

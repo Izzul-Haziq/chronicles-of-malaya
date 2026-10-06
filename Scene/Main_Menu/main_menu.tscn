@@ -257,6 +257,14 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Username"
 
+[node name="test" type="Button" parent="." unique_id=269449567]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 129.0
+offset_right = 599.0
+offset_bottom = 162.0
+text = "test quiz"
+
 [connection signal="pressed" from="MainView/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="MainView/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

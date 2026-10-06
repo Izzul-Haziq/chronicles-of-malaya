@@ -6,6 +6,10 @@ var MAIN_MENU = load("uid://c60voppny3tta")
 var CHAPTER_SELECT = load("uid://7ttx2g8octq1")
 var QUIZ_MENU = load("uid://csrkilu7mcpx2")
 var QUIZ_MAIN = load("uid://c05ovo6m5hglr")
+var QUIZ_TEST = load("uid://dlqisbfgjajuv")
+var QUIZ_GAME = load("uid://bi357ay4m8ue")
+
+
 
 func disable_UI(UI, isdisable : bool):
 	if UI is Control:
