@@ -7,44 +7,44 @@ var questions : Array
 # Called when the node enters the scene tree for the first time.
 @onready var upload: Button = $upload
 func _ready() -> void:
-	upload.connect("pressed", _test_questions)
+	upload.connect("pressed", _test_get_result)
 	
 	
 	
 	return
-	quiz_data.set("CreatorID", "mDTqNgHdxVNeiZe4qUGx5uLiE822")
-	#quiz_data.set("Date_Created", "date?") #TODO need global function to handle this data
-	
-	quiz_data.set("Description", "Test quiz")
-	quiz_data.set("Question_Amount", 1)
-	quiz_data.set("Quiz_Name", "Test 1")
-	quiz_data.set("Visibility", 0)
-	
-	var questions_1 : Dictionary = {
-		"correct_option_id": "b",
-		"explanation": "Francis Light memperoleh Pulau Pinang daripada Sultan Kedah pada tahun 1786 sebagai pangkalan perdagangan British.",
-		"image_url": null,
-		"options": [
-			{"id": "a", "text": "Stamford Raffles"},
-			{"id": "b", "text": "Francis Light"},
-			{"id": "c", "text": "J.W.W. Birch"},
-			{"id": "d", "text": "Frank Swettenham"},
-		],
-		"order": 2,
-		"points": 1,
-		"question": "Siapakah yang mewakili Syarikat Hindia Timur British dalam perolehan Pulau Pinang daripada Sultan Kedah pada tahun 1786?",
-		"type": "single",
-	}
-	
-	questions.append(questions_1)
-	
-	quiz_data.set("questions", questions)
-	
-	setup_question_card()
-	setup_question_card()
-	setup_question_card()
-	
-	FirebaseManager.upload_quiz(quiz_data)
+	#quiz_data.set("CreatorID", "mDTqNgHdxVNeiZe4qUGx5uLiE822")
+	##quiz_data.set("Date_Created", "date?") #TODO need global function to handle this data
+	#
+	#quiz_data.set("Description", "Test quiz")
+	#quiz_data.set("Question_Amount", 1)
+	#quiz_data.set("Quiz_Name", "Test 1")
+	#quiz_data.set("Visibility", 0)
+	#
+	#var questions_1 : Dictionary = {
+		#"correct_option_id": "b",
+		#"explanation": "Francis Light memperoleh Pulau Pinang daripada Sultan Kedah pada tahun 1786 sebagai pangkalan perdagangan British.",
+		#"image_url": null,
+		#"options": [
+			#{"id": "a", "text": "Stamford Raffles"},
+			#{"id": "b", "text": "Francis Light"},
+			#{"id": "c", "text": "J.W.W. Birch"},
+			#{"id": "d", "text": "Frank Swettenham"},
+		#],
+		#"order": 2,
+		#"points": 1,
+		#"question": "Siapakah yang mewakili Syarikat Hindia Timur British dalam perolehan Pulau Pinang daripada Sultan Kedah pada tahun 1786?",
+		#"type": "single",
+	#}
+	#
+	#questions.append(questions_1)
+	#
+	#quiz_data.set("questions", questions)
+	#
+	#setup_question_card()
+	#setup_question_card()
+	#setup_question_card()
+	#
+	#FirebaseManager.upload_quiz(quiz_data)
 
 var questions_card_node = preload("uid://bk2b5dcjwvcd4")
 func setup_question_card():
@@ -58,6 +58,10 @@ func init_card(question_dict : Dictionary):
 	
 	card_track.add_card(initialized_card)
 	#add_child(initialized_card)
+
+func _test_get_result():
+	var results = await FirebaseManager.list_results("63678d3430a8510d5b90", Firebase.Auth.auth.localid)
+	print(results)
 
 func _test_questions() -> void:
 	quiz_data = await FirebaseManager.get_quiz("0b50097d53773cf8624a")
