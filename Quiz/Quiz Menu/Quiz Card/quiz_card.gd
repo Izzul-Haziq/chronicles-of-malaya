@@ -20,7 +20,7 @@ func _ready() -> void:
 	update()
 	#enter.pressed.connect(enter_quiz)
 	
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() and Quiz_Dict != {}:
 		button_setup()
 
 func button_setup():
