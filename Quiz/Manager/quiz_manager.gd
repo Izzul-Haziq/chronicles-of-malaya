@@ -1,6 +1,37 @@
 extends Node
 
 
+func load_quiz_with_retry(quiz_id: String, tries := 3) -> Dictionary:
+	LoadingOverlay.is_loading(true)
+	for i in tries:
+		var quiz: Dictionary = await FirebaseManager.get_quiz(quiz_id)
+		if not quiz.is_empty():
+			LoadingOverlay.is_loading(false)
+			return quiz
+		await get_tree().create_timer(1.0 * (i + 1)).timeout     # wait 1s, 2s, 3s
+	LoadingOverlay.is_loading(false)
+	return {}
+	
+
+var QUIZ_GAME = preload("uid://bi357ay4m8ue")
+func get_quiz_game(quiz_id : String):
+	var game : Quiz_Game = QUIZ_GAME.instantiate()
+	game.setup(quiz_id)
+	return game
+
+var _current_edit_quiz : String
+var QUIZ_EDIT = preload("uid://bncbsspfdemfl")
+func enter_edit_quiz(quiz_id : String):
+	if FirebaseManager.Role == 0:
+		return
+	_current_edit_quiz = quiz_id
+	SceneTransition.change_scene_to_packed(QUIZ_EDIT)
+
+func get_edit_quiz():
+	var the_id = _current_edit_quiz
+	_current_edit_quiz = ""
+	return the_id
+	
 
 #
 #signal quiz_ready

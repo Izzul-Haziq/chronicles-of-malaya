@@ -6,8 +6,12 @@ func _ready() -> void:
 		class_button.text = "Join Class"
 		##TODO check if in class
 	elif FirebaseManager.Role == 1:
+		class_button.disabled = false
 		class_button.text = "Manage Class"
+		class_button.pressed.connect(_is_teacher)
 
+func _is_teacher():
+	SceneTransition.change_scene_to_packed(Global.QUIZ_MANAGE)
 
 func _on_ch_quiz_button_pressed() -> void:
 	SceneTransition.change_scene_to_packed(Global.QUIZ_MENU, 2.5)

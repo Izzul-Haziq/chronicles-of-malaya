@@ -1,4 +1,5 @@
 extends Control
+class_name Quiz_Edit
 
 @onready var card_track: Card_Track = %Card_Track
 @export var info: Button
@@ -8,14 +9,18 @@ extends Control
 @export var save_n_quit: Button
 
 var Quiz_Dict : Dictionary
+var id : String
 
 func setup(quiz_id : String):
-	Quiz_Dict = await FirebaseManager.get_quiz(quiz_id)
+	Quiz_Dict = await QuizManager.load_quiz_with_retry(quiz_id)#FirebaseManager.get_quiz(quiz_id)
+	id = Quiz_Dict["id"]
 
 var quiz_name : String
-var questions : Array[Dictionary]
+var questions : Array
 
 func _ready() -> void:
+	await setup(QuizManager.get_edit_quiz())
+	
 	if Quiz_Dict != {}:
 		q_name_line_edit.text = Quiz_Dict["name"]
 		questions = Quiz_Dict["questions"]
@@ -52,7 +57,7 @@ func upload():
 		questions.append(q.submit())
 	
 	Quiz_Dict = {
-		"id" : "",
+		"id" : id,
 		"name" : q_name_line_edit.text,
 		"teacherId" : Firebase.Auth.auth.localid,
 		"questions" : questions
@@ -60,3 +65,4 @@ func upload():
 	var new_id = await FirebaseManager.upload_quiz(Quiz_Dict)
 	LoadingOverlay.is_loading(false)
 	print("Quiz success upload : ", new_id)
+	SceneTransition.change_scene_to_packed(Global.QUIZ_MANAGE)

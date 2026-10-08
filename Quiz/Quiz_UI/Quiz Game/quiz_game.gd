@@ -1,14 +1,19 @@
 extends Control
+class_name Quiz_Game
 
 @onready var card_track: Card_Track = $Card_Track
 
-var q_id : String = "5e786a81c70b92b3f002"
-
+var q_id : String
 var Quiz : Dictionary
-
 var Questions : Array
 # Called when the node enters the scene tree for the first time.
+
+func setup(quiz_id : String):
+	q_id = quiz_id
+
 func _ready() -> void:
+	if !q_id:
+		return
 	await get_quiz_dict()
 	Questions = Quiz["questions"]
 	
@@ -17,7 +22,7 @@ func _ready() -> void:
 
 func get_quiz_dict():
 	LoadingOverlay.is_loading(true)
-	Quiz = await FirebaseManager.get_quiz(q_id)
+	Quiz = await QuizManager.load_quiz_with_retry(q_id)
 	LoadingOverlay.is_loading(false)
 
 var questions_card_node = preload("uid://bk2b5dcjwvcd4")

@@ -20,10 +20,18 @@ func pull_userdata(_Auths = "null"):
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
 	Log_in_success.emit()
-	var auth = Firebase.Auth.auth
+	var auth = Firebase.Auth.auth ##TODO this might cause some error, need retry
+	uid = auth.localid
 	if auth.localid:
-		var collection : FirestoreCollection = Firebase.Firestore.collection("users")
-		var document = await collection.get_doc(auth.localid)
+		#var collection : FirestoreCollection = Firebase.Firestore.collection("users")
+		#var document = await collection.get_doc(auth.localid)
+		var document = null
+		var try : int = 0
+		while !document and try <= 5:
+			document = await _get_data("users", auth.localid)
+			try += 1
+			print("pull data try: ", try)
+		
 		if document:
 			for key in document.keys():
 				var value = document.get_value(key)
@@ -34,10 +42,16 @@ func pull_userdata(_Auths = "null"):
 			print(document.error)
 		else:
 			print("No User found")
+	
 	print(UserData)
 	Data_Updated.emit()
 	parse_data(UserData)
 	LoadingOverlay.FetchingSending_data.emit(false)
+
+func _get_data(col : String, doc : String):
+	var collection : FirestoreCollection = Firebase.Firestore.collection(col)
+	var document = await collection.get_doc(doc)
+	return document
 
 func logout_account():
 	Firebase.Auth.logout()
@@ -53,6 +67,7 @@ var Role : int # 0 = Student, 1 = Teacher, 2 = Abnormal
 var Username : String
 var Email : String
 var Register_Time : Dictionary[String,int]
+var uid : String
 
 func parse_data(user_data : Dictionary) -> void:
 	Role = user_data["Role"]
