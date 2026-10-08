@@ -39,6 +39,7 @@ func _ready() -> void:
 	
 	question_edit.text = question
 	show_options()
+	set_selected_ids()
 	
 	add_opt.pressed.connect(_add_edit_opt)
 
@@ -77,6 +78,11 @@ func init_options(answer_option : Dictionary, button_group:ButtonGroup):
 	Options_node.append(init_Opt)
 	
 	question_type_change.connect(init_Opt.update_type)
+
+func set_selected_ids():
+	for Opt in Options_node:
+		if Opt.option_id in correct_option_id:
+			Opt.button.button_pressed = true
 
 func get_selected_ids() -> Array:
 	var ids: Array = []
