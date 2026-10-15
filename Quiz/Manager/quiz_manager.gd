@@ -13,11 +13,16 @@ func load_quiz_with_retry(quiz_id: String, tries := 3) -> Dictionary:
 	return {}
 	
 
+var _current_quiz_game : String
 var QUIZ_GAME = preload("uid://bi357ay4m8ue")
-func get_quiz_game(quiz_id : String):
-	var game : Quiz_Game = QUIZ_GAME.instantiate()
-	game.setup(quiz_id)
-	return game
+func enter_quiz_game(quiz_id : String):
+	_current_quiz_game = quiz_id
+	SceneTransition.change_scene_to_packed(QUIZ_GAME)
+
+func get_quiz_game():
+	var the_id = _current_quiz_game
+	_current_quiz_game = ""
+	return the_id
 
 var _current_edit_quiz : String
 var QUIZ_EDIT = preload("uid://bncbsspfdemfl")

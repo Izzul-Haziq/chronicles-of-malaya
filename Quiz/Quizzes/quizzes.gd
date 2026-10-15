@@ -1,0 +1,27 @@
+extends Control
+@onready var quiz_container: VBoxContainer = %QuizContainer
+
+func _ready() -> void:
+	var teach_id : Array = FirebaseManager.UserData.get("TeacherID")
+	if teach_id[0]:
+		load_quiz_card(teach_id[0])
+
+func load_quiz_card(teacherId):
+	LoadingOverlay.is_loading(true)
+	var Quiz : Array = await FirebaseManager.list_quizzes(teacherId)
+	
+	for q in Quiz:
+		_initialize_quiz_card(q)
+	
+	LoadingOverlay.is_loading(false)
+
+var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
+func _initialize_quiz_card(quiz_dict : Dictionary):
+	var init_quiz_card : quiz_card = QUIZ_CARD.instantiate()
+	init_quiz_card.setup(quiz_dict)
+	
+	quiz_container.add_child(init_quiz_card)
+
+
+func _on_back_button_pressed() -> void:
+	SceneTransition.change_scene_to_packed(Global.QUIZ_MAIN, 2.0)

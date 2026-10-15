@@ -12,6 +12,7 @@ func setup(quiz_id : String):
 	q_id = quiz_id
 
 func _ready() -> void:
+	q_id = await QuizManager.get_quiz_game()
 	if !q_id:
 		return
 	await get_quiz_dict()
