@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="1_i3gjp"]
 [ext_resource type="Script" uid="uid://c5crf2bwgmt5u" path="res://Quiz/Quiz_Edit/quiz_edit.gd" id="1_uf0l1"]
+[ext_resource type="Script" uid="uid://x3x1r4jgxd0w" path="res://Quiz/Quiz_Edit/quiz_data_panel.gd" id="3_2ij7n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ij7n"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.9647059)
 
 [node name="Quiz_Edit" type="Control" unique_id=1349250284 node_paths=PackedStringArray("info", "add_question", "save_n_quit")]
 layout_mode = 3
@@ -13,7 +17,7 @@ grow_vertical = 2
 script = ExtResource("1_uf0l1")
 info = NodePath("HBoxContainer/Info")
 add_question = NodePath("HBoxContainer/Add Question")
-save_n_quit = NodePath("Quiz_Data_panel/MarginContainer/VBoxContainer/SavenQuit")
+save_n_quit = NodePath("Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer/SavenQuit")
 
 [node name="Card_Track" parent="." unique_id=1267061194 node_paths=PackedStringArray("left_button", "right_button") instance=ExtResource("1_i3gjp")]
 unique_name_in_owner = true
@@ -21,7 +25,7 @@ layout_mode = 1
 left_button = NodePath("../Left")
 right_button = NodePath("../Right")
 
-[node name="Quiz_Data_panel" type="PanelContainer" parent="." unique_id=319944050]
+[node name="Quiz_Data_panel" type="PanelContainer" parent="." unique_id=319944050 node_paths=PackedStringArray("quiz_edit")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(514, 278)
@@ -37,6 +41,9 @@ offset_right = 257.0
 offset_bottom = 139.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ij7n")
+script = ExtResource("3_2ij7n")
+quiz_edit = NodePath("..")
 
 [node name="MarginContainer" type="MarginContainer" parent="Quiz_Data_panel" unique_id=1289701979]
 layout_mode = 2
@@ -56,10 +63,34 @@ text = "Quiz Name"
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SavenQuit" type="Button" parent="Quiz_Data_panel/MarginContainer/VBoxContainer" unique_id=1015335254]
+[node name="LastUpdateLabel" type="Label" parent="Quiz_Data_panel/MarginContainer/VBoxContainer" unique_id=1822132733]
+layout_mode = 2
+text = "Last Update"
+
+[node name="Q_LastUpdateLabel" type="Label" parent="Quiz_Data_panel/MarginContainer/VBoxContainer" unique_id=1938087891]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Quiz_Data_panel/MarginContainer/VBoxContainer" unique_id=346167432]
 layout_mode = 2
 size_flags_vertical = 10
+
+[node name="CloseButton" type="Button" parent="Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1942321456]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="SavenQuit" type="Button" parent="Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1015335254]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
 text = "Save and Quit"
+
+[node name="Quit" type="Button" parent="Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=672353739]
+layout_mode = 2
+text = "Quit"
 
 [node name="Left" type="Button" parent="." unique_id=1984272620]
 layout_mode = 1

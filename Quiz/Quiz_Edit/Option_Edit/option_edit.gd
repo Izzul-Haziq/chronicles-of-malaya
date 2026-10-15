@@ -4,6 +4,7 @@ class_name Edit_Answer_Option
 @onready var button: Button = %Button
 @onready var icon_label: Label = %Icon
 @onready var answer_edit: LineEdit = %AnswerEdit
+@onready var delete: Button = %Delete
 
 var question_type = "single"
 var option_id : String
@@ -22,7 +23,8 @@ func _ready() -> void:
 	if question_text: answer_edit.text = question_text
 	
 	update_icon(button.button_pressed)
-	button.connect("toggled", update_icon)
+	button.toggled.connect(update_icon)
+	delete.pressed.connect(delete_node)
 	
 	button.button_group = button_group
 
@@ -44,3 +46,6 @@ func update_icon(toggle: bool) -> void:
 
 func is_selected() -> bool:
 	return button.button_pressed
+
+func delete_node() -> void:
+	queue_free()

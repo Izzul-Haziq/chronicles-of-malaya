@@ -75,12 +75,12 @@ func init_options(answer_option : Dictionary, button_group:ButtonGroup):
 	init_Opt.setup(opt_id, text, type, button_group)
 	
 	answer_container.add_child(init_Opt)
-	Options_node.append(init_Opt)
+	#Options_node.append(init_Opt)
 	
 	question_type_change.connect(init_Opt.update_type)
 
 func set_selected_ids():
-	for Opt in Options_node:
+	for Opt : Edit_Answer_Option in answer_container.get_children():
 		if Opt.option_id in correct_option_id:
 			Opt.button.button_pressed = true
 
@@ -96,7 +96,7 @@ func submit():
 	correct_option_id = get_selected_ids()
 	
 	options.clear()
-	for opt : Edit_Answer_Option in Options_node:
+	for opt : Edit_Answer_Option in answer_container.get_children():
 		var dict = {
 			"id" : opt.option_id,
 			"text" : opt.answer_edit.text
