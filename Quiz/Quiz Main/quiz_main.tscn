@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d383m147gene1" path="res://Quiz/Quiz Main/quiz_main.gd" id="2_7663o"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="3_kxb2s"]
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_xx3va"]
+[ext_resource type="Script" uid="uid://coe4do1vjk8cb" path="res://Quiz/Quiz Main/class_join.gd" id="5_xx3va"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb013"]
 
@@ -81,12 +82,13 @@ script = ExtResource("2_7663o")
 layout_mode = 1
 
 [node name="Panel" type="Panel" parent="." unique_id=354913919]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1375
-anchor_top = 0.26666668
-anchor_right = 0.8625
-anchor_bottom = 0.73333335
+anchor_left = 0.0515625
+anchor_top = 0.24444446
+anchor_right = 0.9484375
+anchor_bottom = 0.75555557
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
@@ -105,7 +107,7 @@ theme_override_constants/margin_bottom = 50
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1509623985]
 layout_mode = 2
-theme_override_constants/separation = 75
+theme_override_constants/separation = 25
 alignment = 1
 
 [node name="ChQuizButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1319719143]
@@ -114,14 +116,20 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "Chapter's Quiz"
 
-[node name="ClassButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1222303107]
+[node name="JoinButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1222303107]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 disabled = true
 text = "Join Class"
 
-[node name="Label" type="Label" parent="." unique_id=421152637]
+[node name="QuizzesButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1891998288]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Quizzes"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=421152637]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.315625
@@ -132,6 +140,7 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "Quiz"
 horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Back Button" type="Button" parent="." unique_id=1561592514]
@@ -147,6 +156,76 @@ icon = ExtResource("3_kxb2s")
 flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
+
+[node name="ClassJoin Popup" type="Control" parent="." unique_id=348317681]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HideButton" type="Button" parent="ClassJoin Popup" unique_id=723198065]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="ClassJoin" type="PanelContainer" parent="ClassJoin Popup" unique_id=1864155020]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -89.0
+offset_right = 160.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_xx3va")
+
+[node name="MarginContainer" type="MarginContainer" parent="ClassJoin Popup/ClassJoin" unique_id=1762893990]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ClassJoin Popup/ClassJoin/MarginContainer" unique_id=318081086]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="JoinClassLabel" type="Label" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer" unique_id=1925649074]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Enter Teacher code"
+horizontal_alignment = 1
+
+[node name="JoinCodeEdit" type="LineEdit" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer" unique_id=787019277]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+placeholder_text = "Enter Code"
+alignment = 1
+max_length = 7
+
+[node name="JoinClassButton" type="Button" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer" unique_id=1564009937]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Join class"
 
 [connection signal="pressed" from="Panel/MarginContainer/HBoxContainer/ChQuizButton" to="." method="_on_ch_quiz_button_pressed"]
 [connection signal="pressed" from="Back Button" to="." method="_on_back_button_pressed"]
