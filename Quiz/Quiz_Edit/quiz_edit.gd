@@ -8,6 +8,7 @@ class_name Quiz_Edit
 @onready var quiz_data_panel: PanelContainer = %Quiz_Data_panel
 @export var save_n_quit: Button
 
+signal data_pulled
 var Quiz_Dict : Dictionary
 var id : String
 
@@ -19,7 +20,10 @@ var quiz_name : String
 var questions : Array
 
 func _ready() -> void:
-	await setup(QuizManager.get_edit_quiz())
+	var quizmanager_id = QuizManager.get_edit_quiz()
+	if quizmanager_id:
+		await setup(quizmanager_id)
+		data_pulled.emit()
 	
 	if Quiz_Dict != {}:
 		q_name_line_edit.text = Quiz_Dict["name"]
