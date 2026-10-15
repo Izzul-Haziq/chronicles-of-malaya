@@ -3,6 +3,7 @@ extends Control
 
 func _ready() -> void:
 	load_quiz_card()
+	setup_join_code()
 
 func load_quiz_card():
 	LoadingOverlay.is_loading(true)
@@ -23,3 +24,14 @@ func _initialize_quiz_card(quiz_dict : Dictionary):
 
 func _on_back_button_pressed() -> void:
 	SceneTransition.change_scene_to_packed(Global.QUIZ_MAIN)
+
+@onready var the_code_label: Label = %TheCodeLabel
+@onready var update_button: Button = %UpdateButton
+func setup_join_code():
+	await FirebaseManager._user_code_get()
+	update_code_text()
+	update_button.pressed.connect(FirebaseManager.update_new_join_code)
+	FirebaseManager.code_updated.connect(update_code_text)
+
+func update_code_text():
+	the_code_label.text = FirebaseManager.Current_Join_Code

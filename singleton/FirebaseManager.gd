@@ -6,17 +6,20 @@ signal Data_Updated
 signal SignUp_Data
 signal Log_in_success
 
+var userAuthExist : bool = false
+
 func _ready():
 	Firebase.Auth.login_succeeded.connect(pull_userdata)
 	SignUp_Data.connect(pull_userdata)
 	if Firebase.Auth.check_auth_file():
+		userAuthExist = true
 		LoadingOverlay.Authenticationing.emit(true)
 		print("Auth file exist")
 	else:
 		print("Auth file not found")
 	
 
-func pull_userdata(_Auths = "null"):
+func pull_userdata(_Auths):
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
 	Log_in_success.emit()
@@ -68,14 +71,39 @@ var Username : String
 var Email : String
 var Register_Time : Dictionary[String,int]
 var uid : String
+var TeacherID : Array
+#var TeacherCode : String
 
 func parse_data(user_data : Dictionary) -> void:
 	Role = user_data["Role"]
 	Username = user_data["Username"]
 	Email = user_data["Email"]
-	Register_Time.merge(user_data["Register_Timestamp"]) 
+	Register_Time.merge(user_data["Register_Timestamp"])
+	
+	if Role == 0:
+		TeacherID = user_data["TeacherID"]
+	
+	if Role == 1:
+		pass
+		#TeacherCode = user_data["TeacherCode"]
+	
+#TODO add function to erase all these var when logout
 
 ##TODO add func called frequently to check new quiz result
+
+func user_data_update():
+	var users_col : FirestoreCollection = Firebase.Firestore.collection("users")
+	var user_doc = await users_col.get_doc(uid)
+	if not user_doc is FirestoreDocument:
+		return false
+	if Role == 0:
+		user_doc["TeacherID"] = UserData.get("TeacherID")
+	
+	var new_doc = await users_col.update(user_doc)
+	if not new_doc is FirestoreDocument:
+		return false
+	parse_data(UserData)
+	return true
 
 ###############################################
 ########### Quiz Related ##################
@@ -283,3 +311,113 @@ func _run_query(query: FirestoreQuery) -> Array:
 		push_error("FirebaseManager: query failed")
 		return []
 	return docs
+
+func format_time_short(d: Dictionary, field: String) -> String:
+	var unix := _time_unix(d, field)
+	if unix == 0:
+		return "-"
+	unix += int(Time.get_time_zone_from_system().bias) * 60
+	var t := Time.get_datetime_dict_from_unix_time(unix)
+	return "%02d/%02d/%d %02d:%02d" % [t.day, t.month, t.year, t.hour, t.minute]
+
+###############################################
+########### Quiz Join Related ##################
+##############################################
+
+const JOINCODES = "joinCodes"
+var Current_Join_Code : String
+signal code_updated
+##TODO also student part of joining
+
+func update_new_join_code():
+	if Role != 1:
+		print("Not teacher")
+		return
+	LoadingOverlay.is_loading(true)
+	
+	var new_code : String
+	while true:
+		new_code = _generate_join_code()
+		if not await _is_code_exist(new_code):
+			break
+	
+	if Current_Join_Code != "":
+		_delete_join_code(Current_Join_Code)
+	
+	_add_join_code(new_code)
+	Current_Join_Code = new_code
+	#TeacherCode = new_code ##TODO remove this later u know why
+	_user_code_update()
+	code_updated.emit()
+	LoadingOverlay.is_loading(false)
+
+func _user_code_update():
+	var col : FirestoreCollection = Firebase.Firestore.collection("users")
+	var doc = await col.get_doc(uid)
+	doc["TeacherCode"] = Current_Join_Code
+	var new_doc = await col.update(doc)
+	if not new_doc is FirestoreDocument:
+		return false
+	return true
+
+func _user_code_get():
+	if !UserData.get("TeacherCode"):
+		return UserData.get("TeacherCode")
+	var col : FirestoreCollection = Firebase.Firestore.collection("users")
+	var doc = await col.get_doc(uid)
+	if not doc is FirestoreDocument:
+		return ""
+	Current_Join_Code = doc["TeacherCode"]
+	print(Current_Join_Code)
+	return doc["TeacherCode"]
+
+func _add_join_code(newcode : String):
+	var code_collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
+	var data : Dictionary ={
+		TEACHER_FIELD : uid
+	}
+	var doc = await code_collection.add(newcode, data)
+	if not doc is FirestoreDocument:
+		return false
+	return true
+
+func _delete_join_code(old_code : String):
+	var collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
+	var doc = await collection.get_doc(old_code)
+	if not doc is FirestoreDocument:
+		return false
+	await collection.delete(doc)
+	return true
+
+func _is_code_exist(new_code : String) -> bool:
+	var collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
+	var doc = await collection.get_doc(new_code)
+	if not doc is FirestoreDocument:
+		return false
+	return true
+
+const ALPHABET := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+func _generate_join_code(length: int = 7) -> String:
+	var crypto := Crypto.new()
+	var code := ""
+	var bytes := crypto.generate_random_bytes(length)  # overshoot, we drop extras
+	for i in length:
+		code += ALPHABET[bytes[i] % 32]  # 256 % 32 == 0, no bias
+	return code
+# "K7M2XQ9"  -> 7 chars, 35 bits
+
+func Join_class(code):
+	LoadingOverlay.is_loading(true)
+	var col : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
+	var doc = await col.get_doc(code)
+	if not doc is FirestoreDocument:
+		LoadingOverlay.is_loading(false)
+		return false
+	
+	var join_teacherId = doc[TEACHER_FIELD]
+	#TeacherID.append(join_teacherId)
+	UserData["TeacherID"].append(join_teacherId)
+	user_data_update()
+	LoadingOverlay.is_loading(false)
+	return true
