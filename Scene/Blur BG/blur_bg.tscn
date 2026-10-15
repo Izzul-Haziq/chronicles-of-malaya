@@ -6,7 +6,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qe5je"]
 shader = ExtResource("2_7efwd")
 shader_parameter/blur_radius = 8
-shader_parameter/blur_scale = 1.5000000712500001
+shader_parameter/blur_scale = 1.50000007125
 shader_parameter/darkness = 0.398000018905
 shader_parameter/fade_direction = 0
 shader_parameter/fade_cutoff = 1.0
@@ -34,6 +34,7 @@ expand_mode = 3
 stretch_mode = 6
 
 [node name="Blur" type="ColorRect" parent="." unique_id=1701833262]
+visible = false
 material = SubResource("ShaderMaterial_qe5je")
 layout_mode = 1
 anchors_preset = 15
@@ -41,3 +42,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="dark" type="ColorRect" parent="." unique_id=1810173786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58431375)

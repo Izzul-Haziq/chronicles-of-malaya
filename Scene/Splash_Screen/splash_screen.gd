@@ -7,7 +7,7 @@ func _ready() -> void:
 	animation_player.play("Splash")
 
 func Splash_finished(_anim_name : String) -> void:
-	if !FirebaseManager.UserData:
+	if !FirebaseManager.userAuthExist:
 		SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 	else:
 		SceneTransition.change_scene_to_packed(Global.MAIN_MENU)

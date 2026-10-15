@@ -144,7 +144,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_l8rjg")
 theme_override_font_sizes/font_size = 17
-text = "Under Contruction"
+text = "Coming Soon"
 metadata/_edit_use_anchors_ = true
 
 [node name="Enter" type="Button" parent="." unique_id=2065817897]
