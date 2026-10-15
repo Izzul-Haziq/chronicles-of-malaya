@@ -9,6 +9,7 @@ var QUIZ_MAIN = load("uid://c05ovo6m5hglr")
 var QUIZ_TEST = load("uid://dlqisbfgjajuv")
 var QUIZ_GAME = load("uid://bi357ay4m8ue")
 var QUIZ_MANAGE = load("uid://bbjear3n8q8x")
+var QUIZZES = load("uid://bqc6saalhctj1")
 
 
 

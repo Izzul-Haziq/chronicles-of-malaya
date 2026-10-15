@@ -27,6 +27,8 @@ func button_setup():
 	if Quiz_Dict["teacherId"] == FirebaseManager.uid:
 		enter.text = "Edit"
 		enter.pressed.connect(edit_quiz)
+	else:
+		enter.pressed.connect(enter_quiz)
 		
 
 @onready var title_label: Label = %TitleLabel
@@ -40,4 +42,4 @@ func edit_quiz():
 	QuizManager.enter_edit_quiz(quiz_ID)
 
 func enter_quiz():
-	QuizManager.get_quiz_game(quiz_ID)
+	QuizManager.enter_quiz_game(quiz_ID)
