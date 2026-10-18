@@ -89,6 +89,7 @@ size_flags_vertical = 10
 text = "Save and Quit"
 
 [node name="Quit" type="Button" parent="Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=672353739]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
 
