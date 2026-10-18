@@ -42,6 +42,19 @@ func _ready() -> void:
 	set_selected_ids()
 	
 	add_opt.pressed.connect(_add_edit_opt)
+	
+	answer_container.child_entered_tree.connect(_limit_answer_opt)
+	answer_container.child_exiting_tree.connect(_limit_answer_opt)
+	
+
+func _limit_answer_opt(_the_node : Node):
+	var child_count = answer_container.get_child_count()
+	var is_exiting = _the_node.is_queued_for_deletion() #Random ahh patch, whatever work
+	if child_count > 4 or child_count == 4 and !is_exiting:
+		add_opt.disabled = true
+	else:
+		add_opt.disabled = false
+	print(child_count, is_exiting)
 
 signal question_type_change(q_type:String, B_group:ButtonGroup)
 var group : ButtonGroup

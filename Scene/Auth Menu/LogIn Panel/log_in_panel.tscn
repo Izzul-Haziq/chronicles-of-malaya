@@ -55,6 +55,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
 placeholder_text = "Email"
+virtual_keyboard_type = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VContainer" unique_id=639811351]
 layout_mode = 2
@@ -65,6 +66,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 placeholder_text = "Password"
+virtual_keyboard_type = 6
 
 [node name="ViewPassword" type="CheckButton" parent="MarginContainer/VContainer/HBoxContainer" unique_id=1418691225]
 unique_name_in_owner = true

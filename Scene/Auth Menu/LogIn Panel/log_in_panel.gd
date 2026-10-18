@@ -2,16 +2,28 @@ extends Panel
 
 signal auth_finished
 @onready var view_password: CheckButton = %ViewPassword
+@onready var email_line_edit: LineEdit = %EmailLineEdit
 @onready var password_line_edit: LineEdit = %PasswordLineEdit
 
 func _ready():
 	Firebase.Auth.login_failed.connect(on_login_failed)
 	view_password.toggled.connect(_password_view)
 	_password_view(true)
+	email_line_edit.text_changed.connect(_on_text_changed)
 
 func _password_view(toggle):
 	view_password.button_pressed = toggle
 	password_line_edit.secret = toggle
+
+func _on_text_changed(new_text: String) -> void:
+	# Save the user's current cursor position
+	var current_caret = email_line_edit.caret_column
+	
+	# Force the text to lowercase
+	email_line_edit.text = new_text.to_lower()
+	
+	# Restore the cursor position so it doesn't jump to the beginning/end
+	email_line_edit.caret_column = current_caret
 
 func on_login_succeeded(auth):
 	Firebase.Auth.save_auth(auth)
