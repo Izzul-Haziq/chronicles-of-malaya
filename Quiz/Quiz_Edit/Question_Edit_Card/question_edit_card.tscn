@@ -59,11 +59,10 @@ layout_mode = 2
 
 [node name="QuestionEdit" type="TextEdit" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1484180718]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(470, 100)
+custom_minimum_size = Vector2(470, 75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-placeholder_text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ad quis mollit quos animi deleniti beatae nemo. Elit amet ipsum voluptas illo. Aliquip architecto reprehenderit adipisci aliquip eos blanditiis magnam.
-Nisi ratione modi aliquip eiusmod sit veniam fugit. Amet nulla mollit deleniti magna reprehenderit aute adipisci. Consectetur fugit eiusmod quia odio iusto pariatur atque dignissimos architecto sequi eius aspernatur. "
+placeholder_text = "Write Question here..."
 wrap_mode = 1
 
 [node name="QuestionSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=282399673]
