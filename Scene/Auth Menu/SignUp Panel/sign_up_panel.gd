@@ -2,12 +2,20 @@ extends Panel
 @onready var teacher_check_box: CheckBox = %TeacherCheckBox
 
 signal auth_finished
+@onready var view_button_check: CheckButton = %ViewButtonCheck
+@onready var password_line_edit: LineEdit = %PasswordLineEdit
 
 func _ready() -> void:
 	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
 	Firebase.Auth.signup_failed.connect(on_signup_failed)
 	
 	hidden.connect(panel_hidden)
+	view_button_check.toggled.connect(_password_view)
+	_password_view(true)
+
+func _password_view(toggle):
+	view_button_check.button_pressed = toggle
+	password_line_edit.secret = toggle
 
 func on_signup_succeeded(auths) -> void:
 	Firebase.Auth.save_auth(auths)
