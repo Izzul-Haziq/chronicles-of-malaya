@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://kmc6uuhcwjpf"]
 
 [ext_resource type="Script" uid="uid://cncympmjapkja" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.gd" id="1_fqp7c"]
+[ext_resource type="Texture2D" uid="uid://c011pfrcgtgcu" path="res://src/Local/Icon/Password_Eye/eye.png" id="2_x3sh3"]
+[ext_resource type="Texture2D" uid="uid://hid20ip633j0" path="res://src/Local/Icon/Password_Eye/view.png" id="3_cdli1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mbmyr"]
+
+[sub_resource type="Theme" id="Theme_avs5v"]
+CheckButton/icons/checked = ExtResource("2_x3sh3")
+CheckButton/icons/checked_disabled = null
+CheckButton/icons/checked_disabled_mirrored = null
+CheckButton/icons/checked_mirrored = null
+CheckButton/icons/icon = null
+CheckButton/icons/unchecked = ExtResource("3_cdli1")
+CheckButton/icons/unchecked_disabled = null
+CheckButton/icons/unchecked_disabled_mirrored = null
+CheckButton/icons/unchecked_mirrored = null
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_mbmyr")
 
 [node name="LogIn Panel" type="Panel" unique_id=1165357245]
 custom_minimum_size = Vector2(444, 300)
@@ -40,11 +56,20 @@ layout_mode = 2
 size_flags_vertical = 6
 placeholder_text = "Email"
 
-[node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=989430429]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VContainer" unique_id=639811351]
+layout_mode = 2
+
+[node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer/HBoxContainer" unique_id=989430429]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 6
 placeholder_text = "Password"
+
+[node name="ViewPassword" type="CheckButton" parent="MarginContainer/VContainer/HBoxContainer" unique_id=1418691225]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_avs5v")
 
 [node name="LogInButton" type="Button" parent="MarginContainer/VContainer" unique_id=984145126]
 unique_name_in_owner = true

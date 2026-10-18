@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://cx27a5dk841u3"]
 
 [ext_resource type="Script" uid="uid://bm60amxyj0yru" path="res://Scene/Auth Menu/SignUp Panel/sign_up_panel.gd" id="1_67s8m"]
+[ext_resource type="Texture2D" uid="uid://c011pfrcgtgcu" path="res://src/Local/Icon/Password_Eye/eye.png" id="2_nj8ps"]
+[ext_resource type="Texture2D" uid="uid://hid20ip633j0" path="res://src/Local/Icon/Password_Eye/view.png" id="3_ghgpu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mbmyr"]
+
+[sub_resource type="Theme" id="Theme_67s8m"]
+CheckButton/icons/checked = ExtResource("2_nj8ps")
+CheckButton/icons/checked_disabled = null
+CheckButton/icons/checked_disabled_mirrored = null
+CheckButton/icons/checked_mirrored = null
+CheckButton/icons/icon = null
+CheckButton/icons/unchecked = ExtResource("3_ghgpu")
+CheckButton/icons/unchecked_disabled = null
+CheckButton/icons/unchecked_disabled_mirrored = null
+CheckButton/icons/unchecked_mirrored = null
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_mbmyr")
 
 [node name="SignUp Panel" type="Panel" unique_id=1165357245]
 custom_minimum_size = Vector2(444, 334)
@@ -47,13 +63,22 @@ size_flags_vertical = 6
 placeholder_text = "Email"
 virtual_keyboard_type = 5
 
-[node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=989430429]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VContainer" unique_id=1330497825]
+layout_mode = 2
+
+[node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer/HBoxContainer" unique_id=989430429]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 6
 placeholder_text = "Password"
 max_length = 40
 virtual_keyboard_type = 6
+
+[node name="ViewButtonCheck" type="CheckButton" parent="MarginContainer/VContainer/HBoxContainer" unique_id=884979810]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_67s8m")
 
 [node name="TeacherCheckBox" type="CheckBox" parent="MarginContainer/VContainer" unique_id=313696910]
 unique_name_in_owner = true

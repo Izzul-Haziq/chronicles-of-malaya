@@ -1,9 +1,17 @@
 extends Panel
 
 signal auth_finished
+@onready var view_password: CheckButton = %ViewPassword
+@onready var password_line_edit: LineEdit = %PasswordLineEdit
 
 func _ready():
 	Firebase.Auth.login_failed.connect(on_login_failed)
+	view_password.toggled.connect(_password_view)
+	_password_view(true)
+
+func _password_view(toggle):
+	view_password.button_pressed = toggle
+	password_line_edit.secret = toggle
 
 func on_login_succeeded(auth):
 	Firebase.Auth.save_auth(auth)
