@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://evel88vipahj"]
 
 [ext_resource type="Script" uid="uid://bhqikbhgtqrjj" path="res://Scene/Settings/settings.gd" id="1_rfeav"]
-[ext_resource type="Texture2D" uid="uid://yndqq4mpbt4b" path="res://src/Local/UI/setting_menu.png" id="2_jqrcw"]
+[ext_resource type="Texture2D" uid="uid://dkiulxuk5px0i" path="res://Scene/Settings/src/settings_bg.png" id="2_jqrcw"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="3_jqrcw"]
 
 [node name="Settings" type="Control" unique_id=261381751]
@@ -13,16 +13,29 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rfeav")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=428751482]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2115424176]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=428751482]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 40.0
+offset_right = -68.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_jqrcw")
-expand_mode = 1
-stretch_mode = 6
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Back Button" type="Button" parent="." unique_id=1930553578]
 layout_mode = 1
@@ -37,5 +50,40 @@ icon = ExtResource("3_jqrcw")
 flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=987009557]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.0
+offset_top = -124.0
+offset_right = 159.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1248344957]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=203989599]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="SFX_Check" type="CheckButton" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1181686503]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Music_Check" type="CheckButton" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=63208390]
+unique_name_in_owner = true
+layout_mode = 2
 
 [connection signal="pressed" from="Back Button" to="." method="_on_back_button_pressed"]
