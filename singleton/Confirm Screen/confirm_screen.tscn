@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d0gq8kb2e0goe"]
+
+[ext_resource type="Script" uid="uid://con5y8b0ppm88" path="res://singleton/Confirm Screen/confirm_screen.gd" id="1_m881f"]
+
+[node name="Confirm Screen" type="CanvasLayer" unique_id=952592499]
+script = ExtResource("1_m881f")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=754079854]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6156863)
+
+[node name="BgButton" type="Button" parent="." unique_id=1121646009]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1293305885]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -81.0
+offset_right = 160.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1941896578]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=205677325]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=262904630]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+text = "Confirm?"
+
+[node name="TextLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1414749166]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+text = "Are you sure?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1382326823]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=790767614]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Confirm"
+
+[node name="CancelButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1805805720]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"

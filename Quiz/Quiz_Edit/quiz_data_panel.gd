@@ -10,7 +10,7 @@ extends PanelContainer
 func _ready() -> void:
 	close_button.pressed.connect(hide)
 	quiz_edit.data_pulled.connect(setup)
-	quit.pressed.connect(back_to_manage)
+	quit.pressed.connect(ConfirmScreen.show_confirm.bind(back_to_manage, "Unsaved change will be lost."))
 
 func setup():
 	if quiz_edit.Quiz_Dict["updated_at"]:
