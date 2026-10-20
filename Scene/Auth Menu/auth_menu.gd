@@ -13,6 +13,9 @@ func _ready() -> void:
 		change_scene()
 	else:
 		Firebase.Auth.login_succeeded.connect(log_in_panel.on_login_succeeded)
+	
+	back_button.visibility_changed.connect(update_exit_button)
+	quit_button.pressed.connect(Global.close_app)
 
 func change_scene() -> void:
 	SceneTransition.change_scene_to_packed(Global.MAIN_MENU)
@@ -35,3 +38,7 @@ func _on_back_button_pressed() -> void:
 	back_button.hide()
 	main_panel.show()
 	pass # Replace with function body.
+
+@onready var quit_button: Button = %QuitButton
+func update_exit_button():
+	quit_button.visible = !back_button.visible
