@@ -34,6 +34,14 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gg23k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utf2i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nj8ps"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qe5je"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_342ke"]
 bg_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
 border_width_left = 10
@@ -54,6 +62,10 @@ Button/styles/focus = SubResource("StyleBoxEmpty_1hw5v")
 Button/styles/hover = SubResource("StyleBoxFlat_gg23k")
 Button/styles/normal = SubResource("StyleBoxFlat_gg23k")
 Button/styles/pressed = SubResource("StyleBoxFlat_utf2i")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_gg23k")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_utf2i")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_nj8ps")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_qe5je")
 Label/constants/outline_size = 2
 Label/fonts/font = ExtResource("1_342ke")
 Panel/styles/panel = SubResource("StyleBoxFlat_342ke")
@@ -96,25 +108,34 @@ theme_override_constants/margin_bottom = 25
 
 [node name="Vbox" type="VBoxContainer" parent="Main Panel/MarginContainer" unique_id=1693940639]
 layout_mode = 2
-theme_override_constants/separation = 25
+theme_override_constants/separation = 15
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Main Panel/MarginContainer/Vbox" unique_id=825685776]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 2
 theme_override_font_sizes/font_size = 24
-text = "Authentication"
+text = "Welcome"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Main Panel/MarginContainer/Vbox" unique_id=139891700]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 11
+text = "Log in or create an account"
 horizontal_alignment = 1
 
 [node name="Sign Up Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1678925161]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
+size_flags_vertical = 6
 text = "Sign up"
 
 [node name="Log In Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1218622412]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
+size_flags_vertical = 6
 text = "Log In"
 
 [node name="SignUp Panel" parent="." unique_id=1165357245 instance=ExtResource("2_em785")]
@@ -162,6 +183,21 @@ metadata/_edit_use_anchors_ = true
 visible = false
 position = Vector2(649, 335)
 texture = ExtResource("6_gg23k")
+
+[node name="QuitButton" type="Button" parent="." unique_id=2002085941]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.00625
+anchor_top = 0.8388889
+anchor_right = 0.1265625
+anchor_bottom = 0.925
+grow_vertical = 0
+text = "Quit"
+icon = ExtResource("4_em785")
+flat = true
+expand_icon = true
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Sign Up Button" to="." method="_on_sign_up_button_pressed"]
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Log In Button" to="." method="_on_log_in_button_pressed"]

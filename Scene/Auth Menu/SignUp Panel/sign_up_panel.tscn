@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c011pfrcgtgcu" path="res://src/Local/Icon/Password_Eye/eye.png" id="2_nj8ps"]
 [ext_resource type="Texture2D" uid="uid://hid20ip633j0" path="res://src/Local/Icon/Password_Eye/view.png" id="3_ghgpu"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mbmyr"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nj8ps"]
 
 [sub_resource type="Theme" id="Theme_67s8m"]
 CheckButton/icons/checked = ExtResource("2_nj8ps")
@@ -16,7 +16,7 @@ CheckButton/icons/unchecked = ExtResource("3_ghgpu")
 CheckButton/icons/unchecked_disabled = null
 CheckButton/icons/unchecked_disabled_mirrored = null
 CheckButton/icons/unchecked_mirrored = null
-CheckButton/styles/focus = SubResource("StyleBoxEmpty_mbmyr")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_nj8ps")
 
 [node name="SignUp Panel" type="Panel" unique_id=1165357245]
 custom_minimum_size = Vector2(444, 334)
@@ -65,6 +65,7 @@ virtual_keyboard_type = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VContainer" unique_id=1330497825]
 layout_mode = 2
+size_flags_vertical = 6
 
 [node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer/HBoxContainer" unique_id=989430429]
 unique_name_in_owner = true
@@ -82,6 +83,7 @@ theme = SubResource("Theme_67s8m")
 
 [node name="TeacherCheckBox" type="CheckBox" parent="MarginContainer/VContainer" unique_id=313696910]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="SignupButton" type="Button" parent="MarginContainer/VContainer" unique_id=984145126]
