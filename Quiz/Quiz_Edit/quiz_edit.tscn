@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="1_i3gjp"]
 [ext_resource type="Script" uid="uid://c5crf2bwgmt5u" path="res://Quiz/Quiz_Edit/quiz_edit.gd" id="1_uf0l1"]
+[ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_hqrav"]
 [ext_resource type="Script" uid="uid://x3x1r4jgxd0w" path="res://Quiz/Quiz_Edit/quiz_data_panel.gd" id="3_2ij7n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ij7n"]
@@ -18,6 +19,9 @@ script = ExtResource("1_uf0l1")
 info = NodePath("HBoxContainer/Info")
 add_question = NodePath("HBoxContainer/Add Question")
 save_n_quit = NodePath("Quiz_Data_panel/MarginContainer/VBoxContainer/HBoxContainer/SavenQuit")
+
+[node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("2_hqrav")]
+layout_mode = 1
 
 [node name="Card_Track" parent="." unique_id=1267061194 node_paths=PackedStringArray("left_button", "right_button") instance=ExtResource("1_i3gjp")]
 unique_name_in_owner = true
