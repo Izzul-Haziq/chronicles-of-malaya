@@ -1,7 +1,7 @@
 extends PanelContainer
 class_name questions_card
 
-#var question_ID : String
+var question_ID : String
 
 @export_enum("single", "multiple") var question_type : String
 
@@ -17,7 +17,7 @@ var options : Array #id ,text
 var explanation : String = ""
 
 func setup(question_dict : Dictionary):
-	#question_ID = ID
+	question_ID = question_dict["id"]
 	question_type = question_dict["type"] #
 	question_number = question_dict["order"]
 	points = question_dict["points"]
