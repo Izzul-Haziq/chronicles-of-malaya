@@ -30,7 +30,7 @@ func pull_userdata(_Auths):
 		#var document = await collection.get_doc(auth.localid)
 		var document = null
 		var try : int = 0
-		while !document and try <= 5:
+		while document is not FirestoreDocument and try <= 5:
 			document = await _get_data("users", auth.localid)
 			try += 1
 			print("pull data try: ", try)
