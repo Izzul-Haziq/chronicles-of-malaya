@@ -37,15 +37,15 @@ func _ready() -> void:
 	
 
 func add_card():
-	initialize_question_card({})
+	initialize_question_card({}, true)
 
 var questions_cards : Array[edit_questions_card]
 var QUESTION_EDIT_CARD = load("uid://bmas1chm7fgte")
-func initialize_question_card(question_dict : Dictionary):
+func initialize_question_card(question_dict : Dictionary, focus : bool = false):
 	var initialized_card : edit_questions_card = QUESTION_EDIT_CARD.instantiate()
 	initialized_card.setup(question_dict)
 	
-	card_track.add_card(initialized_card)
+	card_track.add_card(initialized_card, focus)
 	
 	questions_cards.append(initialized_card)
 	initialized_card.delete.pressed.connect(delete_card.bind(initialized_card))

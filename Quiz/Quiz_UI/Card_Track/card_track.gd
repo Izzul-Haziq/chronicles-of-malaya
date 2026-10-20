@@ -19,24 +19,68 @@ func _ready() -> void:
 	resized.connect(_snap)
 	_update_buttons()
 
-func add_card(card: Control) -> void:
+func add_card(card: Control, focus: bool = false) -> void:
 	track.add_child(card)
 	_update_buttons()
+	
+	_snap_when_laid_out()
+	update_page_number()
+	
+	if focus:
+		_focus_card(card)
+	else:
+		_snap_when_laid_out()
 
 func remove_card(card: Control) -> void:
 	track.remove_child(card)
 	card.queue_free()
+	
+	var previous_index := index
 	index = clampi(index, 0, maxi(track.get_child_count() - 1, 0))
 	_update_buttons()
+	
+	update_page_number()
+	
+	if index != previous_index:
+		index_changed.emit(index)
+
+	_snap_when_laid_out()
+	
+
+func _snap_when_laid_out() -> void:
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	if _tween and _tween.is_running():
+		return
+	_snap()
 
 func go_to(step: int) -> void:
-	var new_index := clampi(index + step, 0, track.get_child_count() - 1)
+	go_to_index(index + step)
+
+func go_to_index(new_index: int) -> void:
+	new_index = clampi(new_index, 0, track.get_child_count() - 1)
 	if new_index == index:
 		return
 	index = new_index
 	_slide()
 	_update_buttons()
 	index_changed.emit(index)
+	update_page_number()
+
+func _focus_card(card: Control) -> void:
+	await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(card) or not card.is_inside_tree():
+		return
+
+	var new_index := track.get_children().find(card)
+	if new_index < 0:
+		return
+	if new_index == index:
+		_snap()
+		return
+
+	go_to_index(new_index)
 
 # read the real, laid-out position of the current card
 func _get_target_x() -> float:
@@ -66,3 +110,7 @@ func _snap() -> void:
 func _update_buttons() -> void:
 	left_button.disabled = index <= 0
 	right_button.disabled = index >= track.get_child_count() - 1
+
+@onready var index_label: Label = $IndexLabel
+func update_page_number():
+	index_label.text = "Question %d of %d" % [index + 1, track.get_child_count()]
