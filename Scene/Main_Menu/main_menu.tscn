@@ -73,6 +73,7 @@ expand_mode = 3
 stretch_mode = 6
 
 [node name="Blur" type="ColorRect" parent="." unique_id=329711038]
+visible = false
 material = SubResource("ShaderMaterial_x3qhv")
 layout_mode = 1
 anchors_preset = 15

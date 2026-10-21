@@ -54,10 +54,12 @@ text = "Confirm?"
 
 [node name="TextLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1414749166]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(290, 46)
 layout_mode = 2
 size_flags_vertical = 6
 text = "Are you sure?"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1382326823]
 layout_mode = 2

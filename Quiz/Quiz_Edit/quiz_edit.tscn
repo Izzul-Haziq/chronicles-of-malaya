@@ -118,18 +118,23 @@ text = "Right"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1705864360]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2015625
-anchor_right = 0.7953125
-anchor_bottom = 0.08611111
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = -31.0
+offset_right = -47.0
 grow_horizontal = 2
+grow_vertical = 0
 alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Info" type="Button" parent="HBoxContainer" unique_id=656340828]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Info"
 
 [node name="Add Question" type="Button" parent="HBoxContainer" unique_id=665860650]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Add Question card"
