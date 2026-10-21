@@ -69,7 +69,7 @@ func get_wrong_questions() -> Array:
 	return wrong_questions
 
 var result_dict : Dictionary
-func submit_result(student_id: String, teacher_id: String) -> bool:
+func submit_result(student_id: String, teacher_id: String):
 	result_dict = {
 		"quizId": q_id,
 		"studentId": student_id,
@@ -78,5 +78,9 @@ func submit_result(student_id: String, teacher_id: String) -> bool:
 		"total": Questions.size(),
 		"wrongAnswer": get_wrong_questions(), 
 	}
-	return await FirebaseManager.add_result(result_dict)
+	if await QuizManager.submit_quiz_result(result_dict):
+		print("Success")
+	else:
+		print("Failed")
+	QuizManager.show_result(result_dict)
 	

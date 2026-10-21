@@ -38,6 +38,27 @@ func get_edit_quiz():
 	return the_id
 	
 
+var _result_dict : Dictionary
+func get_result():
+	var the_dict = _result_dict.duplicate(true)
+	_result_dict.clear()
+	return the_dict
+
+var RESULT_SCREEN = load("uid://cbgs838c0gb48")
+func show_result(r_dict : Dictionary):
+	_result_dict = r_dict
+	SceneTransition.change_scene_to_packed(RESULT_SCREEN)
+
+func submit_quiz_result(result_dict : Dictionary, tries: int = 3):
+	LoadingOverlay.is_loading(true)
+	for i in tries:
+		if await FirebaseManager.add_result(result_dict):
+			LoadingOverlay.is_loading(false)
+			return true
+		await get_tree().create_timer(1.0 * (i + 1)).timeout     # wait 1s, 2s, 3s
+	LoadingOverlay.is_loading(false)
+	return false
+
 #
 #signal quiz_ready
 #
