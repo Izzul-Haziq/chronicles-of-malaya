@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://e81q5rp7bqbx"]
+
+[ext_resource type="Script" uid="uid://x7g6a2fd1g87" path="res://Quiz/Quiz Pause/quiz_pause.gd" id="1_egjvb"]
+[ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="2_68i0x"]
+
+[node name="Quiz_Pause" type="Control" unique_id=172547627]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_egjvb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1817408469]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58431375)
+
+[node name="Panel" type="Panel" parent="." unique_id=236805197]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2921875
+anchor_top = 0.072222225
+anchor_right = 0.7078125
+anchor_bottom = 0.92777777
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=234672593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=303916658]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=650748526]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=262747108]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=258682379]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Back to 
+Main Menu"
+
+[node name="Settings" parent="." unique_id=261381751 instance=ExtResource("2_68i0x")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

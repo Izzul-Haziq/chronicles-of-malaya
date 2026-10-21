@@ -3,6 +3,8 @@ class_name Quiz_Game
 
 @onready var card_track: Card_Track = $Card_Track
 @onready var submit_button: Button = %SubmitButton
+@onready var menu_button: Button = %MenuButton
+@onready var quiz_pause: Control = $Quiz_Pause
 
 var q_id : String
 var Quiz : Dictionary
@@ -13,6 +15,7 @@ func setup(quiz_id : String):
 	q_id = quiz_id
 
 func _ready() -> void:
+	menu_button.pressed.connect(quiz_pause.pause)
 	q_id = await QuizManager.get_quiz_game()
 	if !q_id:
 		return
