@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b8exxvca3ce5i" path="res://Game/Chapter_Scene/src/tiles - tree - 32x32.png" id="4_e4us7"]
 [ext_resource type="Texture2D" uid="uid://dj1jjeadto5hv" path="res://Game/Chapter_Scene/src/tiles-terrain-32x32.png" id="5_whpye"]
 [ext_resource type="Texture2D" uid="uid://ccttr53jd71xp" path="res://Game/Chapter_Scene/src/farm_tile.png" id="6_jslri"]
+[ext_resource type="Texture2D" uid="uid://c8edmi8e60ijm" path="res://Game/Chapter_Scene/src/istana1.png" id="8_e4us7"]
 [ext_resource type="Texture2D" uid="uid://cjddwvddcahbi" path="res://Game/Chapter_Scene/src/batu bersurat.png" id="10_bqo1a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rrihp"]
@@ -553,11 +554,18 @@ texture_region_size = Vector2i(32, 32)
 1:0/0 = 0
 1:0/0/y_sort_origin = 64
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_whpye"]
+texture = ExtResource("8_e4us7")
+texture_region_size = Vector2i(32, 32)
+0:0/size_in_atlas = Vector2i(24, 16)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_whpye"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_jtcvi")
 sources/2 = SubResource("TileSetAtlasSource_e4us7")
 sources/1 = SubResource("TileSetAtlasSource_gik3v")
+sources/3 = SubResource("TileSetAtlasSource_whpye")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_etmjr"]
 texture = ExtResource("1_v1eut")
@@ -2379,7 +2387,7 @@ tile_set = SubResource("TileSet_x3qhv")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=217585401]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AADu//7/AgABAAAAAADu//b/AgABAAAAAAD6//b/AgABAAAAAADu/wYAAgABAAAAAAAaAOv/AgABAAAAAAAkAAMAAgABAAAAAADz/+f/AgABAAAAAAAvAPf/AgABAAAAAAAgAPT/AgABAAAAAAAhAB0AAgABAAAAAAD4/x4AAgABAAAAAADv/w4AAQAMAAAAAADv/xcAAQAMAAAAAADv/x8AAQAMAAAAAAD1/yYAAQAMAAgAAAAIACYAAQABAAgAAAAFAB4AAQAMAAgAAAACAA4AAQAMAAgAAAACAOv/AQAMAAAAAAALAPb/AQABABAAAAANAA4AAQAMABcAAAAjABMAAQAMABAAAAA=")
+tile_map_data = PackedByteArray("AADu//7/AgABAAAAAADu//b/AgABAAAAAAD6//b/AgABAAAAAADu/wYAAgABAAAAAAAaAOv/AgABAAAAAAAkAAMAAgABAAAAAADz/+f/AgABAAAAAAAvAPf/AgABAAAAAAAgAPT/AgABAAAAAAAhAB0AAgABAAAAAAD4/x4AAgABAAAAAADv/w4AAQAMAAAAAADv/xcAAQAMAAAAAADv/x8AAQAMAAAAAAD1/yYAAQAMAAgAAAAIACYAAQABAAgAAAAFAB4AAQAMAAgAAAACAA4AAQAMAAgAAAACAOv/AQAMAAAAAAALAPb/AQABABAAAAANAA4AAQAMABcAAAAjABMAAQAMABAAAAALAN//AwAAAAAAAAA=")
 tile_set = SubResource("TileSet_whpye")
 
 [node name="TileMapLayer3" type="TileMapLayer" parent="." unique_id=182087519]
