@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxj8v50fjt24d"
-path="res://.godot/imported/Perigi (1).png-35bc4e597e92c86d0ffe86dc6f2b9409.ctex"
+uid="uid://cgnttb4otqswx"
+path="res://.godot/imported/pergilaa.png-b0d749ed831c420f855729dd224a731e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Chapter_Scene/src/Perigi (1).png"
-dest_files=["res://.godot/imported/Perigi (1).png-35bc4e597e92c86d0ffe86dc6f2b9409.ctex"]
+source_file="res://Game/Chapter_Scene/pergilaa.png"
+dest_files=["res://.godot/imported/pergilaa.png-b0d749ed831c420f855729dd224a731e.ctex"]
 
 [params]
 
