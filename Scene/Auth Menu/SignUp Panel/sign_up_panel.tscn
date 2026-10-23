@@ -83,7 +83,6 @@ theme = SubResource("Theme_67s8m")
 
 [node name="TeacherCheckBox" type="CheckBox" parent="MarginContainer/VContainer" unique_id=313696910]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="SignupButton" type="Button" parent="MarginContainer/VContainer" unique_id=984145126]
