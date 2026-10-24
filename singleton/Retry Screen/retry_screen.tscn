@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://b2yrxm1hhbj5v"]
+
+[ext_resource type="Texture2D" uid="uid://ip4rge1ns2e3" path="res://src/Local/Icon/refresh.png" id="1_bfnlm"]
+[ext_resource type="Script" uid="uid://c2x3xrav553vx" path="res://singleton/Retry Screen/retry_screen.gd" id="1_rg2ri"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sye2a"]
+bg_color = Color(0.78352344, 0.78352344, 0.78352326, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 3
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rg2ri"]
+bg_color = Color(0.50140655, 0.5014065, 0.5014067, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 3
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x3qhv"]
+
+[node name="Retry Screen" type="CanvasLayer" unique_id=237353079]
+script = ExtResource("1_rg2ri")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1304202304]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3254902)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=574270748]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1543898826]
+layout_mode = 2
+alignment = 1
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2117428318]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(440, -1)
+layout_mode = 2
+text = "Data load failed, try again"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RefreshButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=629845883]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_sye2a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rg2ri")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_x3qhv")
+icon = ExtResource("1_bfnlm")
