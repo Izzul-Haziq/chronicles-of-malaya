@@ -9,10 +9,10 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gm4ks"]
 bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
@@ -21,22 +21,27 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkb8a"]
 bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 3
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rgnu"]
 bg_color = Color(0.7445374, 0.5516989, 0.18968612, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
@@ -129,6 +134,15 @@ layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 11
 text = "Refresh Code"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Vbox/HBoxContainer/VBoxContainer" unique_id=1414651308]
+layout_mode = 2
+
+[node name="CreateQuizButton" type="Button" parent="MarginContainer/Vbox/HBoxContainer/VBoxContainer" unique_id=370032935]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Create new Quiz"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Vbox/HBoxContainer" unique_id=1820770379]
 layout_mode = 2
