@@ -32,6 +32,7 @@ LoadingOverlay="*uid://dcam6j2h440qe"
 QuizManager="*uid://h4bw5sii78o4"
 ConfirmScreen="*uid://d0gq8kb2e0goe"
 RetryScreen="*uid://b2yrxm1hhbj5v"
+MissionManager="*uid://dkoqyxrg02m3v"
 
 [display]
 
