@@ -150,6 +150,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "Create new Quiz"
 
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/Vbox/HBoxContainer" unique_id=833651480]
+layout_mode = 2
+
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Vbox/HBoxContainer" unique_id=1820770379]
 layout_mode = 2
 size_flags_horizontal = 3
