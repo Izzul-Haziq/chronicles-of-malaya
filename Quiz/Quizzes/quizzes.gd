@@ -8,14 +8,17 @@ func _ready() -> void:
 
 func load_quiz_card(teacherId):
 	LoadingOverlay.is_loading(true)
-	var Quiz : Array = await QuizManager.load_quizzes_list(teacherId)
+	var Quiz = await QuizManager.load_quizzes_list(teacherId)
+	
+	if !Quiz is Array and Quiz == false:
+		RetryScreen.show_retry(load_quiz_card.bind(teacherId))
+		LoadingOverlay.is_loading(false)
+		return
 	
 	for q in Quiz:
 		_initialize_quiz_card(q)
 	
 	LoadingOverlay.is_loading(false)
-	if Quiz.is_empty():
-		RetryScreen.show_retry(load_quiz_card.bind(teacherId))
 
 var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
 func _initialize_quiz_card(quiz_dict : Dictionary):

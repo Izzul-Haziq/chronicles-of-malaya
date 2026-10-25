@@ -1,15 +1,17 @@
 extends Node
 
-func load_quizzes_list(teacherId : String, tries := 3) -> Array:
+func load_quizzes_list(teacherId : String, tries := 3):
 	LoadingOverlay.is_loading(true)
 	for i in tries:
 		var quizzes = await FirebaseManager.list_quizzes(teacherId)
 		if !quizzes.is_empty():
 			LoadingOverlay.is_loading(false)
+			if "failed" in quizzes:
+				return false
 			return quizzes
 		await get_tree().create_timer(1.0 * (i + 1)).timeout     # wait 1s, 2s, 3s
 	LoadingOverlay.is_loading(false)
-	return []
+	return false
 
 func load_quiz_with_retry(quiz_id: String, tries := 3) -> Dictionary:
 	LoadingOverlay.is_loading(true)
