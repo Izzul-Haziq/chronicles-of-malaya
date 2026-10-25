@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0ur6xwu6xah7"]
+
+[node name="Prologue Map" type="Node2D" unique_id=1233923248]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1462822577]
+
+[node name="tree" type="TileMapLayer" parent="." unique_id=262605658]
+
+[node name="extras" type="TileMapLayer" parent="." unique_id=609725976]
