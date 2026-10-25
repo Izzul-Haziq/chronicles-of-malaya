@@ -59,5 +59,5 @@ func get_quiz_rating(percentage: float) -> String:
 @onready var return_button: Button = %ReturnButton
 @onready var retry_button: Button = %RetryButton
 func button_connect():
-	return_button.pressed.connect(SceneTransition.change_scene_to_packed.bind(Global.QUIZZES))
+	return_button.pressed.connect(SceneTransition.change_scene_to_packed.bind(Global.QUIZ_MAIN))
 	
