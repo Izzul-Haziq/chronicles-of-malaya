@@ -70,5 +70,9 @@ func upload():
 	}
 	var new_id = await FirebaseManager.upload_quiz(Quiz_Dict)
 	LoadingOverlay.is_loading(false)
-	print("Quiz success upload : ", new_id)
-	SceneTransition.change_scene_to_packed(Global.QUIZ_MANAGE)
+	if new_id == "":
+		print("Quiz upload fail")
+		ConfirmScreen.show_confirm(upload, "Quiz upload failed, retry?")
+	else:
+		print("Quiz success upload : ", new_id)
+		SceneTransition.change_scene_to_packed(Global.QUIZ_MANAGE)

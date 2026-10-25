@@ -54,7 +54,6 @@ func _limit_answer_opt(_the_node : Node):
 		add_opt.disabled = true
 	else:
 		add_opt.disabled = false
-	print(child_count, is_exiting)
 
 signal question_type_change(q_type:String, B_group:ButtonGroup)
 var group : ButtonGroup
