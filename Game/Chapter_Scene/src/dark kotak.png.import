@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dise3c3rk2upe"
-path="res://.godot/imported/pokok baru ver1.png-34b36938a1ec83ab5a3c28b279e5e69b.ctex"
+uid="uid://dqn0u06mgskmc"
+path="res://.godot/imported/dark kotak.png-72c4e05d0ab5786766daea4a0ac4da59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Chapter_Scene/src/pokok baru ver1.png"
-dest_files=["res://.godot/imported/pokok baru ver1.png-34b36938a1ec83ab5a3c28b279e5e69b.ctex"]
+source_file="res://Game/Chapter_Scene/src/dark kotak.png"
+dest_files=["res://.godot/imported/dark kotak.png-72c4e05d0ab5786766daea4a0ac4da59.ctex"]
 
 [params]
 

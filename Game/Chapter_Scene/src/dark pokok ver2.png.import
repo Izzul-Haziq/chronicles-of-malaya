@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcdxk7hq0ll8s"
-path="res://.godot/imported/pokok baru ver2.png-4e8ec33140d2da3adcf14eef08eb3881.ctex"
+path="res://.godot/imported/dark pokok ver2.png-e6f1c39260fdc6741aae9d4c3047c7a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Chapter_Scene/src/pokok baru ver2.png"
-dest_files=["res://.godot/imported/pokok baru ver2.png-4e8ec33140d2da3adcf14eef08eb3881.ctex"]
+source_file="res://Game/Chapter_Scene/src/dark pokok ver2.png"
+dest_files=["res://.godot/imported/dark pokok ver2.png-e6f1c39260fdc6741aae9d4c3047c7a1.ctex"]
 
 [params]
 
