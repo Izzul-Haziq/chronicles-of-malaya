@@ -13,6 +13,8 @@ func load_quiz_card():
 		_initialize_quiz_card(q)
 	
 	LoadingOverlay.is_loading(false)
+	if Quiz.is_empty():
+		RetryScreen.show_retry(load_quiz_card)
 
 var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
 func _initialize_quiz_card(quiz_dict : Dictionary):
