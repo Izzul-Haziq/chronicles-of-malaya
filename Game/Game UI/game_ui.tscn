@@ -133,6 +133,13 @@ text = "Menu"
 label_settings = SubResource("LabelSettings_x3qhv")
 metadata/_edit_use_anchors_ = true
 
+[node name="ObjectiveLabel" type="Label" parent="Control" unique_id=1940376036]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Mission text"
+
 [node name="Menu" type="Control" parent="." unique_id=1861388456]
 visible = false
 layout_mode = 3

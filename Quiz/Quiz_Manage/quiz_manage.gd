@@ -35,3 +35,5 @@ func setup_join_code():
 
 func update_code_text():
 	the_code_label.text = FirebaseManager.Current_Join_Code
+	
+@onready var create_quiz_button: Button = %CreateQuizButton
