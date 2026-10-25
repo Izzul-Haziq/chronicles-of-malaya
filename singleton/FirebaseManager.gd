@@ -144,7 +144,7 @@ func list_quizzes(teacher_id: String) -> Array:
 	var docs : Array = await _run_query(query)
 	if not docs is Array:
 		push_error("FirebaseManager: list_quizzes failed for '%s'" % teacher_id)
-		return []
+		return ["failed"]
 	var list := _docs_to_dicts(docs)
 	list.sort_custom(func(a, b): return _time_unix(a, "updated_at") > _time_unix(b, "updated_at"))   # newest first
 	return list

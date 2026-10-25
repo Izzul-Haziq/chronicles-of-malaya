@@ -4,17 +4,22 @@ extends Control
 func _ready() -> void:
 	load_quiz_card()
 	setup_join_code()
+	create_quiz_button.pressed.connect(_create_new_quiz)
 
 func load_quiz_card():
 	LoadingOverlay.is_loading(true)
-	var Quiz : Array = await FirebaseManager.list_quizzes(FirebaseManager.uid)
+	var Quiz = await QuizManager.load_quizzes_list(FirebaseManager.uid)
+	
+	if !Quiz is Array and Quiz == false:
+		RetryScreen.show_retry(load_quiz_card)
+		LoadingOverlay.is_loading(false)
+		return
 	
 	for q in Quiz:
 		_initialize_quiz_card(q)
 	
 	LoadingOverlay.is_loading(false)
-	if Quiz.is_empty():
-		RetryScreen.show_retry(load_quiz_card)
+	
 
 var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
 func _initialize_quiz_card(quiz_dict : Dictionary):
@@ -37,5 +42,8 @@ func setup_join_code():
 
 func update_code_text():
 	the_code_label.text = FirebaseManager.Current_Join_Code
-	
+
+var QUIZ_EDIT = load("uid://bncbsspfdemfl")
 @onready var create_quiz_button: Button = %CreateQuizButton
+func _create_new_quiz():
+	SceneTransition.change_scene_to_packed(QUIZ_EDIT)
