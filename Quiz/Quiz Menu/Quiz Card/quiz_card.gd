@@ -37,6 +37,9 @@ func button_setup():
 func update() -> void:
 	title_label.text = Quiz_name
 	lock.visible = is_locked
+	
+	if FirebaseManager.uid == Quiz_Dict.get("teacherId"):
+		progress_label.text = "Last updated: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
 
 func edit_quiz():
 	QuizManager.enter_edit_quiz(quiz_ID)
