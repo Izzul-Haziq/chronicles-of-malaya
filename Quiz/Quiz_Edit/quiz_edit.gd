@@ -30,6 +30,8 @@ func _ready() -> void:
 		questions = Quiz_Dict["questions"]
 		for q in questions:
 			initialize_question_card(q)
+	else:
+		add_card()
 	
 	add_question.pressed.connect(add_card)
 	info.pressed.connect(quiz_data_panel.show)
