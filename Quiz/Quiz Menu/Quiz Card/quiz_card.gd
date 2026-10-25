@@ -20,11 +20,11 @@ func _ready() -> void:
 	update()
 	#enter.pressed.connect(enter_quiz)
 	
-	if not Engine.is_editor_hint() and Quiz_Dict != {}:
+	if not Engine.is_editor_hint():
 		button_setup()
 
 func button_setup():
-	if Quiz_Dict["teacherId"] == FirebaseManager.uid:
+	if Quiz_Dict.get("teacherId") == FirebaseManager.uid:
 		enter.text = "Edit"
 		enter.pressed.connect(edit_quiz)
 	else:
