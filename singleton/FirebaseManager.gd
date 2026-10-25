@@ -59,6 +59,7 @@ func _get_data(col : String, doc : String):
 func logout_account():
 	Firebase.Auth.logout()
 	UserData.clear()
+	clear_parsed_data()
 	print("Logged out and userdata wipped")
 	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 
@@ -75,10 +76,10 @@ var TeacherID : Array
 #var TeacherCode : String
 
 func parse_data(user_data : Dictionary) -> void:
-	Role = user_data["Role"]
+	Role = user_data.get("Role")
 	Username = user_data["Username"]
 	Email = user_data["Email"]
-	Register_Time.merge(user_data["Register_Timestamp"])
+	Register_Time.merge(user_data.get("Register_Timestamp"))
 	
 	if Role == 0:
 		TeacherID = user_data["TeacherID"]
@@ -88,6 +89,13 @@ func parse_data(user_data : Dictionary) -> void:
 		#TeacherCode = user_data["TeacherCode"]
 	
 #TODO add function to erase all these var when logout
+func clear_parsed_data():
+	Role = 0
+	Username = ""
+	Email = ""
+	Register_Time.clear()
+	uid = ""
+	TeacherID.clear()
 
 ##TODO add func called frequently to check new quiz result
 
