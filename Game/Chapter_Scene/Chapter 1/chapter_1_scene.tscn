@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://w57kbebmoac3" path="res://Game/Dialogue/Chapter 1 Dialogue/in forest 1.dialogue" id="8_g3qfd"]
 [ext_resource type="PackedScene" uid="uid://brwr13ugjio4i" path="res://Game/NPC/npc.tscn" id="9_f77u8"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="9_shbdh"]
+[ext_resource type="Texture2D" uid="uid://b1cj3q3oht3sg" path="res://Game/Chapter_Scene/src/1hassan.png" id="11_shbdh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
 texture = ExtResource("4_csvd8")
@@ -104,6 +105,12 @@ position = Vector2(-461, 1954)
 
 [node name="Nilam_pos" type="Marker2D" parent="." unique_id=927910431]
 position = Vector2(-387, 1954)
+
+[node name="Map2" type="Node2D" parent="." unique_id=1429701116]
+
+[node name="NPC" parent="Map2" unique_id=1224650172 instance=ExtResource("9_f77u8")]
+position = Vector2(207, 2151)
+NPC_sprite = ExtResource("11_shbdh")
 
 [connection signal="body_entered" from="Prologue item/NilamAction" to="." method="_on_nilam_action_body_entered"]
 [connection signal="body_entered" from="Prologue item/DialogueActionable2D" to="." method="_on_dialogue_actionable_2d_body_entered"]
