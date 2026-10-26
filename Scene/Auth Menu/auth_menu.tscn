@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_gg23k"]
 [ext_resource type="PackedScene" uid="uid://kmc6uuhcwjpf" path="res://Scene/Auth Menu/LogIn Panel/log_in_panel.tscn" id="3_r4728"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_em785"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_utf2i"]
 [ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="6_gg23k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hw5v"]
@@ -132,11 +133,15 @@ layout_mode = 2
 size_flags_vertical = 6
 text = "Sign up"
 
+[node name="SFX_button" parent="Main Panel/MarginContainer/Vbox/Sign Up Button" unique_id=2081772962 instance=ExtResource("4_utf2i")]
+
 [node name="Log In Button" type="Button" parent="Main Panel/MarginContainer/Vbox" unique_id=1218622412]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 6
 text = "Log In"
+
+[node name="SFX_button" parent="Main Panel/MarginContainer/Vbox/Log In Button" unique_id=1949992324 instance=ExtResource("4_utf2i")]
 
 [node name="SignUp Panel" parent="." unique_id=1165357245 instance=ExtResource("2_em785")]
 visible = false
@@ -179,6 +184,8 @@ flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
 
+[node name="SFX_button" parent="Back Button" unique_id=736984761 instance=ExtResource("4_utf2i")]
+
 [node name="LogoGameV2" type="Sprite2D" parent="." unique_id=1431092646]
 visible = false
 position = Vector2(649, 335)
@@ -198,6 +205,8 @@ icon = ExtResource("4_em785")
 flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
+
+[node name="SFX_button" parent="QuitButton" unique_id=892322697 instance=ExtResource("4_utf2i")]
 
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Sign Up Button" to="." method="_on_sign_up_button_pressed"]
 [connection signal="pressed" from="Main Panel/MarginContainer/Vbox/Log In Button" to="." method="_on_log_in_button_pressed"]

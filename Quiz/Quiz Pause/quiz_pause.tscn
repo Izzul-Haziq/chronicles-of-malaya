@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://x7g6a2fd1g87" path="res://Quiz/Quiz Pause/quiz_pause.gd" id="1_egjvb"]
 [ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="2_68i0x"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_ekdhu"]
 
 [node name="Quiz_Pause" type="Control" unique_id=172547627]
 layout_mode = 3
@@ -54,11 +55,15 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Resume"
 
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=2081772962 instance=ExtResource("2_ekdhu")]
+
 [node name="SettingsButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=262747108]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Settings"
+
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=108635913 instance=ExtResource("2_ekdhu")]
 
 [node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=258682379]
 unique_name_in_owner = true
@@ -66,6 +71,8 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Back to 
 Main Menu"
+
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=1642164685 instance=ExtResource("2_ekdhu")]
 
 [node name="Settings" parent="." unique_id=261381751 instance=ExtResource("2_68i0x")]
 unique_name_in_owner = true

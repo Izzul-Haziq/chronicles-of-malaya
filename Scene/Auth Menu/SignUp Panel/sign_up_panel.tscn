@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bm60amxyj0yru" path="res://Scene/Auth Menu/SignUp Panel/sign_up_panel.gd" id="1_67s8m"]
 [ext_resource type="Texture2D" uid="uid://c011pfrcgtgcu" path="res://src/Local/Icon/Password_Eye/eye.png" id="2_nj8ps"]
 [ext_resource type="Texture2D" uid="uid://hid20ip633j0" path="res://src/Local/Icon/Password_Eye/view.png" id="3_ghgpu"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_ghgpu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nj8ps"]
 
@@ -92,6 +93,8 @@ custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 10
 text = "Sign up"
+
+[node name="SFX_button" parent="MarginContainer/VContainer/SignupButton" unique_id=2081772962 instance=ExtResource("4_ghgpu")]
 
 [node name="StatusLabel" type="Label" parent="MarginContainer/VContainer" unique_id=1549264924]
 unique_name_in_owner = true

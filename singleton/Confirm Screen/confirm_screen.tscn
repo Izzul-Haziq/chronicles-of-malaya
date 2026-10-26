@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0gq8kb2e0goe"]
 
 [ext_resource type="Script" uid="uid://con5y8b0ppm88" path="res://singleton/Confirm Screen/confirm_screen.gd" id="1_m881f"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_65016"]
 
 [node name="Confirm Screen" type="CanvasLayer" unique_id=952592499]
 script = ExtResource("1_m881f")
@@ -72,7 +73,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Confirm"
 
+[node name="SFX_button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton" unique_id=2081772962 instance=ExtResource("2_65016")]
+
 [node name="CancelButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1805805720]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Cancel"
+
+[node name="SFX_button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CancelButton" unique_id=2093878708 instance=ExtResource("2_65016")]

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ip4rge1ns2e3" path="res://src/Local/Icon/refresh.png" id="1_bfnlm"]
 [ext_resource type="Script" uid="uid://c2x3xrav553vx" path="res://singleton/Retry Screen/retry_screen.gd" id="1_rg2ri"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="2_5qano"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_hmmtj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sye2a"]
 bg_color = Color(0.78352344, 0.78352344, 0.78352326, 1)
@@ -85,3 +86,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sye2a")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rg2ri")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_x3qhv")
 icon = ExtResource("1_bfnlm")
+
+[node name="SFX_button" parent="MarginContainer/VBoxContainer/RefreshButton" unique_id=2081772962 instance=ExtResource("4_hmmtj")]

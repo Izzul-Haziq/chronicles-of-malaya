@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bkn5iyj20qvun" path="res://src/Local/UI/menu button.png" id="2_b3ilk"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="3_y4pax"]
 [ext_resource type="Script" uid="uid://dpt2t0k6ydwxr" path="res://Game/Game UI/menu.gd" id="4_b3ilk"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="5_d5k2i"]
 [ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="5_y4pax"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x3qhv"]
@@ -133,6 +134,8 @@ text = "Menu"
 label_settings = SubResource("LabelSettings_x3qhv")
 metadata/_edit_use_anchors_ = true
 
+[node name="SFX_button" parent="Control/MenuButton" unique_id=2081772962 instance=ExtResource("5_d5k2i")]
+
 [node name="ObjectiveLabel" type="Label" parent="Control" unique_id=1940376036]
 unique_name_in_owner = true
 layout_mode = 0
@@ -192,16 +195,22 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Resume"
 
+[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=813187937 instance=ExtResource("5_d5k2i")]
+
 [node name="SettingsButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=7411924]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Settings"
+
+[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=1014110524 instance=ExtResource("5_d5k2i")]
 
 [node name="MainMenuButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1397753256]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Back to 
 Main Menu"
+
+[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=1789853563 instance=ExtResource("5_d5k2i")]
 
 [node name="Settings" parent="Menu" unique_id=261381751 instance=ExtResource("5_y4pax")]
 visible = false

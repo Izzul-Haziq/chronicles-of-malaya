@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bo7p6dghg6cqn" path="res://src/Local/Art/FYP_GAME_BACKGROUND.png" id="2_r4oqi"]
 [ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_j1m5m"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="6_xkcch"]
 [ext_resource type="Texture2D" uid="uid://6x2bdqkoaou" path="res://src/Local/UI/RPG_BUTTON.png" id="7_r4oqi"]
 [ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="7_xo8jb"]
@@ -121,17 +122,23 @@ layout_mode = 2
 theme = ExtResource("2_hqf77")
 text = "Start"
 
+[node name="SFX_button" parent="MainView/VBoxContainer/StartButton" unique_id=2081772962 instance=ExtResource("6_j1m5m")]
+
 [node name="SettingsButton" type="Button" parent="MainView/VBoxContainer" unique_id=624883314]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme = ExtResource("2_hqf77")
 text = "Settings"
 
+[node name="SFX_button" parent="MainView/VBoxContainer/SettingsButton" unique_id=1063156320 instance=ExtResource("6_j1m5m")]
+
 [node name="ExitButton" type="Button" parent="MainView/VBoxContainer" unique_id=1939535198]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme = ExtResource("2_hqf77")
 text = "Exit"
+
+[node name="SFX_button" parent="MainView/VBoxContainer/ExitButton" unique_id=702621304 instance=ExtResource("6_j1m5m")]
 
 [node name="LogoutButton" type="Button" parent="MainView" unique_id=1832128050]
 layout_mode = 1
@@ -145,6 +152,8 @@ grow_vertical = 0
 theme = ExtResource("2_hqf77")
 text = "Log out"
 metadata/_edit_use_anchors_ = true
+
+[node name="SFX_button" parent="MainView/LogoutButton" unique_id=1703619613 instance=ExtResource("6_j1m5m")]
 
 [node name="StartMenu" type="Control" parent="." unique_id=1042006688]
 unique_name_in_owner = true
@@ -208,6 +217,8 @@ layout_mode = 2
 text = "Story"
 horizontal_alignment = 1
 
+[node name="SFX_button" parent="StartMenu/MarginContainer/HBoxContainer/RPG" unique_id=1589965936 instance=ExtResource("6_j1m5m")]
+
 [node name="Quiz" type="Button" parent="StartMenu/MarginContainer/HBoxContainer" unique_id=1113803084]
 custom_minimum_size = Vector2(200, 260)
 layout_mode = 2
@@ -233,6 +244,8 @@ layout_mode = 2
 text = "Quiz"
 horizontal_alignment = 1
 
+[node name="SFX_button" parent="StartMenu/MarginContainer/HBoxContainer/Quiz" unique_id=737497785 instance=ExtResource("6_j1m5m")]
+
 [node name="Back" type="Button" parent="StartMenu" unique_id=1164253908]
 layout_mode = 1
 anchors_preset = -1
@@ -245,6 +258,8 @@ icon = ExtResource("5_xo8jb")
 flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
+
+[node name="SFX_button" parent="StartMenu/Back" unique_id=2021094279 instance=ExtResource("6_j1m5m")]
 
 [node name="Settings" parent="." unique_id=261381751 instance=ExtResource("7_xo8jb")]
 unique_name_in_owner = true
