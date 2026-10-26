@@ -8,6 +8,7 @@ $> NilamNPC.sprite_show(false)
 $> Aiman.input_enabled = false
 $> camera.pan_to(PerigiHikayat.global_position)
 {{Global.mc_name}}: Eh, ada perigi pula!
+$> MissionManager.report_progress("found_forest")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
 => END
@@ -36,6 +37,6 @@ Nilam: Benar, Aiman. Kamu kini berada di sebuah perkampungan di negeri Melaka.
 {{Global.mc_name}}: Nilam, bolehkah kamu menemaniku meneroka kampung ini?
 Nilam: Maaf, Aiman. Aku tidak dapat menemanimu lebih jauh. Mulai sekarang, kamu perlu meneroka sendiri dan mengenali kehidupan masyarakat di sini.
 {{Global.mc_name}}: Baiklah, Nilam. Terima kasih kerana membawaku ke sini.
-
+$> MissionManager.report_progress("well")
 $> Aiman.input_enabled = true
 => END

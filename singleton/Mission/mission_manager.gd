@@ -31,6 +31,8 @@ func get_objective_text() -> String:
 	var m := get_current()
 	if m == null:
 		return "All chapters complete!"
+	if m.required_amount == 1:
+		return m.objective_text
 	return "%s (%d/%d)" % [m.objective_text, mission_progress, m.required_amount]
 
 func is_finished() -> bool:
