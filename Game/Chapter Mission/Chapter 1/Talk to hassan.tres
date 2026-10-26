@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_7ncyl")
-id = "c1_m1"
+id = "c1_m5"
 title = "talk_to_hassan"
 objective_text = "Go talk to the old man"
 target_id = "hassan_talk"
