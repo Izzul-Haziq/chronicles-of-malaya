@@ -1,0 +1,41 @@
+~ first_dialogue
+{{Global.mc_name}} : Aku kat mana ni?
+{{Global.mc_name}}: Aku kena cari jalan keluar dari sini.
+=> END
+
+~ perigi
+$> NilamNPC.sprite_show(false)
+$> Aiman.input_enabled = false
+$> camera.pan_to(PerigiHikayat.global_position)
+{{Global.mc_name}}: Eh, ada perigi pula!
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+=> END
+
+~ Nilam_muncul
+$> Aiman.input_enabled = false
+$> NilamNPC.sprite_show(true)
+{{Global.mc_name}}: AAHH!!
+?: : Siapakah kamu? Mengapa kamu berada di hadapan Perigi Hikayat?
+{{Global.mc_name}}: Nama saya Aiman, saya sendiri tidak tahu bagaimana saya boleh sampai ke tempat ini.
+Nilam: Namaku Nilam, aku ialah orang bunian yang menjaga Perigi Hikayat ini.
+{{Global.mc_name}}: Perigi Hikayat? Mengapa kamu menjaganya?
+{{Global.mc_name}}: Apakah keistimewaan perigi ini, Nilam? 
+Nilam: Perigi ini merupakan laluan menuju ke zaman silam. Aku akan membawamu ke suatu zaman yang menyimpan pelbagai kisah sejarah. Setiap kali kamu melalui perigi ini, kamu akan dibawa ke zaman sejarah yang berbeza. 
+{{Global.mc_name}}: Benarkah? Saya ingin menyaksikan sendiri kehidupan masyarakat Melaka pada zaman dahulu!
+Nilam: Jika itu yang kamu inginkan, aku akan membawamu ke zaman Kesultanan Melayu Melaka melalui Perigi Hikayat.
+{{Global.mc_name}}: Terima kasih, Nilam. Saya bersedia untuk memulakan perjalanan ini.
+Nilam: Kalau begitu, ikutlah aku. Kita akan melalui Perigi Hikayat untuk menuju ke zaman Kesultanan Melayu Melaka.
+
+$> SceneTransition.fade_out()
+$> Chapter1Scene.transport_to_melaka()
+$> SceneTransition.fade_in()
+
+{{Global.mc_name}}: Wah, di manakah aku sekarang? Adakah ini perkampungan pada zaman Kesultanan Melayu Melaka?
+Nilam: Benar, Aiman. Kamu kini berada di sebuah perkampungan di negeri Melaka.
+{{Global.mc_name}}: Nilam, bolehkah kamu menemaniku meneroka kampung ini?
+Nilam: Maaf, Aiman. Aku tidak dapat menemanimu lebih jauh. Mulai sekarang, kamu perlu meneroka sendiri dan mengenali kehidupan masyarakat di sini.
+{{Global.mc_name}}: Baiklah, Nilam. Terima kasih kerana membawaku ke sini.
+
+$> Aiman.input_enabled = true
+=> END

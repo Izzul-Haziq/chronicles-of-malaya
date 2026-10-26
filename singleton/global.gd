@@ -11,7 +11,7 @@ var QUIZ_GAME = load("uid://bi357ay4m8ue")
 var QUIZ_MANAGE = load("uid://bbjear3n8q8x")
 var QUIZZES = load("uid://bqc6saalhctj1")
 
-
+var mc_name : String = "Aiman"
 
 func disable_UI(UI, isdisable : bool):
 	if UI is Control:

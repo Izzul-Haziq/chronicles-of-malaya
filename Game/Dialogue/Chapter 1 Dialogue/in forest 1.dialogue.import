@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://w57kbebmoac3"
+path="res://.godot/imported/in forest 1.dialogue-fd3076c90ea39c6593bdfd0e4fc8fe12.tres"
+
+[deps]
+
+source_file="res://Game/Dialogue/Chapter 1 Dialogue/in forest 1.dialogue"
+dest_files=["res://.godot/imported/in forest 1.dialogue-fd3076c90ea39c6593bdfd0e4fc8fe12.tres"]
+
+[params]
+
+defaults=true
