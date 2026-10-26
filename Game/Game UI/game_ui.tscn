@@ -98,7 +98,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=1399851145]
+[node name="ControlUI" type="Control" parent="Control" unique_id=1943506667]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ObjectiveLabel" type="Label" parent="Control/ControlUI" unique_id=1940376036]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 160.0
+offset_bottom = 33.0
+theme_override_font_sizes/font_size = 11
+text = "Mission text"
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Control/ControlUI" unique_id=1399851145]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1265625
@@ -135,13 +154,6 @@ label_settings = SubResource("LabelSettings_x3qhv")
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="Control/MenuButton" unique_id=2081772962 instance=ExtResource("5_d5k2i")]
-
-[node name="ObjectiveLabel" type="Label" parent="Control" unique_id=1940376036]
-unique_name_in_owner = true
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Mission text"
 
 [node name="Menu" type="Control" parent="." unique_id=1861388456]
 visible = false
