@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Chapter" format=3 uid="uid://5mmbp1w3f8jv"]
 
 [ext_resource type="Script" uid="uid://dwsldmkghgpx5" path="res://singleton/Mission/mission.gd" id="1_u8ent"]
-[ext_resource type="Resource" uid="uid://d0er0bbbk7k2r" path="res://Game/Chapter Mission/Chapter 1/Talk to hassan.tres" id="2_hgs3o"]
+[ext_resource type="Resource" uid="uid://d02nb35a48da3" path="res://Game/Chapter Mission/Chapter 1/explore_forest.tres" id="2_hgs3o"]
 [ext_resource type="Script" uid="uid://53omcut17p58" path="res://singleton/Mission/chapter.gd" id="2_rxj3w"]
 
 [resource]
