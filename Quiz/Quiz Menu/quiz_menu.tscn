@@ -125,7 +125,7 @@ layout_mode = 2
 [node name="Quiz Card" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=749115647 instance=ExtResource("2_bb013")]
 layout_mode = 2
 quiz_ID = "b868a1743200748a6386"
-Quiz_name = "Chapter 1 Quiz"
+Quiz_name = "CHAPTER 1 : [p]Warisan Negara Bangsa"
 
 [node name="Quiz Card2" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=110611508 instance=ExtResource("2_bb013")]
 layout_mode = 2

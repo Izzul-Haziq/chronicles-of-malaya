@@ -32,6 +32,8 @@ func get_quiz_dict():
 	LoadingOverlay.is_loading(true)
 	Quiz = await QuizManager.load_quiz_with_retry(q_id)
 	LoadingOverlay.is_loading(false)
+	if Quiz.is_empty():
+		RetryScreen.show_retry(get_quiz_dict)
 
 var questions_cards : Array[questions_card]
 var questions_card_node = preload("uid://bk2b5dcjwvcd4")
