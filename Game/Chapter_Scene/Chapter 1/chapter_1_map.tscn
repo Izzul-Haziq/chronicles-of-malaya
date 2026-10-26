@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://c378ulcmt45g8" path="res://Game/Chapter_Scene/src/kapal.png" id="16_jh43g"]
 [ext_resource type="Texture2D" uid="uid://bk1wtsg1bsw0b" path="res://Game/Chapter_Scene/src/jambtn.png" id="16_ny314"]
 [ext_resource type="Texture2D" uid="uid://d0p8d4l3rp3ah" path="res://Game/Chapter_Scene/src/jet1i.png" id="18_lkbym"]
+[ext_resource type="Texture2D" uid="uid://dcdbyf1p0lfg1" path="res://Game/Chapter_Scene/src/scene tiga perpuluhan satu.png" id="24_jk0c4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rrihp"]
 texture = ExtResource("1_6xnsf")
@@ -2859,3 +2860,8 @@ disabled = true
 position = Vector2(0, 1190)
 shape = SubResource("WorldBoundaryShape2D_p14re")
 disabled = true
+
+[node name="SceneTigaPerpuluhanSatu" type="Sprite2D" parent="." unique_id=844698921]
+position = Vector2(81.250015, -215)
+scale = Vector2(2.212963, 1.9342105)
+texture = ExtResource("24_jk0c4")
