@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bmas1chm7fgte"]
 
 [ext_resource type="Script" uid="uid://dgftwrqr3wccm" path="res://Quiz/Quiz_Edit/Question_Edit_Card/question_edit_card.gd" id="1_vdqa1"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_rlpi3"]
 
 [node name="Question_edit_card" type="PanelContainer" unique_id=110449309 node_paths=PackedStringArray("add_opt")]
 custom_minimum_size = Vector2(500, 300)
@@ -47,6 +48,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "Delete"
 
+[node name="SFX_button" parent="MarginContainer/ScrollContainer/VBoxContainer/Question Header/Delete" unique_id=2081772962 instance=ExtResource("2_rlpi3")]
+
 [node name="hearderSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1017103119]
 layout_mode = 2
 
@@ -85,3 +88,5 @@ theme_override_constants/separation = 6
 [node name="Add_Opt" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=332518629]
 layout_mode = 2
 text = "Add option"
+
+[node name="SFX_button" parent="MarginContainer/ScrollContainer/VBoxContainer/Add_Opt" unique_id=191524862 instance=ExtResource("2_rlpi3")]
