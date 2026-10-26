@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://hyva5i4yoy12"]
+
+[ext_resource type="Script" uid="uid://0eca4x4oth3j" path="res://singleton/Sound manager/SoundManager.gd" id="1_1k1m0"]
+
+[node name="SoundManager" type="Node" unique_id=1307358374]
+script = ExtResource("1_1k1m0")
