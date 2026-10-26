@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://d346o2mrbqyhl" path="res://Game/Player/player.gd" id="1_s3asc"]
 [ext_resource type="Texture2D" uid="uid://cgr0dqf74qx71" path="res://Game/Player/sprite/player_sheet.png" id="2_letr6"]
 [ext_resource type="PackedScene" uid="uid://cumc5iy2pns5o" path="res://Game/Game UI/game_ui.tscn" id="3_letr6"]
+[ext_resource type="AudioStream" uid="uid://cwd1l75l5ysag" path="res://Game/Player/SFX/walking.wav" id="4_vytja"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
-size = Vector2(32, 20)
+size = Vector2(32, 6)
 
 [sub_resource type="Animation" id="Animation_vytja"]
 length = 0.001
@@ -71,14 +72,16 @@ offset = Vector2(0, -32)
 hframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081473236]
-position = Vector2(0, -10)
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_x3qhv")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=355406946]
-position_smoothing_enabled = true
-position_smoothing_speed = 25.0
 
 [node name="Game UI" parent="." unique_id=747073086 instance=ExtResource("3_letr6")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1883335332]
 libraries/ = SubResource("AnimationLibrary_ch4ko")
+
+[node name="WalkingAudio" type="AudioStreamPlayer" parent="." unique_id=553803662]
+stream = ExtResource("4_vytja")
+volume_db = -17.0
+pitch_scale = 0.75
+bus = &"SFX"
