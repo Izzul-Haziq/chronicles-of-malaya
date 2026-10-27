@@ -19,7 +19,7 @@ func _ready():
 		print("Auth file not found")
 	
 
-func pull_userdata(_Auths):
+func pull_userdata(_Auths = null):
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
 	Log_in_success.emit()
