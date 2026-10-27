@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c60voppny3tta"]
 
 [ext_resource type="Script" uid="uid://ca77m5ldvbvjx" path="res://Scene/Main_Menu/main_menu.gd" id="1_nl8lf"]
-[ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="1_oj4b3"]
 [ext_resource type="Shader" uid="uid://cckfoyivx80yx" path="res://Scene/Main_Menu/Blur.gdshader" id="2_2qgh5"]
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_hqf77"]
 [ext_resource type="Texture2D" uid="uid://bo7p6dghg6cqn" path="res://src/Local/Art/FYP_GAME_BACKGROUND.png" id="2_r4oqi"]
 [ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
+[ext_resource type="Texture2D" uid="uid://cgjbgfe77jq0y" path="res://src/Local/Icon/Game logo.png" id="4_j1m5m"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_j1m5m"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="6_xkcch"]
@@ -101,7 +101,7 @@ offset_top = -35.0
 offset_right = 26.384644
 offset_bottom = 119.0
 grow_horizontal = 0
-texture = ExtResource("1_oj4b3")
+texture = ExtResource("4_j1m5m")
 expand_mode = 1
 stretch_mode = 5
 
@@ -157,6 +157,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="StartMenu" type="Control" parent="." unique_id=1042006688]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
