@@ -16,17 +16,12 @@ func setup(quiz_id : String):
 
 func _ready() -> void:
 	menu_button.pressed.connect(quiz_pause.pause)
+	
 	q_id = await QuizManager.get_quiz_game()
 	if !q_id:
 		return
+	
 	await get_quiz_dict()
-	Questions = Quiz["questions"]
-	
-	for q in Questions:
-		init_card(q)
-		#print(q)
-	
-	submit_button.pressed.connect(submit_result.bind(FirebaseManager.uid, Quiz["teacherId"]))
 
 func get_quiz_dict():
 	LoadingOverlay.is_loading(true)
@@ -34,6 +29,14 @@ func get_quiz_dict():
 	LoadingOverlay.is_loading(false)
 	if Quiz.is_empty():
 		RetryScreen.show_retry(get_quiz_dict)
+		return
+	
+	Questions = Quiz.get("questions")
+	for q in Questions:
+		init_card(q)
+	
+	submit_button.pressed.connect(submit_result.bind(FirebaseManager.uid, Quiz["teacherId"]))
+	return
 
 var questions_cards : Array[questions_card]
 var questions_card_node = preload("uid://bk2b5dcjwvcd4")
