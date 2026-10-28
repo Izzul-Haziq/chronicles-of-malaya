@@ -10,17 +10,16 @@ func load_quiz_card(teacherId):
 	LoadingOverlay.is_loading(true)
 	var Quiz = await QuizManager.load_quizzes_list(teacherId)
 	print(Quiz)
-	if !Quiz is Array and Quiz == false:
+	if Quiz == null:                                 # ← was: !Quiz is Array and Quiz == false
 		print("Quiz card failed load")
 		RetryScreen.show_retry(load_quiz_card.bind(teacherId))
 		LoadingOverlay.is_loading(false)
 		return
-	
+
 	for q in Quiz:
 		_initialize_quiz_card(q)
-	
-	print("Quiz card successfully load")
-	
+
+	print("Quiz card successfully load (%d quizzes)" % Quiz.size())
 	LoadingOverlay.is_loading(false)
 
 var QUIZ_CARD = preload("uid://bbd3cirsf6oie")

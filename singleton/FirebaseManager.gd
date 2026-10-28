@@ -26,6 +26,8 @@ var _crypto := Crypto.new()
 
 var _doc_cache : Dictionary = {}   # doc_id -> FirestoreDocument
 
+var _last_query_failed : bool = false
+
 func _ready() -> void:
 	Firebase.Auth.login_succeeded.connect(pull_userdata)
 	SignUp_Data.connect(pull_userdata)
@@ -40,6 +42,7 @@ func _ready() -> void:
 		print("Auth file not found")
 
 func _on_firestore_error(err) -> void:
+	_last_query_failed = true     
 	printerr("=== FIRESTORE ERROR ===")
 	printerr(err)
 	printerr("Firestore.auth: ", Firebase.Firestore.auth)
@@ -181,12 +184,16 @@ func get_quiz(quiz_id: String) -> Dictionary:
 	return quiz
 
 
-func list_quizzes(teacher_id: String) -> Array:
+func list_quizzes(teacher_id: String) -> Variant:    # ← was Array
+	_ensure_firestore_auth()
 	var query := FirestoreQuery.new()
 	query.from(QUIZZES)
 	query.where(TEACHER_FIELD, FirestoreQuery.OPERATOR.EQUAL, teacher_id)
-	query.order_by("updated_at", FirestoreQuery.DIRECTION.DESCENDING)   # server-side sort
-	var docs : Array = await _run_query(query)
+	query.order_by("updated_at", FirestoreQuery.DIRECTION.DESCENDING)
+	var docs = await _run_query(query)
+	if docs == null:
+		push_error("FirebaseManager: list_quizzes failed for '%s'" % teacher_id)
+		return null
 	return _docs_to_dicts(docs)
 
 
@@ -303,23 +310,29 @@ func add_result(data: Dictionary) -> bool:
 	return res is Dictionary and res.has("writeResults")
 
 
-func list_results(quiz_id: String, teacher_id: String) -> Array:
+func list_results(quiz_id: String, teacher_id: String) -> Variant:   # ← was Array
+	_ensure_firestore_auth()
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
 	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
 	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)
 	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
-	var docs : Array = await _run_query(query)
+	var docs = await _run_query(query)
+	if docs == null:
+		return null
 	return _docs_to_dicts(docs)
 
 
-func list_results_student(quiz_id: String, student_id: String) -> Array:
+func list_results_student(quiz_id: String, student_id: String) -> Variant:   # ← was Array
+	_ensure_firestore_auth()
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
 	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
 	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)
 	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
-	var docs : Array = await _run_query(query)
+	var docs = await _run_query(query)
+	if docs == null:
+		return null
 	return _docs_to_dicts(docs)
 
 
@@ -508,11 +521,12 @@ func _time_unix(d: Dictionary, field: String) -> int:
 	return 0
 
 
-func _run_query(query: FirestoreQuery) -> Array:
+func _run_query(query: FirestoreQuery) -> Variant:   # ← was Array
+	_last_query_failed = false
 	var docs = await Firebase.Firestore.query(query)
-	if not docs is Array:
-		push_error("FirebaseManager: query failed")
-		return []
+	if _last_query_failed:
+		_last_query_failed = false
+		return null                                  # ← signal failure to caller
 	return docs
 
 
