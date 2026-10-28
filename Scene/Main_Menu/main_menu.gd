@@ -22,4 +22,5 @@ func _ready() -> void:
 	test.connect("pressed", go_to_test)
 
 func go_to_test():
-	SceneTransition.change_scene_to_packed(Global.QUIZ_GAME)
+	#SceneTransition.change_scene_to_packed(Global.QUIZ_GAME)
+	Global._measure_teacher()

@@ -1,132 +1,169 @@
 extends Node
 
-var UserData : Dictionary
-
+# ---------------------------------------------------------------- SIGNALS
 signal Data_Updated
 signal SignUp_Data
 signal Log_in_success
+signal code_updated
+
+# ---------------------------------------------------------------- STATE
+var UserData : Dictionary
 
 var userAuthExist : bool = false
 
-func _ready():
+# Parsed user data — initialised so clear_parsed_data() can never crash.
+var Role : int = 2              # 0 = Student, 1 = Teacher, 2 = Abnormal
+var Username : String = ""
+var Email : String = ""
+var Register_Time : Dictionary[String, int] = {}
+var uid : String = ""
+var TeacherID : Array = []
+
+var Current_Join_Code : String = ""
+
+# Cached crypto instance — one allocation for the whole session.
+var _crypto := Crypto.new()
+
+var _doc_cache : Dictionary = {}   # doc_id -> FirestoreDocument
+
+func _ready() -> void:
 	Firebase.Auth.login_succeeded.connect(pull_userdata)
 	SignUp_Data.connect(pull_userdata)
+	Firebase.Firestore.error.connect(_on_firestore_error)      # ← ADD THIS LINE
+	print("emulating: ", Firebase.emulating)                        # ← ADD (temp diagnostic)
+	print("Firestore base_url: ", Firebase.Firestore._base_url) # ← ADD (temp diagnostic)
 	if Firebase.Auth.check_auth_file():
 		userAuthExist = true
 		LoadingOverlay.Authenticationing.emit(true)
 		print("Auth file exist")
 	else:
 		print("Auth file not found")
-	
 
-func pull_userdata(_Auths = null):
+func _on_firestore_error(err) -> void:
+	printerr("=== FIRESTORE ERROR ===")
+	printerr(err)
+	printerr("Firestore.auth: ", Firebase.Firestore.auth)
+	printerr("Auth.auth.localid: ", Firebase.Auth.auth.get("localid") if Firebase.Auth.auth else "<none>")
+	printerr("=======================")
+
+# ---------------------------------------------------------------- AUTH
+
+func pull_userdata(_auths = null) -> void:
+	_ensure_firestore_auth() 
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
-	Log_in_success.emit()
-	var auth = Firebase.Auth.auth ##TODO this might cause some error, need retry
+
+	var auth = Firebase.Auth.auth
+	if auth == null or not auth.localid:
+		push_error("pull_userdata: not authenticated")
+		LoadingOverlay.FetchingSending_data.emit(false)
+		return
+
 	uid = auth.localid
-	if auth.localid:
-		#var collection : FirestoreCollection = Firebase.Firestore.collection("users")
-		#var document = await collection.get_doc(auth.localid)
-		var document = null
-		var try : int = 0
-		while document is not FirestoreDocument and try <= 5:
-			document = await _get_data("users", auth.localid)
-			try += 1
-			print("pull data try: ", try)
-		
-		if document:
-			for key in document.keys():
-				var value = document.get_value(key)
-				print(key, " : ", value)
-				UserData.set(key, value)
-			#UserData = document
-		elif document:
-			print(document.error)
-		else:
-			print("No User found")
-	
+	Log_in_success.emit()
+
+	# Retry with backoff (0.25s, 0.5s, 1s, 2s) — 4 attempts max
+	var document = null
+	for attempt in 4:
+		document = await _get_data("users", uid)
+		if document is FirestoreDocument:
+			break
+		var delay := 0.25 * pow(2, attempt)
+		await get_tree().create_timer(delay).timeout
+		print("pull data retry %d (%.2fs)" % [attempt + 1, delay])
+
+	if document is FirestoreDocument:
+		for key in document.keys():
+			UserData[key] = document.get_value(key)
+	else:
+		push_error("pull_userdata: no user document for uid %s" % uid)
+
 	print(UserData)
-	Data_Updated.emit()
-	parse_data(UserData)
+	parse_data(UserData)          # parse FIRST…
+	Data_Updated.emit()           # …then notify listeners
 	LoadingOverlay.FetchingSending_data.emit(false)
 
-func _get_data(col : String, doc : String):
-	var collection : FirestoreCollection = Firebase.Firestore.collection(col)
-	var document = await collection.get_doc(doc)
-	return document
 
-func logout_account():
+func _get_data(col: String, doc: String):
+	var collection : FirestoreCollection = Firebase.Firestore.collection(col)
+	return await collection.get_doc(doc, true)   # cache-first
+
+
+func logout_account() -> void:
 	Firebase.Auth.logout()
 	UserData.clear()
 	clear_parsed_data()
-	print("Logged out and userdata wipped")
+	Current_Join_Code = ""
+	print("Logged out and userdata wiped")
 	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 
-#############################################################
-################## UserData #################################
-#############################################################
 
-var Role : int # 0 = Student, 1 = Teacher, 2 = Abnormal
-var Username : String
-var Email : String
-var Register_Time : Dictionary[String,int]
-var uid : String
-var TeacherID : Array
-#var TeacherCode : String
+# ---------------------------------------------------------------- USER DATA
 
 func parse_data(user_data : Dictionary) -> void:
-	Role = user_data.get("Role")
-	Username = user_data["Username"]
-	Email = user_data["Email"]
-	Register_Time.merge(user_data.get("Register_Timestamp"))
-	
+	var r = user_data.get("Role", 2)
+	Role = int(r) if r != null else 2
+
+	Username = user_data.get("Username", "")
+	Email    = user_data.get("Email", "")
+
+	Register_Time.clear()
+	var rt = user_data.get("Register_Timestamp")
+	if rt is Dictionary:
+		Register_Time.merge(rt)
+
+	TeacherID.clear()
 	if Role == 0:
-		TeacherID = user_data["TeacherID"]
-	
-	if Role == 1:
-		pass
-		#TeacherCode = user_data["TeacherCode"]
-	
-#TODO add function to erase all these var when logout
-func clear_parsed_data():
-	Role = 0
+		var tids = user_data.get("TeacherID")
+		if tids is Array:
+			for t in tids:
+				TeacherID.append(t)
+
+
+func clear_parsed_data() -> void:
+	Role = 2
 	Username = ""
 	Email = ""
 	Register_Time.clear()
 	uid = ""
 	TeacherID.clear()
+	_doc_cache.clear() 
 
-##TODO add func called frequently to check new quiz result
 
-func user_data_update():
+func user_data_update() -> bool:
+	_ensure_firestore_auth() 
 	var users_col : FirestoreCollection = Firebase.Firestore.collection("users")
-	var user_doc = await users_col.get_doc(uid)
+	var user_doc = await users_col.get_doc(uid, true)   # cache-first
 	if not user_doc is FirestoreDocument:
 		return false
+
 	if Role == 0:
-		user_doc["TeacherID"] = UserData.get("TeacherID")
-	
+		var tids = UserData.get("TeacherID")
+		if tids != null:
+			user_doc["TeacherID"] = tids
+
+	_strip_timestamp_fields(user_doc)                   # ← ADD THIS LINE
 	var new_doc = await users_col.update(user_doc)
 	if not new_doc is FirestoreDocument:
 		return false
+
 	parse_data(UserData)
 	return true
 
-###############################################
-########### Quiz Related ##################
-##############################################
-const QUIZZES := "quizzes"
-const RESULTS := "results"
-const TEACHER_FIELD := "teacherId"    # change if your quiz docs use another name (e.g. creatorId)
+
+# ---------------------------------------------------------------- QUIZ
+
+const MAX_CONCURRENT_WRITES := 3
+const QUIZZES       := "quizzes"
+const RESULTS       := "results"
+const TEACHER_FIELD := "teacherId"
 
 
-# ---------------------------------------------------------------- READ
+# ---------- READ ----------
 
-# Whole quiz: quiz fields + "questions" array. Returns {} if it doesn't exist.
 func get_quiz(quiz_id: String) -> Dictionary:
-	var col: FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
-	var doc = await col.get_doc(quiz_id)
+	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
+	var doc = await col.get_doc(quiz_id, true)          # cache-first
 	if not doc is FirestoreDocument:
 		push_error("FirestoreService: quiz '%s' not found" % quiz_id)
 		return {}
@@ -134,8 +171,8 @@ func get_quiz(quiz_id: String) -> Dictionary:
 	var quiz := FsCodec.doc_to_dict(doc)
 	quiz["id"] = quiz_id
 
-	var q_docs: Array = await _query_question_docs(quiz_id)
-	var questions: Array = []
+	var q_docs : Array = await _query_question_docs(quiz_id)
+	var questions : Array = []
 	for q_doc in q_docs:
 		var q := FsCodec.doc_to_dict(q_doc)
 		q["id"] = q_doc.doc_name
@@ -144,174 +181,332 @@ func get_quiz(quiz_id: String) -> Dictionary:
 	return quiz
 
 
-# Quiz documents only (no questions), for browse screens.
 func list_quizzes(teacher_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from(QUIZZES)
 	query.where(TEACHER_FIELD, FirestoreQuery.OPERATOR.EQUAL, teacher_id)
+	query.order_by("updated_at", FirestoreQuery.DIRECTION.DESCENDING)   # server-side sort
 	var docs : Array = await _run_query(query)
-	if not docs is Array:
-		push_error("FirebaseManager: list_quizzes failed for '%s'" % teacher_id)
-		return ["failed"]
-	var list := _docs_to_dicts(docs)
-	list.sort_custom(func(a, b): return _time_unix(a, "updated_at") > _time_unix(b, "updated_at"))   # newest first
-	return list
+	return _docs_to_dicts(docs)
 
 
-# ------------------------------------------------------ CREATE / UPDATE
+# ---------- CREATE / UPDATE ----------
 
-# Upsert. quiz = { "id": "" or existing, ...fields..., "questions": [ {...} ] }
-# Returns the quiz id on success, "" on failure.
 func upload_quiz(quiz: Dictionary) -> String:
-	var data := quiz.duplicate(true)
-	var questions: Array = data.get("questions", [])
-	data.erase("questions")
-	data.erase("updated_at")          # server sets this, never send the old value
+	_ensure_firestore_auth() 
+	# Defensive auth guard (see Part 3 §B3 for why)
+	if Firebase.Auth.auth == null or not Firebase.Auth.auth.localid:
+		push_error("upload_quiz: called before authentication completed")
+		return ""
 
-	var quiz_id: String = data.get("id", "")
+	var data := quiz.duplicate(true)
+	var questions : Array = data.get("questions", [])
+	data.erase("questions")
+	data.erase("updated_at")
+
+	var raw_id = data.get("id")
 	data.erase("id")
-	if quiz_id == "":
+	var quiz_id : String = raw_id if raw_id is String and raw_id != "" else ""
+	var is_new_quiz := quiz_id == ""
+	if is_new_quiz:
 		quiz_id = _new_id()
 
-	# 1. quiz document
-	var quiz_col: FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
-	if not await _upsert_doc(quiz_col, quiz_id, data):
+	var quiz_col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
+	if not await _upsert_doc(quiz_col, quiz_id, data, is_new_quiz):
 		push_error("FirestoreService: failed to save quiz '%s'" % quiz_id)
 		return ""
 
-	# 2. questions
-	var q_col: FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
-	var kept_ids: Array = []
+	var q_col : FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
+
+	# Build the task list first, then process in bounded batches.
+	var kept_ids : Array = []
+	var tasks : Array = []
 	for i in questions.size():
-		var q: Dictionary = questions[i].duplicate(true)
-		var q_id: String = q.get("id", "")
-		q.erase("id")
-		if q_id == "":
+		var q : Dictionary = questions[i].duplicate(true)
+		var raw_qid = q.get("id")
+		var q_id : String = raw_qid if raw_qid is String and raw_qid != "" else ""
+		var is_new_q := q_id == ""
+		if is_new_q:
 			q_id = _new_id()
+		q.erase("id")
 		q["order"] = i + 1
-		if not await _upsert_doc(q_col, q_id, q):
-			push_error("FirestoreService: failed to save question '%s'" % q_id)
-			return ""
 		kept_ids.append(q_id)
+		tasks.append({ "id": q_id, "data": q, "is_new": is_new_q })
 
-	# 3. remove questions deleted in the editor
-	await _delete_questions_except(quiz_id, kept_ids)
+	var write_start := Time.get_ticks_msec()
+	
+	# Process in batches of MAX_CONCURRENT_WRITES to avoid TCP saturation.
+	var total_failures := 0
+	var index := 0
+	while index < tasks.size():
+		_ensure_firestore_auth()
+		var batch_end = min(index + MAX_CONCURRENT_WRITES, tasks.size())
+		var barrier := _SaveBarrier.new(batch_end - index)
+		for i in range(index, batch_end):
+			var t = tasks[i]
+			_save_question_bg.call_deferred(q_col, t.id, t.data, t.is_new, barrier)
+		if barrier.remaining > 0:
+			await barrier.all_done
+		total_failures += barrier.failures
+		index = batch_end
 
-	# 4. stamp update time last
+	if total_failures > 0:
+		push_error("FirestoreService: %d question(s) failed to save" % total_failures)
+		await _cleanup_orphan_quiz(quiz_id)   # don't leave a half-uploaded quiz
+		return ""
+	
+	print("[timing] question writes: %d ms" % (Time.get_ticks_msec() - write_start))
+	
+	# Orphan check only makes sense on an EDIT — a new quiz had no prior questions.
+	# --- orphan check ---
+	var phase_t := Time.get_ticks_msec()
+	if not is_new_quiz:
+		await _delete_questions_except(quiz_id, kept_ids)
+		print("[timing] orphan check: %d ms" % (Time.get_ticks_msec() - phase_t))
+
+	# Stamp update time LAST and sequentially (see Part 3 §B5 caveat)
+	# --- stamp ---
+	phase_t = Time.get_ticks_msec()
 	if not await _stamp_server_time(quiz_col, quiz_id, "updated_at"):
 		push_warning("FirestoreService: quiz '%s' saved but updated_at was not stamped" % quiz_id)
+	print("[timing] stamp: %d ms" % (Time.get_ticks_msec() - phase_t))
+	
 	return quiz_id
 
 
-# ------------------------------------------------------------- DELETE
+# ---------- DELETE ----------
 
-# Firestore does not delete subcollections with the parent, so questions go first.
 func delete_quiz(quiz_id: String) -> bool:
+	if quiz_id == "":
+		push_error("delete_quiz: refusing to delete with empty quiz_id")
+		return false
+	# Query first (needed to know which question docs exist)
 	await _delete_questions_except(quiz_id, [])
-	var col: FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
-	var doc = await col.get_doc(quiz_id)
+	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
+	var doc = await col.get_doc(quiz_id, false)
 	if not doc is FirestoreDocument:
 		return false
-	await col.delete(doc)
-	return true
+	return await _safe_delete_doc(col, doc)
 
-
-# ------------------------------------------------------------ RESULTS
+# ---------- RESULTS ----------
 
 func add_result(data: Dictionary) -> bool:
+	_ensure_firestore_auth() 
 	var result_id := _new_id()
-	var col: FirestoreCollection = Firebase.Firestore.collection(RESULTS)
-	var created = await col.add(result_id, data)
+	var col : FirestoreCollection = Firebase.Firestore.collection(RESULTS)
+	var created = await col.add(result_id, data)                    # RT 1
 	if not created is FirestoreDocument:
 		return false
-	await _stamp_server_time(col, result_id, "submitted_at")
-	return true
+	# add() already cached the doc, so we can attach the transform directly
+	created.add_field_transform(ServerTimestampTransform.new(result_id, true, "submitted_at"))
+	var res = await col.commit(created)                             # RT 2
+	return res is Dictionary and res.has("writeResults")
 
 
 func list_results(quiz_id: String, teacher_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
 	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
-	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)    # last one stays chain = -1
-	var docs: Array = await _run_query(query)       # or your existing await Firebase.Firestore.query(query) line
-	if not docs is Array:
-		push_error("FirebaseManager: list_results failed for quiz '%s'" % quiz_id)
-		return []
-	var list := _docs_to_dicts(docs)
-	list.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
-	return list
+	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)
+	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
+	var docs : Array = await _run_query(query)
+	return _docs_to_dicts(docs)
+
 
 func list_results_student(quiz_id: String, student_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
 	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
-	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)    # last one stays chain = -1
-	var docs: Array = await _run_query(query)       # or your existing await Firebase.Firestore.query(query) line
-	if not docs is Array:
-		push_error("FirebaseManager: list_results failed for quiz '%s'" % quiz_id)
-		return []
-	var list := _docs_to_dicts(docs)
-	list.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
-	return list
+	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)
+	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
+	var docs : Array = await _run_query(query)
+	return _docs_to_dicts(docs)
 
 
-# ------------------------------------------------------------ HELPERS
+# ---------- HELPERS ----------
 
 func _new_id() -> String:
-	return Crypto.new().generate_random_bytes(10).hex_encode()
+	return _crypto.generate_random_bytes(10).hex_encode()
 
+# Addon bug workaround: Utilities.dict2timestamp() produces an ISO-8601 string
+# WITHOUT a 'Z' suffix or offset, which Firestore rejects with HTTP 400.
+# When a FirestoreDocument is round-tripped via get_doc + update(), every
+# timestamp field (updated_at, submitted_at, Register_Timestamp, …) is
+# re-serialized through this broken path and the whole write fails.
+#
+# Fix: erase timestamp fields from the doc before update(). They are managed
+# by ServerTimestampTransform in _stamp_server_time / add_result and should
+# never be sent as regular field values. Because we're using PATCH, erasing
+# a field from the document means it is omitted from both the updateMask and
+# the request body — Firestore leaves the stored value untouched.
+func _strip_timestamp_fields(doc: FirestoreDocument) -> void:
+	for key in doc.keys():
+		var val = doc.get_value(key)
+		if val is Dictionary and val.has_all(["year", "month", "day", "hour", "minute", "second"]):
+			doc._erase(key)
 
-# Update if the doc exists, create it if not.
-func _upsert_doc(col: FirestoreCollection, doc_id: String, data: Dictionary) -> bool:
-	var existing = await col.get_doc(doc_id)
+# Create if is_new (1 round-trip); otherwise cache-first get + update.
+func _upsert_doc(col: FirestoreCollection, doc_id: String, data: Dictionary, is_new: bool) -> bool:
+	if is_new:
+		var created = await col.add(doc_id, data)
+		if created is FirestoreDocument:
+			_doc_cache[doc_id] = created
+		return created is FirestoreDocument
+
+	# Cache-first: skip the network GET entirely if we've seen this doc before.
+	var existing = _doc_cache.get(doc_id)
+	if not existing is FirestoreDocument:
+		existing = await col.get_doc(doc_id, true)
+		if existing is FirestoreDocument:
+			_doc_cache[doc_id] = existing
+
 	if existing is FirestoreDocument:
 		for key in data:
 			existing.add_or_update_field(key, data[key])
+		_strip_timestamp_fields(existing)
 		var res = await col.update(existing)
 		return res is FirestoreDocument
-	var created = await col.add(doc_id, data)
-	return created is FirestoreDocument
 
+	return false
+
+# Small barrier: counts completions and emits `all_done` exactly once.
+class _SaveBarrier extends RefCounted:
+	signal all_done
+	var remaining: int
+	var failures: int = 0
+	var _emitted: bool = false
+
+	func _init(n: int) -> void:
+		remaining = n
+
+	func report(ok: bool) -> void:
+		if not ok:
+			failures += 1
+		remaining -= 1
+		if remaining <= 0 and not _emitted:
+			_emitted = true
+			all_done.emit()
+
+
+# Wrapper coroutine — saves one question and reports to the barrier.
+# Called via call_deferred() so the GDScript analyzer doesn't reject it.
+func _save_question_bg(col: FirestoreCollection, doc_id: String, data: Dictionary,
+					   is_new: bool, barrier: _SaveBarrier) -> void:
+	var t := Time.get_ticks_msec()
+	var ok = await _upsert_doc_with_retry(col, doc_id, data, is_new)
+	print("  q[%s] %s in %d ms" % [doc_id.substr(0, 6), "OK" if ok else "FAIL", Time.get_ticks_msec() - t])
+	barrier.report(ok)
+
+# Retry an _upsert_doc once on failure. Handles the tricky case where
+# add() timed out but the doc was actually created server-side.
+func _upsert_doc_with_retry(col: FirestoreCollection, doc_id: String,
+						   data: Dictionary, is_new: bool) -> bool:
+	var ok = await _upsert_doc(col, doc_id, data, is_new)
+	if ok:
+		return true
+	# 200 ms settle delay — gives the original request time to complete if
+	# the timeout was spurious.
+	await get_tree().create_timer(0.2).timeout
+	# If we thought it was new, verify it wasn't actually created.
+	if is_new:
+		var existing = await col.get_doc(doc_id, false)   # force network
+		if existing is FirestoreDocument:
+			return true
+	return await _upsert_doc(col, doc_id, data, is_new)
+
+
+# Delete every question under an incomplete quiz and the quiz doc itself.
+# Called if a question fails mid-upload so partial quizzes don't accumulate.
+func _cleanup_orphan_quiz(quiz_id: String) -> void:
+	push_warning("Cleaning up orphaned quiz %s" % quiz_id)
+	var q_col : FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
+	for doc in await _query_question_docs(quiz_id):
+		await _safe_delete_doc(q_col, doc)
+	var quiz_col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
+	var doc = await quiz_col.get_doc(quiz_id, false)
+	if doc is FirestoreDocument:
+		await _safe_delete_doc(quiz_col, doc)
 
 func _stamp_server_time(col: FirestoreCollection, doc_id: String, field: String) -> bool:
-	var doc = await col.get_doc(doc_id)
+	var doc = await col.get_doc(doc_id, true)            # cache-first
 	if not doc is FirestoreDocument:
 		return false
 	doc.add_field_transform(ServerTimestampTransform.new(doc_id, true, field))
 	var res = await col.commit(doc)
-	return res is FirestoreDocument
+	# commit() returns Dictionary (NOT FirestoreDocument) — this was always
+	# returning false before. Now it works.
+	return res is Dictionary and res.has("writeResults")
 
 
 func _query_question_docs(quiz_id: String) -> Array:
 	var query := FirestoreQuery.new()
 	query.from("questions")
 	query.sub_collection_path = "%s/%s" % [QUIZZES, quiz_id]
-	query.order_by("order")
-	return await _run_query(query)
+	query.order_by("order", FirestoreQuery.DIRECTION.ASCENDING)
+	var docs = await _run_query(query)
+	for doc in docs:
+		if doc is FirestoreDocument:
+			_doc_cache[doc.doc_name] = doc
+	return docs
 
 
 func _delete_questions_except(quiz_id: String, keep_ids: Array) -> void:
-	var col: FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
-	for doc in await _query_question_docs(quiz_id):
+	if quiz_id == "":
+		return
+	var col : FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
+	var queried = await _query_question_docs(quiz_id)
+	var to_delete : Array = []
+	for doc in queried:
 		if not keep_ids.has(doc.doc_name):
-			await col.delete(doc)
+			to_delete.append(doc)
+	if to_delete.is_empty():
+		return
 
+	var index := 0
+	while index < to_delete.size():
+		var batch_end = min(index + MAX_CONCURRENT_WRITES, to_delete.size())
+		var barrier := _SaveBarrier.new(batch_end - index)
+		for i in range(index, batch_end):
+			_delete_doc_bg.call_deferred(col, to_delete[i], barrier)
+		if barrier.remaining > 0:
+			await barrier.all_done
+		index = batch_end
+
+
+func _delete_doc_bg(col: FirestoreCollection, doc: FirestoreDocument, barrier: _SaveBarrier) -> void:
+	var ok = await _safe_delete_doc(col, doc)
+	if not ok:
+		await get_tree().create_timer(0.3).timeout
+		ok = await _safe_delete_doc(col, doc)
+	barrier.report(ok)
+
+# Workaround for addon's FirestoreCollection.delete() returning null on failure
+# while declared -> bool, which crashes with "Trying to return Nil from bool".
+func _safe_delete_doc(col: FirestoreCollection, doc: FirestoreDocument) -> bool:
+	if not doc is FirestoreDocument:
+		return false
+	var res = await col.delete(doc)
+	return res == true
 
 func _docs_to_dicts(docs: Array) -> Array:
-	var out: Array = []
-	for doc in docs:
+	var out : Array = []
+	out.resize(docs.size())
+	for i in docs.size():
+		var doc = docs[i]
 		var d := FsCodec.doc_to_dict(doc)
 		d["id"] = doc.doc_name
-		out.append(d)
+		out[i] = d
 	return out
+
 
 func _time_unix(d: Dictionary, field: String) -> int:
 	var v = d.get(field)
 	if v is Dictionary and not v.is_empty():
 		return int(Time.get_unix_time_from_datetime_dict(v))
 	if v is String and v != "":
-		return int(Time.get_unix_time_from_datetime_string(v.substr(0, 19)))   # cut off fraction and Z
+		return int(Time.get_unix_time_from_datetime_string(v.substr(0, 19)))
 	return 0
+
 
 func _run_query(query: FirestoreQuery) -> Array:
 	var docs = await Firebase.Firestore.query(query)
@@ -319,6 +514,7 @@ func _run_query(query: FirestoreQuery) -> Array:
 		push_error("FirebaseManager: query failed")
 		return []
 	return docs
+
 
 func format_time_short(d: Dictionary, field: String) -> String:
 	var unix := _time_unix(d, field)
@@ -328,68 +524,97 @@ func format_time_short(d: Dictionary, field: String) -> String:
 	var t := Time.get_datetime_dict_from_unix_time(unix)
 	return "%02d/%02d/%d %02d:%02d" % [t.day, t.month, t.year, t.hour, t.minute]
 
-###############################################
-########### Quiz Join Related ##################
-##############################################
+# Resync Firebase.Firestore.auth from Firebase.Auth.auth, and propagate
+# to every cached FirestoreCollection. Call at the top of every write.
+func _ensure_firestore_auth() -> bool:
+	var a = Firebase.Auth.auth
+	if a == null or not a.has("idtoken"):
+		push_error("_ensure_firestore_auth: Firebase.Auth.auth is not populated")
+		return false
+	if Firebase.Firestore.auth == null or Firebase.Firestore.auth.is_empty() or Firebase.Firestore.auth.get("idtoken") != a.get("idtoken"):
+		Firebase.Firestore.auth = a
+		for coll in Firebase.Firestore.get_children():
+			if coll is FirestoreCollection:
+				coll.auth = a
+	return true
 
-const JOINCODES = "joinCodes"
-var Current_Join_Code : String
-signal code_updated
-##TODO also student part of joining
+# ---------------------------------------------------------------- JOIN CODES
 
-func update_new_join_code():
+const JOINCODES := "joinCodes"
+const ALPHABET  := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+func update_new_join_code() -> void:
+	_ensure_firestore_auth() 
 	if Role != 1:
 		print("Not teacher")
 		return
+
 	LoadingOverlay.is_loading(true)
-	
-	var new_code : String
-	while true:
+
+	# Bounded retry (was `while true:`)
+	var new_code := ""
+	for i in 10:
 		new_code = _generate_join_code()
 		if not await _is_code_exist(new_code):
 			break
-	
+		new_code = ""
+	if new_code == "":
+		push_error("update_new_join_code: could not generate a unique code")
+		LoadingOverlay.is_loading(false)
+		return
+
 	if Current_Join_Code != "":
-		_delete_join_code(Current_Join_Code)
-	
-	_add_join_code(new_code)
+		await _delete_join_code(Current_Join_Code)
+
+	if not await _add_join_code(new_code):
+		push_error("update_new_join_code: failed to store code")
+		LoadingOverlay.is_loading(false)
+		return
+
 	Current_Join_Code = new_code
-	#TeacherCode = new_code ##TODO remove this later u know why
-	_user_code_update()
+	UserData["TeacherCode"] = new_code      # keep the local cache fresh
+
+	await _user_code_update()
 	code_updated.emit()
 	LoadingOverlay.is_loading(false)
 
-func _user_code_update():
+
+func _user_code_update() -> bool:
 	var col : FirestoreCollection = Firebase.Firestore.collection("users")
-	var doc = await col.get_doc(uid)
+	var doc = await col.get_doc(uid, true)                  # cache-first
+	if not doc is FirestoreDocument:
+		return false
 	doc["TeacherCode"] = Current_Join_Code
 	var new_doc = await col.update(doc)
-	if not new_doc is FirestoreDocument:
-		return false
-	return true
+	return new_doc is FirestoreDocument
 
-func _user_code_get():
-	if !UserData.get("TeacherCode"):
-		return UserData.get("TeacherCode")
+
+func _user_code_get() -> String:
+	# Use the local cache when it exists; otherwise fetch from Firestore.
+	# (Original had inverted logic — fetched only when cache existed.)
+	var cached = UserData.get("TeacherCode")
+	if cached is String and cached != "":
+		Current_Join_Code = cached
+		return cached
+
 	var col : FirestoreCollection = Firebase.Firestore.collection("users")
-	var doc = await col.get_doc(uid)
+	var doc = await col.get_doc(uid, true)
 	if not doc is FirestoreDocument:
 		return ""
-	Current_Join_Code = doc["TeacherCode"]
-	print(Current_Join_Code)
-	return doc["TeacherCode"]
 
-func _add_join_code(newcode : String):
+	var code = doc.get_value("TeacherCode")
+	Current_Join_Code = code if code is String else ""
+	return Current_Join_Code
+
+
+func _add_join_code(newcode: String) -> bool:
 	var code_collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
-	var data : Dictionary ={
-		TEACHER_FIELD : uid
-	}
-	var doc = await code_collection.add(newcode, data)
-	if not doc is FirestoreDocument:
-		return false
-	return true
+	var doc = await code_collection.add(newcode, { TEACHER_FIELD: uid })
+	return doc is FirestoreDocument
 
-func _delete_join_code(old_code : String):
+
+func _delete_join_code(old_code: String) -> bool:
 	var collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
 	var doc = await collection.get_doc(old_code)
 	if not doc is FirestoreDocument:
@@ -397,35 +622,38 @@ func _delete_join_code(old_code : String):
 	await collection.delete(doc)
 	return true
 
-func _is_code_exist(new_code : String) -> bool:
+
+func _is_code_exist(new_code: String) -> bool:
 	var collection : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
 	var doc = await collection.get_doc(new_code)
-	if not doc is FirestoreDocument:
-		return false
-	return true
+	return doc is FirestoreDocument
 
-const ALPHABET := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 func _generate_join_code(length: int = 7) -> String:
-	var crypto := Crypto.new()
+	var bytes := _crypto.generate_random_bytes(length)
 	var code := ""
-	var bytes := crypto.generate_random_bytes(length)  # overshoot, we drop extras
 	for i in length:
-		code += ALPHABET[bytes[i] % 32]  # 256 % 32 == 0, no bias
+		code += ALPHABET[bytes[i] % 32]     # 256 % 32 == 0 → no bias
 	return code
-# "K7M2XQ9"  -> 7 chars, 35 bits
 
-func Join_class(code):
+
+func Join_class(code: String) -> bool:
+	_ensure_firestore_auth()
 	LoadingOverlay.is_loading(true)
+
 	var col : FirestoreCollection = Firebase.Firestore.collection(JOINCODES)
 	var doc = await col.get_doc(code)
 	if not doc is FirestoreDocument:
 		LoadingOverlay.is_loading(false)
 		return false
-	
+
 	var join_teacherId = doc[TEACHER_FIELD]
-	#TeacherID.append(join_teacherId)
-	UserData["TeacherID"].append(join_teacherId)
-	user_data_update()
+
+	if not (UserData.get("TeacherID") is Array):
+		UserData["TeacherID"] = []
+	if not UserData["TeacherID"].has(join_teacherId):   # avoid duplicates
+		UserData["TeacherID"].append(join_teacherId)
+
+	await user_data_update()                            # was not awaited
 	LoadingOverlay.is_loading(false)
 	return true

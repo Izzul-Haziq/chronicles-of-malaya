@@ -174,7 +174,7 @@ func delete(document : FirestoreDocument) -> bool:
 				node.free() # Should be only one
 				break
 	
-	return result
+	return result != null
 
 func _get_request_url() -> String:
 	return _base_url + _extended_url + collection_name
