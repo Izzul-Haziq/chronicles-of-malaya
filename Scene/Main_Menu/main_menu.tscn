@@ -284,7 +284,8 @@ offset_right = 599.0
 offset_bottom = 162.0
 text = "run debug"
 
-[node name="Label" type="Label" parent="." unique_id=1394088081]
+[node name="VersionLabel" type="Label" parent="." unique_id=1394088081]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
