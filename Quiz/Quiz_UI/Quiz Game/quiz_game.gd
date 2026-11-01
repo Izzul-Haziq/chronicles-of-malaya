@@ -24,18 +24,28 @@ func _ready() -> void:
 	await get_quiz_dict()
 
 func get_quiz_dict():
+	# Clear any previously loaded cards (handles retry case)
+	for card in questions_cards:
+		if is_instance_valid(card):
+			card.queue_free()
+	questions_cards.clear()
+	card_track.clear_cards()          # see note below
+
 	LoadingOverlay.is_loading(true)
 	Quiz = await QuizManager.load_quiz_with_retry(q_id)
 	LoadingOverlay.is_loading(false)
 	if Quiz.is_empty():
 		RetryScreen.show_retry(get_quiz_dict)
 		return
-	
-	Questions = Quiz.get("questions")
+
+	Questions = Quiz.get("questions", [])      # ← defensive (Bug 3)
 	for q in Questions:
 		init_card(q)
-	
-	submit_button.pressed.connect(submit_result.bind(FirebaseManager.uid, Quiz["teacherId"]))
+
+	# Disconnect any previous connection before reconnecting
+	if submit_button.pressed.is_connected(submit_result):
+		submit_button.pressed.disconnect(submit_result)
+	submit_button.pressed.connect(submit_result.bind(FirebaseManager.uid, Quiz.get("teacherId", "")))
 	return
 
 var questions_cards : Array[questions_card]
@@ -61,23 +71,36 @@ func calculate_score() -> int:
 	for q in questions_cards:
 		var _selected_id = q.get_selected_ids()
 		var _questions_dict_id = Questions.find_custom(func(d): return d.get("id") == q.question_ID)
-		var _correct_id = Questions.get(_questions_dict_id).get("correct_option_id")
+		if _questions_dict_id == -1:
+			push_warning("calculate_score: question %s not found in Questions" % q.question_ID)
+			continue
+		var _correct_id = Questions[_questions_dict_id].get("correct_option_id")
 		if _selected_id == _correct_id:
 			score += 1
 	return score
 
+
 func get_wrong_questions() -> Array:
-	var wrong_questions : Array
+	var wrong_questions : Array = []
 	for q in questions_cards:
 		var _selected_id = q.get_selected_ids()
 		var _questions_dict_id = Questions.find_custom(func(d): return d.get("id") == q.question_ID)
-		var _correct_id = Questions.get(_questions_dict_id).get("correct_option_id")
+		if _questions_dict_id == -1:
+			continue
+		var _correct_id = Questions[_questions_dict_id].get("correct_option_id")
 		if _selected_id != _correct_id:
 			wrong_questions.append(q.question_number)
 	return wrong_questions
 
 var result_dict : Dictionary
 func submit_result(student_id: String, teacher_id: String):
+	if Questions.is_empty():
+		push_error("submit_result: quiz has no questions")
+		return
+	if teacher_id == "":
+		push_error("submit_result: quiz missing teacherId")
+		return
+	# ... rest unchanged ...
 	result_dict = {
 		"quizId": q_id,
 		"studentId": student_id,
