@@ -14,7 +14,7 @@ func _ready() -> void:
 	else:
 		Firebase.Auth.login_succeeded.connect(log_in_panel.on_login_succeeded)
 	
-	back_button.visibility_changed.connect(update_exit_button)
+	#back_button.visibility_changed.connect(update_exit_button)
 	quit_button.pressed.connect(Global.close_app)
 
 func change_scene() -> void:

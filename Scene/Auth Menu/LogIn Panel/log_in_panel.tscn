@@ -20,12 +20,12 @@ CheckButton/icons/unchecked_mirrored = null
 CheckButton/styles/focus = SubResource("StyleBoxEmpty_mbmyr")
 
 [node name="LogIn Panel" type="Panel" unique_id=1165357245]
-custom_minimum_size = Vector2(444, 300)
+custom_minimum_size = Vector2(430, 250)
 anchors_preset = -1
-anchor_left = 0.153125
-anchor_top = 0.083333336
-anchor_right = 0.846875
-anchor_bottom = 0.9166667
+anchor_left = 0.1640625
+anchor_top = 0.15277778
+anchor_right = 0.8359375
+anchor_bottom = 0.8472222
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fqp7c")
@@ -39,17 +39,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 23
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 23
+theme_override_constants/margin_bottom = 15
 
 [node name="VContainer" type="VBoxContainer" parent="MarginContainer" unique_id=685055218]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="LabelSignup" type="Label" parent="MarginContainer/VContainer" unique_id=639600778]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Log in"
+horizontal_alignment = 1
 
 [node name="EmailLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=386210929]
 unique_name_in_owner = true
@@ -60,6 +63,7 @@ virtual_keyboard_type = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VContainer" unique_id=639811351]
 layout_mode = 2
+size_flags_vertical = 6
 
 [node name="PasswordLineEdit" type="LineEdit" parent="MarginContainer/VContainer/HBoxContainer" unique_id=989430429]
 unique_name_in_owner = true
@@ -86,5 +90,25 @@ text = "Log in"
 [node name="StatusLabel" type="Label" parent="MarginContainer/VContainer" unique_id=283673107]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="LabelInfo" type="RichTextLabel" parent="." unique_id=1921888580]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = 4.0
+offset_right = 196.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Don't have account? [url=https://chronicles-of-malaya.web.app/#/signup][color=deep_sky_blue]Create account here![/color][/url]"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/VContainer/LogInButton" to="." method="_on_log_in_button_pressed"]
