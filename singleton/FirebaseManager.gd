@@ -26,14 +26,16 @@ var _crypto := Crypto.new()
 
 var _doc_cache : Dictionary = {}   # doc_id -> FirestoreDocument
 
+# NOTE: This flag is not per-query. It's safe only because the current codebase
+# runs one query at a time. If you ever add concurrent queries, replace this
+# with a per-query error trap (connect + disconnect Firebase.Firestore.error
+# around each query, using a bound Callable to capture a local flag).
 var _last_query_failed : bool = false
 
 func _ready() -> void:
 	Firebase.Auth.login_succeeded.connect(pull_userdata)
 	SignUp_Data.connect(pull_userdata)
 	Firebase.Firestore.error.connect(_on_firestore_error)      # ← ADD THIS LINE
-	print("emulating: ", Firebase.emulating)                        # ← ADD (temp diagnostic)
-	print("Firestore base_url: ", Firebase.Firestore._base_url) # ← ADD (temp diagnostic)
 	if Firebase.Auth.check_auth_file():
 		userAuthExist = true
 		LoadingOverlay.Authenticationing.emit(true)
@@ -42,16 +44,21 @@ func _ready() -> void:
 		print("Auth file not found")
 
 func _on_firestore_error(err) -> void:
-	_last_query_failed = true     
+	_last_query_failed = true
 	printerr("=== FIRESTORE ERROR ===")
 	printerr(err)
-	printerr("Firestore.auth: ", Firebase.Firestore.auth)
+	var a = Firebase.Firestore.auth
+	var id_masked = "<none>"
+	if a is Dictionary and a.get("idtoken") is String:
+		id_masked = str(a.idtoken).substr(0, 8) + "…"
+	printerr("Firestore.auth idtoken: ", id_masked)
 	printerr("Auth.auth.localid: ", Firebase.Auth.auth.get("localid") if Firebase.Auth.auth else "<none>")
 	printerr("=======================")
 
 # ---------------------------------------------------------------- AUTH
 
 func pull_userdata(_auths = null) -> void:
+	_doc_cache.clear()
 	_ensure_firestore_auth() 
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
@@ -165,8 +172,9 @@ const TEACHER_FIELD := "teacherId"
 # ---------- READ ----------
 
 func get_quiz(quiz_id: String) -> Dictionary:
+	_ensure_firestore_auth()
 	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
-	var doc = await col.get_doc(quiz_id, true)          # cache-first
+	var doc = await col.get_doc(quiz_id, true)
 	if not doc is FirestoreDocument:
 		push_error("FirestoreService: quiz '%s' not found" % quiz_id)
 		return {}
@@ -174,7 +182,11 @@ func get_quiz(quiz_id: String) -> Dictionary:
 	var quiz := FsCodec.doc_to_dict(doc)
 	quiz["id"] = quiz_id
 
-	var q_docs : Array = await _query_question_docs(quiz_id)
+	var q_docs = await _query_question_docs(quiz_id)
+	if q_docs == null:                             # ← ADD
+		push_error("FirestoreService: failed to load questions for '%s'" % quiz_id)
+		return {}
+
 	var questions : Array = []
 	for q_doc in q_docs:
 		var q := FsCodec.doc_to_dict(q_doc)
@@ -288,6 +300,7 @@ func delete_quiz(quiz_id: String) -> bool:
 		push_error("delete_quiz: refusing to delete with empty quiz_id")
 		return false
 	# Query first (needed to know which question docs exist)
+	_ensure_firestore_auth()
 	await _delete_questions_except(quiz_id, [])
 	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
 	var doc = await col.get_doc(quiz_id, false)
@@ -433,8 +446,10 @@ func _upsert_doc_with_retry(col: FirestoreCollection, doc_id: String,
 func _cleanup_orphan_quiz(quiz_id: String) -> void:
 	push_warning("Cleaning up orphaned quiz %s" % quiz_id)
 	var q_col : FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
-	for doc in await _query_question_docs(quiz_id):
-		await _safe_delete_doc(q_col, doc)
+	var docs = await _query_question_docs(quiz_id)
+	if docs is Array:                                       # ← ADD
+		for doc in docs:
+			await _safe_delete_doc(q_col, doc)
 	var quiz_col : FirestoreCollection = Firebase.Firestore.collection(QUIZZES)
 	var doc = await quiz_col.get_doc(quiz_id, false)
 	if doc is FirestoreDocument:
@@ -451,12 +466,14 @@ func _stamp_server_time(col: FirestoreCollection, doc_id: String, field: String)
 	return res is Dictionary and res.has("writeResults")
 
 
-func _query_question_docs(quiz_id: String) -> Array:
+func _query_question_docs(quiz_id: String) -> Variant:
 	var query := FirestoreQuery.new()
 	query.from("questions")
 	query.sub_collection_path = "%s/%s" % [QUIZZES, quiz_id]
 	query.order_by("order", FirestoreQuery.DIRECTION.ASCENDING)
 	var docs = await _run_query(query)
+	if docs == null:
+		return null                           # ← propagate failure
 	for doc in docs:
 		if doc is FirestoreDocument:
 			_doc_cache[doc.doc_name] = doc
@@ -468,13 +485,15 @@ func _delete_questions_except(quiz_id: String, keep_ids: Array) -> void:
 		return
 	var col : FirestoreCollection = Firebase.Firestore.collection("%s/%s/questions" % [QUIZZES, quiz_id])
 	var queried = await _query_question_docs(quiz_id)
+	if queried == null:                            # ← ADD
+		push_error("_delete_questions_except: query failed for '%s' — skipping deletes" % quiz_id)
+		return
 	var to_delete : Array = []
 	for doc in queried:
 		if not keep_ids.has(doc.doc_name):
 			to_delete.append(doc)
 	if to_delete.is_empty():
 		return
-
 	var index := 0
 	while index < to_delete.size():
 		var batch_end = min(index + MAX_CONCURRENT_WRITES, to_delete.size())
@@ -589,17 +608,21 @@ func update_new_join_code() -> void:
 	Current_Join_Code = new_code
 	UserData["TeacherCode"] = new_code      # keep the local cache fresh
 
-	await _user_code_update()
+	if not await _user_code_update():
+		push_error("update_new_join_code: failed to save code to user doc")
+		LoadingOverlay.is_loading(false)
+		return
 	code_updated.emit()
 	LoadingOverlay.is_loading(false)
 
 
 func _user_code_update() -> bool:
 	var col : FirestoreCollection = Firebase.Firestore.collection("users")
-	var doc = await col.get_doc(uid, true)                  # cache-first
+	var doc = await col.get_doc(uid, true)
 	if not doc is FirestoreDocument:
 		return false
 	doc["TeacherCode"] = Current_Join_Code
+	_strip_timestamp_fields(doc)                    # ← ADD
 	var new_doc = await col.update(doc)
 	return new_doc is FirestoreDocument
 
@@ -607,6 +630,7 @@ func _user_code_update() -> bool:
 func _user_code_get() -> String:
 	# Use the local cache when it exists; otherwise fetch from Firestore.
 	# (Original had inverted logic — fetched only when cache existed.)
+	_ensure_firestore_auth() 
 	var cached = UserData.get("TeacherCode")
 	if cached is String and cached != "":
 		Current_Join_Code = cached
@@ -633,8 +657,7 @@ func _delete_join_code(old_code: String) -> bool:
 	var doc = await collection.get_doc(old_code)
 	if not doc is FirestoreDocument:
 		return false
-	await collection.delete(doc)
-	return true
+	return await _safe_delete_doc(collection, doc)
 
 
 func _is_code_exist(new_code: String) -> bool:
