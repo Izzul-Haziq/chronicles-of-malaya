@@ -85,6 +85,7 @@ script = ExtResource("1_qmgoq")
 layout_mode = 1
 
 [node name="Main Panel" type="Panel" parent="." unique_id=297795807]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.2546875
@@ -157,17 +158,16 @@ offset_right = 222.0
 offset_bottom = 167.0
 
 [node name="LogIn Panel" parent="." unique_id=798030693 instance=ExtResource("3_r4728")]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -150.0
-offset_right = 222.0
-offset_bottom = 150.0
+offset_left = -215.0
+offset_top = -147.0
+offset_right = 215.0
+offset_bottom = 103.0
 
 [node name="Back Button" type="Button" parent="." unique_id=201808442]
 visible = false
