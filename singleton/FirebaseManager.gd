@@ -183,6 +183,7 @@ func user_data_update() -> bool:
 const MAX_CONCURRENT_WRITES := 3
 const QUIZZES       := "quizzes"
 const RESULTS       := "results"
+const RESULT_DETAILS = "resultDetails" 
 const TEACHER_FIELD := "teacherId"
 
 
@@ -327,17 +328,33 @@ func delete_quiz(quiz_id: String) -> bool:
 
 # ---------- RESULTS ----------
 
-func add_result(data: Dictionary) -> bool:
-	_ensure_firestore_auth() 
+func add_result(data: Dictionary) -> String:
+	_ensure_firestore_auth()
 	var result_id := _new_id()
+
+	# The snapshot goes beside the result, not on it: Firestore cannot select
+	# fields, so anything on the result is downloaded by every dashboard query.
+	data = data.duplicate(true)
+	var answers : Array = data.get("answers", [])
+	data.erase("answers")
+
 	var col : FirestoreCollection = Firebase.Firestore.collection(RESULTS)
-	var created = await col.add(result_id, data)                    # RT 1
+	var created = await col.add(result_id, data)
 	if not created is FirestoreDocument:
-		return false
-	# add() already cached the doc, so we can attach the transform directly
+		return ""
 	created.add_field_transform(ServerTimestampTransform.new(result_id, true, "submitted_at"))
-	var res = await col.commit(created)                             # RT 2
-	return res is Dictionary and res.has("writeResults")
+	var res = await col.commit(created)
+	if not (res is Dictionary and res.has("writeResults")):
+		return ""
+
+	# The result exists now, which is what the rules require.
+	if not answers.is_empty():
+		var detail_col : FirestoreCollection = Firebase.Firestore.collection(RESULT_DETAILS)
+		var detail = await detail_col.add(result_id, {"quizId": data.get("quizId", ""), "answers": answers})
+		if not detail is FirestoreDocument:
+			push_warning("add_result: snapshot for %s was not stored" % result_id)
+
+	return result_id
 
 
 func list_results(quiz_id: String, teacher_id: String) -> Variant:   # ← was Array

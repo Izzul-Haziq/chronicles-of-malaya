@@ -57,7 +57,10 @@ func get_quiz_rating(percentage: float) -> String:
 		return "Excellent"
 
 @onready var return_button: Button = %ReturnButton
-@onready var retry_button: Button = %RetryButton
+@onready var review_button: Button = %ReviewButton
 func button_connect():
 	return_button.pressed.connect(SceneTransition.change_scene_to_packed.bind(Global.QUIZ_MAIN))
-	
+	review_button.pressed.connect(Review_Result)
+
+func Review_Result():
+	OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s" % result_dict.get("resultId", ""))
