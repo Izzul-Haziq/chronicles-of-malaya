@@ -42,6 +42,7 @@ func _ready() -> void:
 		print("Auth file exist")
 	else:
 		print("Auth file not found")
+	VersionChecker.check()
 
 func _on_firestore_error(err) -> void:
 	_last_query_failed = true
@@ -56,10 +57,25 @@ func _on_firestore_error(err) -> void:
 	printerr("=======================")
 
 # ---------------------------------------------------------------- AUTH
-
+var _userdata_loaded: bool = false
 func pull_userdata(_auths = null) -> void:
+	if _userdata_loaded:
+		return
+	# Wait for version check to resolve if it hasn't yet
+	if not VersionChecker.resolved:
+		await VersionChecker.version_resolved
+
+	# If version is blocked (maintenance / forced update / below minimum),
+	# do NOT touch Firestore. The auth menu will show the block UI.
+	if VersionChecker.blocked:
+		push_warning("pull_userdata: version blocked — skipping Firestore read")
+		LoadingOverlay.Authenticationing.emit(false)
+		LoadingOverlay.FetchingSending_data.emit(false)
+		return
+	
 	_doc_cache.clear()
 	_ensure_firestore_auth() 
+	_userdata_loaded = true
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
 
@@ -100,6 +116,7 @@ func _get_data(col: String, doc: String):
 
 
 func logout_account() -> void:
+	_userdata_loaded = false
 	Firebase.Auth.logout()
 	UserData.clear()
 	clear_parsed_data()
