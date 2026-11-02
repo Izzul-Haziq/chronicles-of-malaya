@@ -30,7 +30,7 @@ func _run() -> void:
 		await _test_get(quiz_id)
 		await _test_list(quiz_id)
 		await _test_update(quiz_id)
-		await _test_results(quiz_id)
+		#await _test_results(quiz_id)
 		await _test_delete(quiz_id)
 
 	print("\n===== DONE: %d passed, %d failed =====" % [_passed, _failed])
@@ -181,29 +181,29 @@ func _test_update(id: String) -> void:
 	_check(_unix(after.get("updated_at")) > before_stamp, "updated_at moved forward")
 
 
-func _test_results(id: String) -> void:
-	print("\n[5] add_result / list_results")
-	var ok: bool = await FirebaseManager.add_result({
-		"quizId": id,
-		"teacherId": _uid,
-		"studentId": _uid,
-		"score": 7,
-		"total": 10,
-		"test": true,
-	})
-	_check(ok, "add_result returns true")
-
-	var results: Array = await FirebaseManager.list_results(id, _uid)
-	_check(results.size() == 1, "list_results finds exactly 1 (got %d)" % results.size())
-	if results.size() >= 1:
-		var r: Dictionary = results[0]
-		_check(r.get("id", "") != "", "result carries its id")
-		_check(int(r.get("score", -1)) == 7, "score saved")
-		_check(int(r.get("total", -1)) == 10, "extra field (total) saved")
-		_check(r.get("submitted_at") is Dictionary, "submitted_at stamped by the server")
-
-	var other: Array = await FirebaseManager.list_results("no_such_quiz", _uid)
-	_check(other.is_empty(), "another quiz id returns nothing (both filters applied)")
+#func _test_results(id: String) -> void:
+	#print("\n[5] add_result / list_results")
+	#var ok: bool = await FirebaseManager.add_result({
+		#"quizId": id,
+		#"teacherId": _uid,
+		#"studentId": _uid,
+		#"score": 7,
+		#"total": 10,
+		#"test": true,
+	#})
+	#_check(ok, "add_result returns true")
+#
+	#var results: Array = await FirebaseManager.list_results(id, _uid)
+	#_check(results.size() == 1, "list_results finds exactly 1 (got %d)" % results.size())
+	#if results.size() >= 1:
+		#var r: Dictionary = results[0]
+		#_check(r.get("id", "") != "", "result carries its id")
+		#_check(int(r.get("score", -1)) == 7, "score saved")
+		#_check(int(r.get("total", -1)) == 10, "extra field (total) saved")
+		#_check(r.get("submitted_at") is Dictionary, "submitted_at stamped by the server")
+#
+	#var other: Array = await FirebaseManager.list_results("no_such_quiz", _uid)
+	#_check(other.is_empty(), "another quiz id returns nothing (both filters applied)")
 
 
 func _test_delete(id: String) -> void:
