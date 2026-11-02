@@ -5,17 +5,84 @@ extends Control
 @onready var log_in_panel: Panel = $"LogIn Panel"
 @onready var back_button: Button = $"Back Button"
 
+@onready var version_block_ui: Control = %VersionBlockUI
+@onready var vb_title: Label = %TitleLabel
+@onready var vb_message: Label = %MessageLabel
+@onready var vb_update_btn: Button = %UpdateButton
+@onready var vb_continue_btn: Button = %ContinueButton
+
 func _ready() -> void:
+	version_block_ui.visible = false
+
+	if not VersionChecker.resolved:
+		await VersionChecker.version_resolved
+
+	if VersionChecker.blocked:
+		_show_version_block_ui()
+		return
+
 	sign_up_panel.auth_finished.connect(change_scene)
 	log_in_panel.auth_finished.connect(change_scene)
-	
+
 	if Firebase.Auth.check_auth_file():
 		change_scene()
 	else:
 		Firebase.Auth.login_succeeded.connect(log_in_panel.on_login_succeeded)
-	
-	#back_button.visibility_changed.connect(update_exit_button)
+
 	quit_button.pressed.connect(Global.close_app)
+
+func _show_version_block_ui() -> void:
+	main_panel.hide()
+	sign_up_panel.hide()
+	log_in_panel.hide()
+	back_button.hide()
+	quit_button.hide()
+
+	var s: Dictionary = VersionChecker.state
+	version_block_ui.visible = true
+
+	# Disconnect previous connections (safety in case of re-entry)
+	for sig in [vb_update_btn.pressed, vb_continue_btn.pressed]:
+		for c in sig.get_connections():
+			sig.disconnect(c.callable)
+
+	if s.get("maintenance", false):
+		vb_title.text = "Under Maintenance"
+		vb_message.text = str(s.get("message", "We'll be back shortly."))
+		vb_update_btn.text = "Retry"
+		vb_update_btn.visible = true
+		vb_update_btn.pressed.connect(_on_version_retry)
+		vb_continue_btn.visible = false
+
+	else:
+		var forced: bool = s.get("forced", false)
+		vb_title.text = "Update Required" if forced else "Update Available"
+		vb_message.text = "Version %s is available.\n\n%s" % [
+			str(s.get("latest", "")),
+			str(s.get("changelog", ""))
+		]
+		vb_update_btn.text = "Update Now"
+		vb_update_btn.visible = true
+		vb_update_btn.pressed.connect(_on_version_update)
+		vb_continue_btn.visible = not forced
+		if not forced:
+			vb_continue_btn.pressed.connect(_on_version_continue)
+
+
+func _on_version_update() -> void:
+	var url := str(VersionChecker.state.get("url", ""))
+	if url != "":
+		OS.shell_open(url)
+
+func _on_version_continue() -> void:
+	VersionChecker.blocked = false
+	get_tree().reload_current_scene()
+
+func _on_version_retry() -> void:
+	VersionChecker.resolved = false
+	VersionChecker.blocked = false
+	VersionChecker.check()
+	get_tree().reload_current_scene()
 
 func change_scene() -> void:
 	SceneTransition.change_scene_to_packed(Global.MAIN_MENU)

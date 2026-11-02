@@ -191,6 +191,71 @@ visible = false
 position = Vector2(649, 335)
 texture = ExtResource("6_gg23k")
 
+[node name="VersionBlockUI" type="Control" parent="." unique_id=1189877789]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="VersionBlockUI" unique_id=1108402457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6745098)
+
+[node name="CenterContainer" type="CenterContainer" parent="VersionBlockUI" unique_id=885522002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VersionBlockUI/CenterContainer" unique_id=979177560]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VersionBlockUI/CenterContainer/PanelContainer" unique_id=736433084]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VersionBlockUI/CenterContainer/PanelContainer/MarginContainer" unique_id=355774280]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="VersionBlockUI/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1810236861]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="VersionBlockUI/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2118085017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UpdateButton" type="Button" parent="VersionBlockUI/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=712094090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="VersionBlockUI/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1700123264]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
 [node name="QuitButton" type="Button" parent="." unique_id=2002085941]
 unique_name_in_owner = true
 layout_mode = 1
