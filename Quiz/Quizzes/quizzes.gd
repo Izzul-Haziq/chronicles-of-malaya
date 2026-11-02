@@ -24,10 +24,14 @@ func load_quiz_card(teacherId):
 
 var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
 func _initialize_quiz_card(quiz_dict : Dictionary):
+	var Quiz_visibility = quiz_dict.get("visible", true)
+	if !Quiz_visibility:
+		return
 	var init_quiz_card : quiz_card = QUIZ_CARD.instantiate()
 	init_quiz_card.setup(quiz_dict)
 	
 	quiz_container.add_child(init_quiz_card)
+	return
 
 
 func _on_back_button_pressed() -> void:
