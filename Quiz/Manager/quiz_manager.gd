@@ -62,15 +62,16 @@ func show_result(r_dict : Dictionary):
 	_result_dict = r_dict
 	SceneTransition.change_scene_to_packed(RESULT_SCREEN)
 
-func submit_quiz_result(result_dict : Dictionary, tries: int = 3):
+func submit_quiz_result(result_dict: Dictionary, tries: int = 3) -> String:
 	LoadingOverlay.is_loading(true)
 	for i in tries:
-		if await FirebaseManager.add_result(result_dict):
+		var result_id := await FirebaseManager.add_result(result_dict)
+		if result_id != "":
 			LoadingOverlay.is_loading(false)
-			return true
-		await get_tree().create_timer(1.0 * (i + 1)).timeout     # wait 1s, 2s, 3s
+			return result_id
+		await get_tree().create_timer(1.0 * (i + 1)).timeout
 	LoadingOverlay.is_loading(false)
-	return false
+	return ""
 
 
 

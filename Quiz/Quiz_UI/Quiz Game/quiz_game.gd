@@ -92,6 +92,33 @@ func get_wrong_questions() -> Array:
 			wrong_questions.append(q.question_number)
 	return wrong_questions
 
+func get_answers() -> Array:
+	var answers : Array = []
+	for q in questions_cards:
+		var index := Questions.find_custom(func(d): return d.get("id") == q.question_ID)
+		if index == -1:
+			continue
+		var picked : Array = q.get_selected_ids()
+		var correct : Array = Questions[index].get("correct_option_id", [])
+		var is_correct : bool = picked == correct
+
+		var entry : Dictionary = {
+			"id": q.question_ID,
+			"order": q.question_number,
+			"text": q.question,
+			"options": q.options,
+			"correct": correct,
+			"picked": picked,
+			"points": q.points,
+			"is_correct": is_correct,
+		}
+		# Explanations are the bulk of the payload and are only shown for misses.
+		if not is_correct and q.explanation != "":
+			entry["explanation"] = q.explanation
+
+		answers.append(entry)
+	return answers
+
 var result_dict : Dictionary
 func submit_result(student_id: String, teacher_id: String):
 	if Questions.is_empty():
@@ -107,11 +134,10 @@ func submit_result(student_id: String, teacher_id: String):
 		"teacherId": teacher_id,
 		"score": calculate_score(),
 		"total": Questions.size(),
-		"wrongAnswer": get_wrong_questions(), 
+		"wrongAnswer": get_wrong_questions(),   # keep: legacy, cheap
+		"answers": get_answers(),               # ← new snapshot
 	}
-	if await QuizManager.submit_quiz_result(result_dict):
-		print("Success")
-	else:
-		print("Failed")
+	var saved_id := await QuizManager.submit_quiz_result(result_dict)
+	if saved_id != "":
+		result_dict["resultId"] = saved_id 
 	QuizManager.show_result(result_dict)
-	
