@@ -145,6 +145,7 @@ func submit_result(student_id: String, teacher_id: String):
 		"teacherId": teacher_id,
 		"score": snappedf(calculate_score(), 0.01),
 		"total": Questions.size(),
+		"attempt": QuizManager.consume_attempt(),
 		"wrongAnswer": get_wrong_questions(),   # keep: legacy, cheap
 		"answers": get_answers(),               # ← new snapshot
 	}

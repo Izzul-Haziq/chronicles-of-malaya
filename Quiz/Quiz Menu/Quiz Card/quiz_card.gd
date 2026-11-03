@@ -24,12 +24,13 @@ func _ready() -> void:
 		button_setup()
 
 func button_setup():
-	if Quiz_Dict.get("teacherId") == FirebaseManager.uid:
+	var is_owner : bool = Quiz_Dict.get("teacherId") == FirebaseManager.uid
+	if is_owner:
 		enter.text = "Edit"
 		enter.pressed.connect(edit_quiz)
 	else:
 		enter.pressed.connect(enter_quiz)
-		
+		await refresh_attempt_state()
 
 @onready var title_label: Label = %TitleLabel
 @onready var progress_label: Label = %ProgressLabel
@@ -41,8 +42,41 @@ func update() -> void:
 		if FirebaseManager.uid == Quiz_Dict.get("teacherId"):
 			progress_label.text = "Last updated: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
 
+
+## Locks the card once the student has used every allowed attempt.
+func refresh_attempt_state() -> void:
+	# 0 / missing = unlimited. Anything non-numeric is treated as unlimited too,
+	# so a half-written field can never lock a student out.
+	var limit := 0
+	var raw = Quiz_Dict.get("attemptLimit", 0)
+	if raw is int or raw is float:
+		limit = int(raw)
+	if limit <= 0:
+		# Unlimited: just show the best attempt so far, if any.
+		var any_used := await QuizManager.attempts_used(quiz_ID, 1)
+		if any_used > 0:
+			progress_label.text = "Played"
+		return
+
+	limit = mini(limit, 99)
+	var used := await QuizManager.attempts_used(quiz_ID, limit)
+	if used < 0:
+		return                              # query failed: let them play
+	_attempts_used = used
+
+	if used >= limit:
+		is_locked = true
+		enter.disabled = true
+		enter.text = "No attempts left"
+		progress_label.text = "Attempts used: %d of %d" % [used, limit]
+	else:
+		progress_label.text = "Attempts: %d of %d" % [used, limit]
+	update()
+
 func edit_quiz():
 	QuizManager.enter_edit_quiz(quiz_ID)
 
+var _attempts_used : int = -1
+
 func enter_quiz():
-	QuizManager.enter_quiz_game(quiz_ID)
+	QuizManager.enter_quiz_game(quiz_ID, _attempts_used)

@@ -74,7 +74,7 @@ func pull_userdata(_auths = null) -> void:
 		return
 	
 	_doc_cache.clear()
-	_ensure_firestore_auth() 
+	_ensure_firestore_auth()
 	_userdata_loaded = true
 	LoadingOverlay.Authenticationing.emit(false)
 	LoadingOverlay.FetchingSending_data.emit(true)
@@ -154,11 +154,11 @@ func clear_parsed_data() -> void:
 	Register_Time.clear()
 	uid = ""
 	TeacherID.clear()
-	_doc_cache.clear() 
+	_doc_cache.clear()
 
 
 func user_data_update() -> bool:
-	_ensure_firestore_auth() 
+	_ensure_firestore_auth()
 	var users_col : FirestoreCollection = Firebase.Firestore.collection("users")
 	var user_doc = await users_col.get_doc(uid, true)   # cache-first
 	if not user_doc is FirestoreDocument:
@@ -183,7 +183,7 @@ func user_data_update() -> bool:
 const MAX_CONCURRENT_WRITES := 3
 const QUIZZES       := "quizzes"
 const RESULTS       := "results"
-const RESULT_DETAILS = "resultDetails" 
+const RESULT_DETAILS = "resultDetails"
 const TEACHER_FIELD := "teacherId"
 
 
@@ -230,7 +230,7 @@ func list_quizzes(teacher_id: String) -> Variant:    # ← was Array
 # ---------- CREATE / UPDATE ----------
 
 func upload_quiz(quiz: Dictionary) -> String:
-	_ensure_firestore_auth() 
+	_ensure_firestore_auth()
 	# Defensive auth guard (see Part 3 §B3 for why)
 	if Firebase.Auth.auth == null or not Firebase.Auth.auth.localid:
 		push_error("upload_quiz: called before authentication completed")
@@ -382,6 +382,19 @@ func list_results_student(quiz_id: String, student_id: String) -> Variant:   # �
 		return null
 	return _docs_to_dicts(docs)
 
+## How many results this student already has for this quiz, capped at `ceiling`
+## reads. Returns -1 when the query fails, so callers can decide to allow play.
+func count_results(quiz_id: String, student_id: String, ceiling: int = 10) -> int:
+	_ensure_firestore_auth()
+	var query := FirestoreQuery.new()
+	query.from(RESULTS)
+	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
+	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)
+	query.limit(maxi(ceiling, 1))
+	var docs = await _run_query(query)
+	if docs == null:
+		return -1
+	return docs.size()
 
 # ---------- HELPERS ----------
 
