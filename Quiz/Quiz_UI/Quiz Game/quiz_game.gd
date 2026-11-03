@@ -16,6 +16,8 @@ func setup(quiz_id : String):
 
 func _ready() -> void:
 	menu_button.pressed.connect(quiz_pause.pause)
+	submit_button.hide()
+	card_track.final_card.connect(submit_button.show)
 	
 	q_id = await QuizManager.get_quiz_game()
 	if !q_id:
