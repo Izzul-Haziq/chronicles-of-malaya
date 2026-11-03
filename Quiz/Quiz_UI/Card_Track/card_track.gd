@@ -1,6 +1,7 @@
 class_name Card_Track extends Control
 
 signal index_changed(index: int)
+signal final_card
 
 @export var slide_time := 0.4
 @export var centered := true
@@ -61,6 +62,11 @@ func go_to_index(new_index: int) -> void:
 	_update_buttons()
 	index_changed.emit(index)
 	update_page_number()
+	
+	var count := track.get_child_count() - 1
+	printt(index, count)
+	if index == count:
+		final_card.emit()
 
 func _focus_card(card: Control) -> void:
 	await get_tree().process_frame
