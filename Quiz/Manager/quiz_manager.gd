@@ -28,9 +28,21 @@ func load_quiz_with_retry(quiz_id: String, tries := 3) -> Dictionary:
 
 var _current_quiz_game : String
 var QUIZ_GAME = preload("uid://bi357ay4m8ue")
-func enter_quiz_game(quiz_id : String):
+## 1-based attempt number of the quiz being played; 0 = unknown.
+var current_attempt : int = 0
+
+func enter_quiz_game(quiz_id : String, used_before : int = -1):
 	_current_quiz_game = quiz_id
+	# Known at entry: this is attempt (used + 1). -1 means the count failed.
+	current_attempt = (used_before + 1) if used_before >= 0 else 0
 	SceneTransition.change_scene_to_packed(QUIZ_GAME)
+
+## Reads the attempt number for the result being submitted, then clears it so a
+## second submission cannot reuse a stale value.
+func consume_attempt() -> int:
+	var n := current_attempt
+	current_attempt = 0
+	return n
 
 func get_quiz_game():
 	var the_id = _current_quiz_game
@@ -73,7 +85,19 @@ func submit_quiz_result(result_dict: Dictionary, tries: int = 3) -> String:
 	LoadingOverlay.is_loading(false)
 	return ""
 
-
+## How many results this student already has for this quiz, capped at `ceiling`.
+## limit() means a 3-attempt quiz costs at most 3 reads, not the whole history.
+## Returns -1 when the query fails, so callers can choose to allow play.
+func attempts_used(quiz_id: String, ceiling: int) -> int:
+	var query := FirestoreQuery.new()
+	query.from("results")
+	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
+	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, FirebaseManager.uid)
+	query.limit(maxi(ceiling, 1))
+	var docs = await FirebaseManager._run_query(query)
+	if docs == null:
+		return -1
+	return docs.size()
 
 #
 #signal quiz_ready
