@@ -6,8 +6,8 @@ var result_dict : Dictionary
 @onready var rating_label: Label = %RatingLabel
 @onready var player_label: Label = %PlayerLabel
 
-var score : int
-var total : int
+var score : float
+var total : float
 
 func _ready() -> void:
 	button_connect()
@@ -22,7 +22,7 @@ func _ready() -> void:
 	var the_percentage_value : float = (float(score) / total) * 100.0
 	update_bar(the_percentage_value, 3.0)
 	
-	total_label.text = "Score: %d / %d" %[score, total]
+	total_label.text = "Score: %s / %d" % [str(snappedf(score, 0.01)), total]
 	rating_label.text = get_quiz_rating(the_percentage_value)
 	
 	if result_dict.get("studentUsername"):

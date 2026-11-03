@@ -20,7 +20,7 @@ func setup(question_dict : Dictionary):
 	question_ID = question_dict["id"]
 	question_type = question_dict["type"] #
 	question_number = question_dict["order"]
-	points = question_dict["points"]
+	points = int(question_dict.get("points", 1))
 	correct_option_id = question_dict["correct_option_id"]
 	question = question_dict["question"]
 	options = question_dict["options"]
