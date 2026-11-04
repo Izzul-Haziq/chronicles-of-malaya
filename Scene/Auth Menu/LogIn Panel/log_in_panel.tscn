@@ -51,7 +51,7 @@ alignment = 1
 [node name="LabelSignup" type="Label" parent="MarginContainer/VContainer" unique_id=639600778]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Log in"
+text = "LOG IN"
 horizontal_alignment = 1
 
 [node name="EmailLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=386210929]
