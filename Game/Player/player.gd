@@ -4,6 +4,7 @@ class_name Player
 signal arrived
 
 @export var speed: float = 200.0
+@export var accel: float = 1500.0
 
 var input_enabled: bool = true
 var _target: Vector2
@@ -28,8 +29,10 @@ func _physics_process(delta: float) -> void:
 			direction = to_target.normalized()
 	elif input_enabled:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		if direction.length() > 1.0:
+			direction = direction.normalized()
 
-	velocity = direction * speed
+	velocity = velocity.move_toward(direction * speed, accel * delta)
 	sprite_animate(direction)
 	move_and_slide()
 
