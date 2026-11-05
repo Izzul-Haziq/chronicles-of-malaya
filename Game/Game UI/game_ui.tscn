@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cumc5iy2pns5o"]
 
 [ext_resource type="Script" uid="uid://cyt753picf8dl" path="res://Game/Game UI/game_ui.gd" id="1_lnxu2"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_17kgg"]
 [ext_resource type="Texture2D" uid="uid://bkn5iyj20qvun" path="res://src/Local/UI/menu button.png" id="2_b3ilk"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="3_y4pax"]
 [ext_resource type="Script" uid="uid://dpt2t0k6ydwxr" path="res://Game/Game UI/menu.gd" id="4_b3ilk"]
@@ -25,68 +26,6 @@ font_size = 9
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4pax"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5k2i"]
-bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17kgg"]
-bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux6vc"]
-bg_color = Color(0.7445374, 0.5516989, 0.18968612, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvjv5"]
-bg_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="Theme" id="Theme_nhn57"]
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/constants/outline_size = 2
-Button/fonts/font = ExtResource("3_y4pax")
-Button/styles/focus = SubResource("StyleBoxEmpty_y4pax")
-Button/styles/hover = SubResource("StyleBoxFlat_d5k2i")
-Button/styles/normal = SubResource("StyleBoxFlat_17kgg")
-Button/styles/pressed = SubResource("StyleBoxFlat_ux6vc")
-Label/constants/outline_size = 2
-Label/fonts/font = ExtResource("3_y4pax")
-Panel/styles/panel = SubResource("StyleBoxFlat_rvjv5")
-
 [node name="Game UI" type="CanvasLayer" unique_id=747073086]
 script = ExtResource("1_lnxu2")
 
@@ -106,24 +45,36 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_17kgg")
 
-[node name="ObjectiveLabel" type="Label" parent="Control/ControlUI" unique_id=1940376036]
+[node name="ChapterLabel" type="Label" parent="Control/ControlUI" unique_id=1452233771]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 10.0
 offset_right = 160.0
 offset_bottom = 33.0
+theme_override_font_sizes/font_size = 14
+text = "Chapter"
+
+[node name="ObjectiveLabel" type="Label" parent="Control/ControlUI" unique_id=1940376036]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 29.0
+offset_right = 161.0
+offset_bottom = 52.0
 theme_override_font_sizes/font_size = 11
 text = "Mission text"
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="Control/ControlUI" unique_id=1399851145]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1265625
-anchor_top = 0.67777777
-anchor_right = 0.1890625
-anchor_bottom = 0.7888889
+anchor_left = 0.03125
+anchor_top = 0.5222222
+anchor_right = 0.284375
+anchor_bottom = 0.9444444
+joystick_mode = 1
 action_left = &"move_left"
 action_right = &"move_right"
 action_up = &"move_up"
@@ -163,7 +114,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_nhn57")
+theme = ExtResource("2_17kgg")
 script = ExtResource("4_b3ilk")
 
 [node name="ColorRect" type="ColorRect" parent="Menu" unique_id=1580817229]

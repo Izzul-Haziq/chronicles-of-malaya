@@ -20,6 +20,8 @@ func controlUI(_res, visibile):
 func _on_menu_button_pressed() -> void:
 	menu.show()
 
+@onready var chapter_label: Label = %ChapterLabel
 @onready var objective_label: Label = %ObjectiveLabel
 func _refresh(_a = null, _b = null) -> void:
 	objective_label.text = MissionManager.get_objective_text()
+	chapter_label.text = MissionManager.get_chapter_title()
