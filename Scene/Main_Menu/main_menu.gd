@@ -1,7 +1,8 @@
 extends Control
 
 func _on_start_button_pressed() -> void:
-	%StartMenu.show()
+	#%StartMenu.show()
+	%StartMenu.animation_trigger(true)
 
 
 func _on_settings_button_pressed() -> void:
