@@ -1,6 +1,7 @@
 class_name Card_Track extends Control
 
 signal index_changed(index: int)
+signal final_card
 
 @export var slide_time := 0.4
 @export var centered := true
@@ -22,8 +23,6 @@ func _ready() -> void:
 func add_card(card: Control, focus: bool = false) -> void:
 	track.add_child(card)
 	_update_buttons()
-	
-	_snap_when_laid_out()
 	update_page_number()
 	
 	if focus:
@@ -35,14 +34,10 @@ func remove_card(card: Control) -> void:
 	track.remove_child(card)
 	card.queue_free()
 	
-	var previous_index := index
 	index = clampi(index, 0, maxi(track.get_child_count() - 1, 0))
 	_update_buttons()
-	
 	update_page_number()
-	
-	if index != previous_index:
-		index_changed.emit(index)
+	index_changed.emit(index)                # ← always emit; consumer treats "content changed" same as "index changed"
 
 	_snap_when_laid_out()
 	
@@ -67,6 +62,11 @@ func go_to_index(new_index: int) -> void:
 	_update_buttons()
 	index_changed.emit(index)
 	update_page_number()
+	
+	var count := track.get_child_count() - 1
+	printt(index, count)
+	if index == count:
+		final_card.emit()
 
 func _focus_card(card: Control) -> void:
 	await get_tree().process_frame
@@ -113,4 +113,20 @@ func _update_buttons() -> void:
 
 @onready var index_label: Label = $IndexLabel
 func update_page_number():
-	index_label.text = "Question %d of %d" % [index + 1, track.get_child_count()]
+	var count := track.get_child_count()
+	if count == 0:
+		index_label.text = "No questions"
+	else:
+		index_label.text = "Question %d of %d" % [index + 1, count]
+
+func clear_cards() -> void:
+	if _tween:
+		_tween.kill()
+	for card in track.get_children():
+		track.remove_child(card)
+		card.queue_free()
+	index = 0
+	track.position.x = 0.0
+	_update_buttons()
+	update_page_number()
+	index_changed.emit(0)

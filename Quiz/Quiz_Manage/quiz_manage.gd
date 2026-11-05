@@ -9,15 +9,15 @@ func _ready() -> void:
 func load_quiz_card():
 	LoadingOverlay.is_loading(true)
 	var Quiz = await QuizManager.load_quizzes_list(FirebaseManager.uid)
-	
-	if !Quiz is Array and Quiz == false:
+
+	if Quiz == null:                                 # ← was: !Quiz is Array and Quiz == false
 		RetryScreen.show_retry(load_quiz_card)
 		LoadingOverlay.is_loading(false)
 		return
-	
+
 	for q in Quiz:
 		_initialize_quiz_card(q)
-	
+
 	LoadingOverlay.is_loading(false)
 	
 

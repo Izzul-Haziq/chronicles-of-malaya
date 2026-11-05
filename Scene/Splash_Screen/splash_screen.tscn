@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://8uimatb3cpm4" path="res://Scene/Splash_Screen/icon-dark.png" id="1_2fai8"]
 [ext_resource type="Script" uid="uid://dxgwpxwcekjso" path="res://Scene/Splash_Screen/splash_screen.gd" id="1_b87mt"]
+[ext_resource type="Texture2D" uid="uid://cdftdd4velqd7" path="res://logo_game.png" id="3_rv8br"]
+[ext_resource type="Texture2D" uid="uid://cgd8yg3thvt0g" path="res://Scene/Splash_Screen/original-large.png" id="4_lvh1l"]
+[ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="4_pg7p7"]
+[ext_resource type="Texture2D" uid="uid://bawhielviohi7" path="res://Scene/Splash_Screen/made-with-godot-light.png" id="5_pg7p7"]
 
 [sub_resource type="Animation" id="Animation_eyjy0"]
 length = 0.001
@@ -29,34 +33,106 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Game Icon:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Game Icon:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_2jau2"]
 resource_name = "Splash"
-length = 2.0
+length = 4.5
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("Godot Icon:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 1.5, 2),
+"times": PackedFloat32Array(0, 2.55, 4, 4.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [false, true, true, false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Godot Icon:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5, 3, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Game Icon:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Game Icon:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.5, 1.5, 2),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Godot Splash:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.55, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Godot Splash:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.5, 3, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rv8br"]
@@ -64,6 +140,15 @@ _data = {
 &"RESET": SubResource("Animation_eyjy0"),
 &"Splash": SubResource("Animation_2jau2")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_x3qhv"]
+font = ExtResource("4_pg7p7")
+font_size = 14
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.47058824)
+shadow_offset = Vector2(-4, 4)
 
 [node name="Splash Screen" type="Control" unique_id=1485597638]
 layout_mode = 3
@@ -82,6 +167,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14117648, 0.14117648, 0.14117648, 1)
+metadata/_edit_lock_ = true
 
 [node name="Godot Icon" type="TextureRect" parent="." unique_id=593444063]
 visible = false
@@ -102,3 +188,103 @@ stretch_mode = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=36648880]
 libraries/ = SubResource("AnimationLibrary_rv8br")
+
+[node name="Game Icon" type="TextureRect" parent="." unique_id=487603765]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.25
+offset_top = -134.0
+offset_right = 91.25
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_rv8br")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Game Icon2" type="TextureRect" parent="Game Icon" unique_id=436877837]
+modulate = Color(0, 0, 0, 0.32941177)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -77.0
+offset_right = 85.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_rv8br")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Game Icon" unique_id=707086861]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = 31.0
+offset_right = 67.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Made by
+SWE/121/24B"
+label_settings = SubResource("LabelSettings_x3qhv")
+horizontal_alignment = 1
+
+[node name="Godot Splash" type="Control" parent="." unique_id=1703563173]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Godot" type="TextureRect" parent="Godot Splash" unique_id=268013577]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -145.0
+offset_right = 97.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lvh1l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MadeGodot" type="TextureRect" parent="Godot Splash" unique_id=1940874698]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = 33.0
+offset_right = 145.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_pg7p7")
+expand_mode = 1
+stretch_mode = 5
