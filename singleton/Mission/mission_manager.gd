@@ -21,6 +21,12 @@ func get_current_chapter() -> Chapter:
 		return null
 	return chapters[chapter_index]
 
+func get_chapter_title() -> String:
+	if chapter_index < 0 or chapter_index >= chapters.size():
+		return ""
+	var chapter : Chapter = get_current_chapter()
+	return "Chapter %d: %s" % [chapter_index + 1, chapter.title]
+
 func get_current() -> Mission:
 	var ch := get_current_chapter()
 	if ch == null or mission_index >= ch.missions.size():
