@@ -60,6 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_hqf77")
 script = ExtResource("1_nl8lf")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1752559750]
@@ -119,7 +120,6 @@ metadata/_edit_use_anchors_ = true
 [node name="StartButton" type="Button" parent="MainView/VBoxContainer" unique_id=754788075]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme = ExtResource("2_hqf77")
 text = "Start"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/StartButton" unique_id=2081772962 instance=ExtResource("6_j1m5m")]
@@ -127,7 +127,6 @@ text = "Start"
 [node name="SettingsButton" type="Button" parent="MainView/VBoxContainer" unique_id=624883314]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme = ExtResource("2_hqf77")
 text = "Settings"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/SettingsButton" unique_id=1063156320 instance=ExtResource("6_j1m5m")]
@@ -135,7 +134,6 @@ text = "Settings"
 [node name="ExitButton" type="Button" parent="MainView/VBoxContainer" unique_id=1939535198]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme = ExtResource("2_hqf77")
 text = "Exit"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/ExitButton" unique_id=702621304 instance=ExtResource("6_j1m5m")]
@@ -149,7 +147,6 @@ anchor_right = 0.9703125
 anchor_bottom = 0.94722223
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("2_hqf77")
 text = "Log out"
 metadata/_edit_use_anchors_ = true
 
