@@ -29,3 +29,113 @@ func disable_UI(UI, isdisable : bool):
 func close_app(): ##TODO For safety measure incase need to safe data
 	await SceneTransition.fade_out()
 	get_tree().quit()
+
+func _measure_teacher() -> void:
+	print("=== PERF SNAPSHOT (TEACHER) ===")
+	if FirebaseManager.uid == "":
+		push_error("not logged in")
+		return
+	if FirebaseManager.Role != 1:
+		push_error("this script must run as a TEACHER (Role==1). Current Role: %d" % FirebaseManager.Role)
+		return
+
+	# --- Step 1: new quiz, 10 questions ---
+	var test_quiz := {
+		"title": "perf-test-%d" % Time.get_ticks_msec(),
+		"teacherId": FirebaseManager.uid,
+		"questions": [],
+	}
+	for i in 10:
+		test_quiz["questions"].append({
+			"text": "q%d" % i,
+			"answers": ["a", "b", "c"],
+			"correct": 0,
+		})
+
+	var t := Time.get_ticks_msec()
+	var quiz_id = await FirebaseManager.upload_quiz(test_quiz)
+	print("upload_quiz (10 Q, new): %d ms — id=%s" % [Time.get_ticks_msec() - t, quiz_id])
+	if quiz_id == "":
+		push_error("upload_quiz failed — check Firestore error above")
+		print("=== END (aborted) ===")
+		return
+
+	# --- Step 2: edit the same quiz, preserving question IDs so no orphans are created ---
+	var loaded = await FirebaseManager.get_quiz(quiz_id)
+	test_quiz["id"] = quiz_id
+	test_quiz["questions"] = loaded["questions"]
+	t = Time.get_ticks_msec()
+	var reuploaded = await FirebaseManager.upload_quiz(test_quiz)
+	print("upload_quiz (10 Q, edit, cached): %d ms — id=%s" % [Time.get_ticks_msec() - t, reuploaded])
+	if reuploaded == "":
+		push_error("re-upload failed — aborting before cleanup")
+		print("=== END (aborted) ===")
+		return
+
+	# --- Step 3: list quizzes ---
+	t = Time.get_ticks_msec()
+	var quizzes = await FirebaseManager.list_quizzes(FirebaseManager.uid)
+	print("list_quizzes (%d items): %d ms" % [quizzes.size(), Time.get_ticks_msec() - t])
+
+	# --- Step 4: list results ---
+	t = Time.get_ticks_msec()
+	var results = await FirebaseManager.list_results(quiz_id, FirebaseManager.uid)
+	print("list_results (%d items): %d ms" % [results.size(), Time.get_ticks_msec() - t])
+
+	# --- Step 5: delete ---
+	t = Time.get_ticks_msec()
+	await FirebaseManager.delete_quiz(quiz_id)
+	print("delete_quiz: %d ms" % (Time.get_ticks_msec() - t))
+
+	print("=== END ===")
+func _measure_student() -> void:
+	print("=== PERF SNAPSHOT (STUDENT) ===")
+	if FirebaseManager.uid == "":
+		push_error("not logged in")
+		return
+	if FirebaseManager.Role != 0:
+		push_error("this script must run as a STUDENT (Role==0). Current Role: %d" % FirebaseManager.Role)
+		return
+
+	# Step A: what classes has this student joined?
+	var joined_teachers = FirebaseManager.TeacherID
+	print("joined teachers: ", joined_teachers)
+	if joined_teachers.is_empty():
+		push_error("student has not joined any classes — run Join_class first")
+		return
+
+	# Step B: pick a quiz from the first joined teacher
+	var target_teacher = joined_teachers[0]
+	var quizzes = await FirebaseManager.list_quizzes(target_teacher)
+	print("available quizzes from teacher %s: %d" % [target_teacher, quizzes.size()])
+	if quizzes.is_empty():
+		push_error("no quizzes from that teacher — need a quiz to submit a result for")
+		return
+	var target_quiz = quizzes[0]
+	var quiz_id: String = target_quiz["id"]
+	var quiz_teacher_id: String = target_quiz["teacherId"]
+
+	# Step C: submit a result — MUST include the quiz's real teacherId and our real studentId
+	var t := Time.get_ticks_msec()
+	var ok = await FirebaseManager.add_result({
+		"quizId": quiz_id,
+		"teacherId": quiz_teacher_id,                # ← the QUIZ's teacher, not us
+		"studentId": FirebaseManager.uid,            # ← our real uid
+		"score": 100,
+	})
+	print("add_result: %d ms — %s" % [Time.get_ticks_msec() - t, "ok" if ok else "FAILED"])
+
+	# Step D: list our own results for that quiz
+	t = Time.get_ticks_msec()
+	var results = await FirebaseManager.list_results_student(quiz_id, FirebaseManager.uid)
+	print("list_results_student (%d items): %d ms" % [results.size(), Time.get_ticks_msec() - t])
+
+	# Step E: re-join the class (should be idempotent — no duplicate in TeacherID)
+	var code = await FirebaseManager._user_code_get()    # if student somehow has a code, skip
+	if code == "":
+		print("(skip re-join test — need a fresh code from teacher)")
+	else:
+		await FirebaseManager.Join_class(code)
+		print("re-join: TeacherID size = %d (should not have grown)" % FirebaseManager.TeacherID.size())
+
+	print("=== END ===")

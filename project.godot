@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Chronicles of Malaya: Form 4 Edition"
+config/version="0.0.8"
 run/main_scene="uid://c6843jtrq610l"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
@@ -26,6 +27,7 @@ buses/default_bus_layout="uid://bqlc74b652v5w"
 DialogueManager="*uid://c3rodes2l3gxb"
 Firebase="*uid://cvb26atjckwlq"
 Global="*uid://dmnthoe4m8y74"
+VersionChecker="*uid://dsjl5iox2crv0"
 FirebaseManager="*uid://cxvc3cqbmye7h"
 SceneTransition="*uid://dgadg82c83fsd"
 LoadingOverlay="*uid://dcam6j2h440qe"

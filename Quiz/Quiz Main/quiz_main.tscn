@@ -7,67 +7,96 @@
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_ja0rb"]
 [ext_resource type="Script" uid="uid://coe4do1vjk8cb" path="res://Quiz/Quiz Main/class_join.gd" id="5_xx3va"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb013"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hw5v"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2o7x4"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utf2i"]
+bg_color = Color(0.9704228, 0.8028067, 0.52688336, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qe5je"]
 bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2rpt"]
-bg_color = Color(0.95101255, 0.758799, 0.42518464, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hw5v"]
+bg_color = Color(0.705293, 0.5211771, 0.17434642, 1)
+border_width_left = 4
+border_width_top = 3
+border_width_right = 4
+border_width_bottom = 4
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 4
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjaof"]
-bg_color = Color(0.7445374, 0.5516989, 0.18968612, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gg23k"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_luym8"]
-bg_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utf2i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nj8ps"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qe5je"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_342ke"]
+bg_color = Color(0.8420523, 0.6361328, 0.25179246, 1)
 border_width_left = 10
 border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0.48235294, 0.30588236, 0.13333334, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 3
+shadow_size = 4
+shadow_offset = Vector2(-2, 2)
 
-[sub_resource type="Theme" id="Theme_d1yw4"]
+[sub_resource type="Theme" id="Theme_ja0rb"]
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/constants/outline_size = 2
 Button/fonts/font = ExtResource("1_nix3x")
-Button/styles/focus = SubResource("StyleBoxEmpty_bb013")
-Button/styles/hover = SubResource("StyleBoxFlat_2o7x4")
-Button/styles/normal = SubResource("StyleBoxFlat_j2rpt")
-Button/styles/pressed = SubResource("StyleBoxFlat_mjaof")
+Button/styles/focus = SubResource("StyleBoxEmpty_1hw5v")
+Button/styles/hover = SubResource("StyleBoxFlat_utf2i")
+Button/styles/normal = SubResource("StyleBoxFlat_qe5je")
+Button/styles/pressed = SubResource("StyleBoxFlat_1hw5v")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_gg23k")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_utf2i")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_nj8ps")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_qe5je")
 Label/constants/outline_size = 2
 Label/fonts/font = ExtResource("1_nix3x")
-Panel/styles/panel = SubResource("StyleBoxFlat_luym8")
+Panel/styles/panel = SubResource("StyleBoxFlat_342ke")
 
 [node name="Quiz_main" type="Control" unique_id=1834026863]
 layout_mode = 3
@@ -76,7 +105,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_d1yw4")
+theme = SubResource("Theme_ja0rb")
 script = ExtResource("2_7663o")
 
 [node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("3_xx3va")]
@@ -169,6 +198,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ClassJoin Popup" type="Control" parent="." unique_id=348317681]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

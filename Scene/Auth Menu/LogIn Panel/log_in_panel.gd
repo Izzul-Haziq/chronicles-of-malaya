@@ -10,6 +10,8 @@ func _ready():
 	view_password.toggled.connect(_password_view)
 	_password_view(true)
 	email_line_edit.text_changed.connect(_on_text_changed)
+	
+	label_info.meta_clicked.connect(_on_meta_clicked)
 
 func _password_view(toggle):
 	view_password.button_pressed = toggle
@@ -44,3 +46,8 @@ func _on_log_in_button_pressed():
 	%StatusLabel.text = ""
 	Firebase.Auth.login_with_email_and_password(email, password)
 	Global.disable_UI([%EmailLineEdit, %PasswordLineEdit, %LogInButton], true)
+
+@onready var label_info: RichTextLabel = %LabelInfo
+func _on_meta_clicked(meta: Variant) -> void:
+	# Opens the URL passed from the BBCode in the OS browser
+	OS.shell_open(str(meta))
