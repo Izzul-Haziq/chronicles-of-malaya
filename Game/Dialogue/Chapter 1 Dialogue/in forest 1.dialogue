@@ -1,4 +1,5 @@
 ~ first_dialogue
+$> SceneTransition.fade_in(0.2)
 {{Global.mc_name}} : Aku kat mana ni?
 {{Global.mc_name}}: Aku kena cari jalan keluar dari sini.
 => END
