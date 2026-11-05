@@ -5,6 +5,7 @@
 
 [node name="Camera" type="Camera2D" unique_id=6930584]
 script = ExtResource("1_wyf06")
+smoothing_speed = 25.0
 
 [node name="DialogueStateContext" type="Node" parent="." unique_id=578610787 node_paths=PackedStringArray("target")]
 script = ExtResource("2_pl8q1")
