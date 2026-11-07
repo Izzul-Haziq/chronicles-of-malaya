@@ -19,9 +19,11 @@ func _on_logout_button_pressed() -> void:
 
 @onready var version_label: Label = %VersionLabel
 @onready var test: Button = $test
-@onready var username: Label = $Username
+@onready var username: Label = %Username
+@onready var profile: Button = $Profile
 func _ready() -> void:
-	username.text = FirebaseManager.Username
+	FirebaseManager.Data_Updated.connect(update_user)
+	profile.pressed.connect(OS.shell_open.bind("https://chronicles-of-malaya.web.app/#/student"))
 	test.connect("pressed", go_to_test)
 	
 	var game_version: String = ProjectSettings.get_setting("application/config/version", "1.0.0")
@@ -30,3 +32,6 @@ func _ready() -> void:
 func go_to_test():
 	#SceneTransition.change_scene_to_packed(Global.QUIZ_GAME)
 	Global._measure_teacher()
+
+func update_user():
+	username.text = FirebaseManager.Username
