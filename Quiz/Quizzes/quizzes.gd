@@ -1,37 +1,141 @@
 extends Control
+
+## Class list, then quiz cards.
+##
+## A student may belong to more than one class (users/{uid}.TeacherID is an
+## array). One class is the common case and goes straight to its quizzes; two or
+## more show a picker first, because mixing two teachers' quizzes in one list is
+## confusing and attempt limits are per quiz.
+##
+## All layout is in the scenes: quizzes.tscn (this file), class_button.tscn (one
+## class), quiz_card.tscn (one quiz) and attempt_history.tscn (the popup). This
+## script only loads data and fills them in.
+
 @onready var quiz_container: VBoxContainer = %QuizContainer
+@onready var class_container: VBoxContainer = %ClassContainer
+@onready var class_title: Label = %ClassTitle
+@onready var attempt_history: Control = %AttemptHistory
+
+const QuizCardScene = preload("res://Quiz/Quiz Menu/Quiz Card/quiz_card.tscn")
+const ClassButtonScene = preload("res://Quiz/Quizzes/class_button.tscn")
+
+const USERS := "users"
+
+var _class_names: Dictionary = {}
+
 
 func _ready() -> void:
-	var teach_id : Array = FirebaseManager.UserData.get("TeacherID")
-	if teach_id[0]:
-		load_quiz_card(teach_id[0])
+	# Back button / deep link / reconnect: never list quizzes for a non-student.
+	if Global.route_account():
+		return
+	await refresh()
 
-func load_quiz_card(teacherId):
-	LoadingOverlay.is_loading(true)
-	var Quiz = await QuizManager.load_quizzes_list(teacherId)
-	print(Quiz)
-	if Quiz == null:                                 # ← was: !Quiz is Array and Quiz == false
-		print("Quiz card failed load")
-		RetryScreen.show_retry(load_quiz_card.bind(teacherId))
-		LoadingOverlay.is_loading(false)
+
+func refresh() -> void:
+	_clear(class_container)
+	_clear(quiz_container)
+	class_title.hide()
+
+	# FirebaseManager.TeacherID is the parsed copy: only Role 0, only real
+	# strings, always an Array. Never read UserData directly — the raw field can be
+	# null, which cannot be assigned to an Array-typed variable.
+	var ids: Array = FirebaseManager.TeacherID
+	if ids.is_empty():
+		_note("You have not joined a class yet.")
 		return
 
-	for q in Quiz:
-		_initialize_quiz_card(q)
-
-	print("Quiz card successfully load (%d quizzes)" % Quiz.size())
-	LoadingOverlay.is_loading(false)
-
-var QUIZ_CARD = preload("uid://bbd3cirsf6oie")
-func _initialize_quiz_card(quiz_dict : Dictionary):
-	var Quiz_visibility = quiz_dict.get("visible", true)
-	if !Quiz_visibility:
+	if ids.size() == 1:
+		await load_quiz_card(str(ids[0]))
 		return
-	var init_quiz_card : quiz_card = QUIZ_CARD.instantiate()
-	init_quiz_card.setup(quiz_dict)
-	
-	quiz_container.add_child(init_quiz_card)
-	return
+
+	class_title.show()
+	for tid in ids:
+		var button = ClassButtonScene.instantiate()
+		class_container.add_child(button)              # _ready() runs here
+		button.setup(str(tid), await teacher_name(str(tid)))
+		button.chosen.connect(_on_class_chosen)
+
+
+func _on_class_chosen(teacher_id: String) -> void:
+	_clear(class_container)
+	class_title.hide()
+	await load_quiz_card(teacher_id)
+
+
+func load_quiz_card(teacher_id: String) -> void:
+	_clear(quiz_container)
+	# One query for every card on this screen; cards read the counts from it.
+	await QuizManager.load_my_attempt_counts()
+	# load_quizzes_list drives the loading overlay and returns null on failure.
+	var quizzes = await QuizManager.load_quizzes_list(teacher_id)
+	if quizzes == null:
+		print("Quiz cards failed to load for '%s'" % teacher_id)
+		RetryScreen.show_retry(load_quiz_card.bind(teacher_id))
+		return
+
+	var shown := 0
+	for q in quizzes:
+		if _initialize_quiz_card(q):
+			shown += 1
+
+	if shown == 0:
+		_note("This class has no published quizzes yet.")
+	print("Quiz cards: %d shown of %d" % [shown, quizzes.size()])
+
+
+## Returns false when the card was skipped, so the caller can tell "no quizzes"
+## apart from "quizzes exist but all hidden".
+func _initialize_quiz_card(quiz_dict: Dictionary) -> bool:
+	if quiz_dict.get("visible", true) == false:
+		return false
+	var card = QuizCardScene.instantiate()
+	card.setup(quiz_dict)
+	if card.has_signal("history_requested"):
+		card.history_requested.connect(_on_history_requested)
+	quiz_container.add_child(card)
+	return true
+
+
+func _on_history_requested(quiz_id: String, quiz_name: String) -> void:
+	if attempt_history:
+		attempt_history.open(quiz_id, quiz_name, Global.QUIZZES)
+
+
+## A teacher's display name. Allowed by the users rules: a student may read the
+## profile of a teacher whose class they joined. `true` is cache-first, so this
+## costs at most one read per class per session.
+func teacher_name(teacher_id: String) -> String:
+	if _class_names.has(teacher_id):
+		return _class_names[teacher_id]
+	var col: FirestoreCollection = Firebase.Firestore.collection(USERS)
+	var doc = await col.get_doc(teacher_id, true)
+	var display := "Class %s" % teacher_id.substr(0, 6)
+	if doc is FirestoreDocument:
+		var n := str(doc.get_value("Username")).strip_edges()
+		if n != "":
+			display = n
+	_class_names[teacher_id] = display
+	return display
+
+
+## Detach before freeing so a rebuilt list never shows the outgoing nodes for a
+## frame.
+func _clear(node: Node) -> void:
+	for c in node.get_children():
+		node.remove_child(c)
+		c.queue_free()
+
+
+func _note(text: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 16)
+	l.add_theme_color_override("font_color", Color(0.706, 0.729, 0.788))
+	l.custom_minimum_size = Vector2(0, 60)
+	quiz_container.add_child(l)
 
 
 func _on_back_button_pressed() -> void:

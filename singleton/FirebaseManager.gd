@@ -21,6 +21,17 @@ var TeacherID : Array = []
 
 var Current_Join_Code : String = ""
 
+## Where the current Role came from: "server" (read this session), "cache" (last
+## verified role, restored while offline) or "" (unknown — nothing has resolved).
+## The game may only be played when Role == 0, so an unknown account is stopped
+## rather than assumed to be a student.
+var RoleSource : String = ""
+## True when users/{uid} was actually read this session.
+var ProfileKnown : bool = false
+
+const ROLE_CACHE_PATH := "user://account_role.cfg"
+const ROLE_CACHE_SECTION := "account"
+
 # Cached crypto instance — one allocation for the whole session.
 var _crypto := Crypto.new()
 
@@ -86,6 +97,9 @@ func pull_userdata(_auths = null) -> void:
 		return
 
 	uid = auth.localid
+	# Restore the last verified role immediately so the menu can route without
+	# waiting for the network. The read below overwrites it when it succeeds.
+	_load_role_cache()
 	Log_in_success.emit()
 
 	# Retry with backoff (0.25s, 0.5s, 1s, 2s) — 4 attempts max
@@ -101,13 +115,85 @@ func pull_userdata(_auths = null) -> void:
 	if document is FirestoreDocument:
 		for key in document.keys():
 			UserData[key] = document.get_value(key)
+		ProfileKnown = true
+		RoleSource = "server"
+		print(UserData)
+		parse_data(UserData)
 	else:
+		# Offline, or the profile could not be read. Do NOT parse the empty
+		# dictionary: that would set Role = 2 and discard the last verified role,
+		# which is the only thing that can tell a teacher from a student offline.
 		push_error("pull_userdata: no user document for uid %s" % uid)
-
-	print(UserData)
-	parse_data(UserData)          # parse FIRST…
-	Data_Updated.emit()           # …then notify listeners
+		ProfileKnown = false
+		if not _load_role_cache():
+			RoleSource = ""
+	
+	Data_Updated.emit()
 	LoadingOverlay.FetchingSending_data.emit(false)
+
+
+## Re-runs the profile read. _userdata_loaded is set before the read and never
+## cleared on failure, so a plain second call would return immediately.
+func reload_userdata() -> void:
+	_userdata_loaded = false
+	await pull_userdata()
+
+
+# ---------------------------------------------------------------- ROLE CACHE
+# Role lives only in users/{uid}. Offline the app cannot read it, so the last
+# verified value is kept on disk. This is a convenience cache, NOT authority: a
+# tampered cache can let a teacher into the game screens, but it cannot let them
+# submit a result — `results` creation is checked by firestore.rules against the
+# real document.
+
+func _save_role_cache() -> void:
+	# Only a definitive role is worth caching; 2 means "unknown / pending".
+	if uid == "" or (Role != 0 and Role != 1):
+		return
+	var cfg := ConfigFile.new()
+	cfg.set_value(ROLE_CACHE_SECTION, "uid", uid)
+	cfg.set_value(ROLE_CACHE_SECTION, "role", Role)
+	cfg.set_value(ROLE_CACHE_SECTION, "username", Username)
+	if Role == 0:
+		cfg.set_value(ROLE_CACHE_SECTION, "teacher_ids", TeacherID.duplicate())
+	var err := cfg.save(ROLE_CACHE_PATH)
+	if err != OK:
+		push_warning("Could not save the role cache (%d)" % err)
+
+
+## Restores the last verified role for THIS uid. Returns false when there is no
+## usable cache, leaving Role untouched.
+func _load_role_cache() -> bool:
+	if uid == "":
+		return false
+	var cfg := ConfigFile.new()
+	if cfg.load(ROLE_CACHE_PATH) != OK:
+		return false
+	# A shared device may hold another account's cache.
+	if str(cfg.get_value(ROLE_CACHE_SECTION, "uid", "")) != uid:
+		return false
+	var cached = cfg.get_value(ROLE_CACHE_SECTION, "role", 2)
+	if not (cached is int) or (int(cached) != 0 and int(cached) != 1):
+		return false
+	
+	Role = int(cached)
+	RoleSource = "cache"
+	
+	var cached_name := str(cfg.get_value(ROLE_CACHE_SECTION, "username", ""))
+	if cached_name != "":
+		Username = cached_name
+		UserData["Username"] = cached_name
+	
+	# The game needs TeacherID to list quizzes, so restore it for a student.
+	if Role == 0:
+		TeacherID.clear()
+		var tids = cfg.get_value(ROLE_CACHE_SECTION, "teacher_ids", [])
+		if tids is Array:
+			for t in tids:
+				TeacherID.append(str(t))
+		UserData["TeacherID"] = TeacherID.duplicate()
+	
+	return true
 
 
 func _get_data(col: String, doc: String):
@@ -146,6 +232,9 @@ func parse_data(user_data : Dictionary) -> void:
 			for t in tids:
 				TeacherID.append(t)
 
+	# Keep the offline cache in step with the server. Only 0 and 1 are cached.
+	_save_role_cache()
+
 
 func clear_parsed_data() -> void:
 	Role = 2
@@ -155,6 +244,8 @@ func clear_parsed_data() -> void:
 	uid = ""
 	TeacherID.clear()
 	_doc_cache.clear()
+	RoleSource = ""
+	ProfileKnown = false
 
 
 func user_data_update() -> bool:
@@ -363,24 +454,63 @@ func list_results(quiz_id: String, teacher_id: String) -> Variant:   # ← was A
 	query.from(RESULTS)
 	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
 	query.where("teacherId", FirestoreQuery.OPERATOR.EQUAL, teacher_id)
-	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
+	# The console has (quizId, teacherId, submitted_at) so order_by would work — but
+	# that index lives only in the project, not in firestore.indexes.json, and a
+	# deploy of the index file would delete it. Sorting a handful of documents
+	# locally removes the dependency for free.
 	var docs = await _run_query(query)
 	if docs == null:
 		return null
-	return _docs_to_dicts(docs)
+	var out := _docs_to_dicts(docs)
+	out.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
+	return out
 
 
 func list_results_student(quiz_id: String, student_id: String) -> Variant:   # ← was Array
 	_ensure_firestore_auth()
 	var query := FirestoreQuery.new()
 	query.from(RESULTS)
-	query.where("quizId", FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
+	query.where("quizId",    FirestoreQuery.OPERATOR.EQUAL, quiz_id, FirestoreQuery.OPERATOR.AND)
 	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, student_id)
-	query.order_by("submitted_at", FirestoreQuery.DIRECTION.DESCENDING)
+	# See list_results() above: sorts locally so no index has to exist.
+	var docs = await _run_query(query)
+	if docs == null:
+		return null
+	var out := _docs_to_dicts(docs)
+	out.sort_custom(func(a, b): return _time_unix(a, "submitted_at") > _time_unix(b, "submitted_at"))
+	return out
+
+## The per-question snapshot for one result.
+##
+## Lives in `resultDetails/{resultId}` — `add_result()` strips `answers` off the
+## result document and stores it here under the same id. Returns {} when the read
+## fails OR when no snapshot was ever written, which is the case for every result
+## recorded before get_answers() existed. The rules let a student read their own.
+func get_result_detail(result_id: String) -> Dictionary:
+	if result_id == "":
+		return {}
+	_ensure_firestore_auth()
+	var col : FirestoreCollection = Firebase.Firestore.collection(RESULT_DETAILS)
+	var doc = await col.get_doc(result_id, true)
+	if not doc is FirestoreDocument:
+		return {}
+	return FsCodec.doc_to_dict(doc)
+
+
+## Every result this student has, newest first. One query for a whole quiz list:
+## the attempt count per quiz is then arithmetic, instead of one query per card.
+## The rules allow it — `resource.data.studentId == request.auth.uid` — and a
+## single equality filter needs no composite index.
+func list_my_results() -> Variant:
+	_ensure_firestore_auth()
+	var query := FirestoreQuery.new()
+	query.from(RESULTS)
+	query.where("studentId", FirestoreQuery.OPERATOR.EQUAL, uid)
 	var docs = await _run_query(query)
 	if docs == null:
 		return null
 	return _docs_to_dicts(docs)
+
 
 ## How many results this student already has for this quiz, capped at `ceiling`
 ## reads. Returns -1 when the query fails, so callers can decide to allow play.

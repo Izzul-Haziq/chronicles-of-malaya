@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://v7yjsv023ljn"]
+
+[ext_resource type="Script" uid="uid://cvasec3285dlv" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.gd" id="1_hist"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sheet"]
+bg_color = Color(0.118, 0.098, 0.129, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handle"]
+bg_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close"]
+bg_color = Color(1, 1, 1, 0.07)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_hover"]
+bg_color = Color(1, 1, 1, 0.13)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="Animation" id="Animation_3srhk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 350)]
+}
+
+[sub_resource type="Animation" id="Animation_tvnrh"]
+resource_name = "show_up"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 3.4822013),
+"update": 0,
+"values": [Vector2(0, 350), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_djaur"]
+_data = {
+&"RESET": SubResource("Animation_3srhk"),
+&"show_up": SubResource("Animation_tvnrh")
+}
+
+[node name="AttemptHistory" type="Control" unique_id=981639937]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hist")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=461780304]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Sheet" type="PanelContainer" parent="." unique_id=116783608]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.22
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.20001
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 350)
+theme_override_styles/panel = SubResource("StyleBoxFlat_sheet")
+
+[node name="Pad" type="MarginContainer" parent="Sheet" unique_id=1697597232]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Sheet/Pad" unique_id=291709559]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HandleRow" type="CenterContainer" parent="Sheet/Pad/VBox" unique_id=2037134734]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Handle" type="Panel" parent="Sheet/Pad/VBox/HandleRow" unique_id=1589249780]
+custom_minimum_size = Vector2(44, 4)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_handle")
+
+[node name="Header" type="HBoxContainer" parent="Sheet/Pad/VBox" unique_id=1413709956]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Sheet/Pad/VBox/Header" unique_id=2073880634]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.905, 0.694, 0.322, 1)
+theme_override_font_sizes/font_size = 20
+text = "Attempts"
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="Sheet/Pad/VBox/Header" unique_id=784291676]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_close")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_close")
+theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "Close"
+
+[node name="SubtitleLabel" type="Label" parent="Sheet/Pad/VBox" unique_id=729885797]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 12
+text = "Newest first"
+
+[node name="Scroll" type="ScrollContainer" parent="Sheet/Pad/VBox" unique_id=1452438960]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Sheet/Pad/VBox/Scroll" unique_id=1989485423]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EmptyLabel" type="Label" parent="Sheet/Pad/VBox" unique_id=1627521676]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 14
+text = "You have not attempted this quiz yet."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1839562144]
+libraries/ = SubResource("AnimationLibrary_djaur")

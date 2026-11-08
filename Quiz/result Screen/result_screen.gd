@@ -1,66 +1,165 @@
 extends Control
 
+## Result of the attempt that was just submitted.
+##
+## Everything below the score comes from `result_dict["answers"]`, which
+## quiz_game.get_answers() already built in memory — no extra Firestore read, and
+## it works offline. The website keeps the deep history, the chart and printing;
+## this screen answers "how did I just do, and what did I get wrong".
+
+const GradeUtil = preload("res://Script/grade.gd")
+const MISSED_CARD = preload("res://Quiz/result Screen/missed_question_card.tscn")
+
+const GOOD := Color(0.478, 0.89, 0.663)
+const AMBER := Color(0.95, 0.72, 0.31)
+const BAD := Color(1.0, 0.616, 0.584)
+
 var result_dict : Dictionary
 @onready var percentage_bar: TextureProgressBar = %TextureProgressBar
 @onready var total_label: Label = %TotalLabel
 @onready var rating_label: Label = %RatingLabel
 @onready var player_label: Label = %PlayerLabel
+@onready var score_value: Label = %ScoreValue
+@onready var correct_value: Label = %CorrectValue
+@onready var missed_value: Label = %MissedValue
+@onready var dots_row: HFlowContainer = %DotsRow
+@onready var missed_section: VBoxContainer = %MissedSection
+@onready var missed_list: VBoxContainer = %MissedList
+@onready var note_label: Label = %NoteLabel
 
 var score : float
 var total : float
 
+
 func _ready() -> void:
 	button_connect()
 	result_dict = QuizManager.get_result()
-	
+
 	if result_dict == {}:
 		return
-	
-	score = result_dict["score"]
-	total = result_dict["total"]
-	
-	var the_percentage_value : float = (float(score) / total) * 100.0
-	update_bar(the_percentage_value, 3.0)
-	
-	total_label.text = "Score: %s / %d" % [str(snappedf(score, 0.01)), total]
-	rating_label.text = get_quiz_rating(the_percentage_value)
-	
+
+	# A result that was never stored (submit failed while offline) has no id, so
+	# the web review would open an empty page.
+	if str(result_dict.get("resultId", "")) == "":
+		review_button.disabled = true
+		review_button.text = "Not saved — no online review"
+
+	score = float(result_dict.get("score", 0.0))
+	total = float(result_dict.get("total", 0.0))
+
+	var percents := GradeUtil.percentile(score, total)
+
+	if percents < 0.0:
+		total_label.text = "Score: %s" % GradeUtil.number_text(score)
+		rating_label.text = GradeUtil.label_for(-1.0)
+		score_value.text = GradeUtil.number_text(score)
+		_hide_review_sections()
+	else:
+		update_bar(percents, 0.8)
+		total_label.text = "Score: %s / %s" % [GradeUtil.number_text(score), GradeUtil.number_text(total)]
+		rating_label.text = get_quiz_rating(percents)
+		rating_label.add_theme_color_override("font_color", _grade_colour(rating_label.text))
+		score_value.text = "%d%%" % int(round(percents))
+
 	if result_dict.get("studentUsername"):
 		player_label.show()
-		player_label.text = "By %s" %[result_dict.get("studentUsername")]
+		player_label.text = "By %s" % [result_dict.get("studentUsername")]
+
+	_build_breakdown()
+
+
+## Dots for every question, then a card for each one under full credit.
+## `answers` is missing on results recorded before the snapshot existed.
+func _build_breakdown() -> void:
+	var answers: Array = result_dict.get("answers", [])
+	if answers.is_empty():
+		_hide_review_sections()
+		# Results recorded before get_answers() existed have no snapshot, so there
+		# is nothing to show. Say so instead of leaving an empty area.
+		note_label.text = ("Detailed review is not available for this attempt — it was "
+			+ "recorded before the quiz stored a snapshot of its questions.")
+		note_label.show()
+		return
+
+	var correct := 0
+	var to_review := 0
+
+	for entry in answers:
+		var credit := _credit_of(entry)
+		if credit >= 1.0:
+			correct += 1
+		else:
+			to_review += 1
+
+		var dot := ColorRect.new()
+		dot.custom_minimum_size = Vector2(14, 14)
+		# PASS, not the default STOP: a STOP control eats the touch drag and the
+		# ScrollContainer never pans. Same reason every node in the scenes is PASS.
+		dot.mouse_filter = Control.MOUSE_FILTER_PASS
+		dot.color = GOOD if credit >= 1.0 else (AMBER if credit > 0.0 else BAD)
+		dots_row.add_child(dot)
+
+		if credit < 1.0:
+			var card = MISSED_CARD.instantiate()
+			missed_list.add_child(card)              # _ready() runs here
+			card.setup(entry)
+
+	correct_value.text = str(correct)
+	missed_value.text = str(to_review)
+	missed_section.visible = to_review > 0
+
+
+func _credit_of(entry: Dictionary) -> float:
+	if entry.has("credit") and (entry["credit"] is int or entry["credit"] is float):
+		return float(entry["credit"])
+	return 1.0 if entry.get("is_correct", false) == true else 0.0
+
+
+func _hide_review_sections() -> void:
+	dots_row.hide()
+	missed_section.hide()
+	correct_value.text = "-"
+	missed_value.text = "-"
+
+
+func _grade_colour(grade: String) -> Color:
+	match grade:
+		"Excellent":
+			return GOOD
+		"Good":
+			return GOOD
+		"Passed":
+			return AMBER
+		_:
+			return BAD
+
 
 var tween: Tween
 
 func update_bar(target_value: float, duration: float = 0.5) -> void:
-	# 1. Stop the previous tween if it's currently running
 	if tween and tween.is_valid():
 		tween.kill()
-		
-	# 2. Create a new tween
 	tween = create_tween()
-	
-	# 3. Animate the 'value' property to the new target
-	tween.tween_property(percentage_bar, "value", target_value, duration)\
-		.set_trans(Tween.TRANS_QUAD)\
-		.set_ease(Tween.EASE_OUT)
+	# One statement on purpose: a `\` continuation here is fragile to re-save.
+	tween.tween_property(percentage_bar, "value", target_value, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func get_quiz_rating(percentage: float) -> String:
-	percentage = clamp(percentage, 0.0, 100.0)
-	
-	if percentage < 50.0:
-		return "Failed"
-	elif percentage < 65.0:
-		return "Passed"
-	elif percentage < 85.0:
-		return "Good"
-	else:
-		return "Excellent"
+	# Thresholds live in Script/grade.gd so the attempt history popup, this screen
+	# and the website's gradeFor() cannot drift apart.
+	return GradeUtil.label_for(clamp(percentage, 0.0, 100.0))
+
 
 @onready var return_button: Button = %ReturnButton
 @onready var review_button: Button = %ReviewButton
 func button_connect():
-	return_button.pressed.connect(SceneTransition.change_scene_to_packed.bind(Global.QUIZ_MAIN))
+	# Return goes back to whatever opened this screen: the quiz menu after a quiz,
+	# or the attempt history when a past attempt was reviewed from there.
+	var back := QuizManager.get_result_back()
+	return_button.pressed.connect(
+		SceneTransition.change_scene_to_packed.bind(back if back != null else Global.QUIZ_MAIN)
+	)
 	review_button.pressed.connect(Review_Result)
 
+
 func Review_Result():
-	OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s" % result_dict.get("resultId", ""))
+	OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
