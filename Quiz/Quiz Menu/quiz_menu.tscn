@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_mjaof"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_mjaof"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_luym8"]
+[ext_resource type="PackedScene" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.tscn" id="7_hist"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kisjk"]
 
@@ -120,6 +121,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="QuestionContainer" type="VBoxContainer" parent="MarginContainer/Vbox/ScrollContainer" unique_id=873605089]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Quiz Card" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=749115647 instance=ExtResource("2_bb013")]
@@ -156,5 +158,9 @@ expand_icon = true
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="BackButton" unique_id=2081772962 instance=ExtResource("6_luym8")]
+
+[node name="AttemptHistory" parent="." instance=ExtResource("7_hist")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

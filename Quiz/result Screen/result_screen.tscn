@@ -7,6 +7,17 @@
 [ext_resource type="Texture2D" uid="uid://ccpblvq023ppj" path="res://Quiz/result Screen/Circle bar32x32/32x32 circle bar progress blue.png" id="4_7ypix"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_7ypix"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tile"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.06)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="Result Screen" type="Control" unique_id=1582647118]
 layout_mode = 3
 anchors_preset = 15
@@ -22,36 +33,43 @@ layout_mode = 1
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1583578147]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.28125
-anchor_top = 0.072222225
-anchor_right = 0.71875
-anchor_bottom = 0.92777777
-offset_bottom = -1.5258789e-05
+anchor_left = 0.04
+anchor_top = 0.03
+anchor_right = 0.96
+anchor_bottom = 0.97
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1929676512]
+[node name="Scroll" type="ScrollContainer" parent="PanelContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+horizontal_scroll_mode = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1434440907]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/Scroll" unique_id=1929676512]
+mouse_filter = 1
 layout_mode = 2
-theme_override_constants/separation = 15
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
 
-[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1333739967]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer" unique_id=1434440907]
+mouse_filter = 1
 layout_mode = 2
-size_flags_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1333739967]
+mouse_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Result"
 horizontal_alignment = 1
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1246791176]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1246791176]
+mouse_filter = 1
 unique_name_in_owner = true
-custom_minimum_size = Vector2(75, 75)
+custom_minimum_size = Vector2(76, 76)
 layout_mode = 2
 size_flags_horizontal = 4
 step = 0.1
@@ -62,37 +80,171 @@ texture_over = ExtResource("3_pkum2")
 texture_progress = ExtResource("4_7ypix")
 tint_under = Color(1, 1, 1, 0.2901961)
 
-[node name="TotalLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1841672472]
+[node name="TotalLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1841672472]
+mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Score: -/-"
 horizontal_alignment = 1
 
-[node name="RatingLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=461093164]
+[node name="RatingLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=461093164]
+mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Passed"
 horizontal_alignment = 1
 
-[node name="PlayerLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1431057026]
+[node name="StatsRow" type="HBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ScoreTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
+mouse_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile"]
+mouse_filter = 1
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 10
+text = "Score"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-/-"
+horizontal_alignment = 1
+
+[node name="CorrectTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
+mouse_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile"]
+mouse_filter = 1
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 10
+text = "Correct"
+horizontal_alignment = 1
+
+[node name="CorrectValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.89, 0.663, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+
+[node name="MissedTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
+mouse_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile"]
+mouse_filter = 1
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 10
+text = "To review"
+horizontal_alignment = 1
+
+[node name="MissedValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.616, 0.584, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+
+[node name="DotsRow" type="HFlowContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+alignment = 1
+
+[node name="MissedSection" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MissedTitle" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.905, 0.694, 0.322, 1)
+theme_override_font_sizes/font_size = 14
+text = "Missed questions"
+
+[node name="MissedList" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NoteLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 12
+text = "Detailed review is not available for this attempt."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1431057026]
+mouse_filter = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
-[node name="ReviewButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=746581254]
+[node name="ReviewButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=746581254]
+mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Review Result"
 
-[node name="SFX_button" parent="PanelContainer/MarginContainer/VBoxContainer/ReviewButton" unique_id=1332162307 instance=ExtResource("6_7ypix")]
+[node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReviewButton" unique_id=1332162307 instance=ExtResource("6_7ypix")]
+mouse_filter = 1
 
-[node name="ReturnButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=600956522]
+[node name="ReturnButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=600956522]
+mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Return"
 
-[node name="SFX_button" parent="PanelContainer/MarginContainer/VBoxContainer/ReturnButton" unique_id=2081772962 instance=ExtResource("6_7ypix")]
+[node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReturnButton" unique_id=2081772962 instance=ExtResource("6_7ypix")]
+mouse_filter = 1

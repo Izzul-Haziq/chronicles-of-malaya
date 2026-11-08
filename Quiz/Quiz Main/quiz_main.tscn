@@ -141,27 +141,20 @@ theme_override_constants/separation = 25
 alignment = 1
 
 [node name="ChQuizButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1319719143]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(220, 76)
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 22
 text = "Chapter's 
 Quiz"
 
 [node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/ChQuizButton" unique_id=2081772962 instance=ExtResource("4_ja0rb")]
 
-[node name="JoinButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1222303107]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-disabled = true
-text = "Join Class"
-
-[node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/JoinButton" unique_id=1219184436 instance=ExtResource("4_ja0rb")]
-
 [node name="QuizzesButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1891998288]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(220, 76)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Quizzes"
 
 [node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/QuizzesButton" unique_id=1646585986 instance=ExtResource("4_ja0rb")]
@@ -195,6 +188,27 @@ expand_icon = true
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="Back Button" unique_id=806498374 instance=ExtResource("4_ja0rb")]
+
+[node name="JoinButton" type="Button" parent="." unique_id=1222303107]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(184, 56)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -212.0
+offset_top = -84.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Join Class"
+metadata/_edit_use_anchors_ = true
+
+[node name="SFX_button" parent="JoinButton" unique_id=1219184436 instance=ExtResource("4_ja0rb")]
 
 [node name="ClassJoin Popup" type="Control" parent="." unique_id=348317681]
 unique_name_in_owner = true

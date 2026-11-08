@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Quiz/result Screen/missed_question_card.gd" id="1_card"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 0.05)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.482, 0.306, 0.133, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MissedQuestionCard" type="PanelContainer"]
+mouse_filter = 1
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_card")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+mouse_filter = 1
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Head" type="HBoxContainer" parent="VBox"]
+mouse_filter = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NumberLabel" type="Label" parent="VBox/Head"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.905, 0.694, 0.322, 1)
+theme_override_font_sizes/font_size = 15
+text = "Question 1"
+
+[node name="BadgeLabel" type="Label" parent="VBox/Head"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "Missed"
+
+[node name="QuestionLabel" type="Label" parent="VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Question text"
+autowrap_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ExplanationLabel" type="Label" parent="VBox"]
+mouse_filter = 1
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 12
+text = "Explanation"
+autowrap_mode = 2

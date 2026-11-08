@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_u82su"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_uc11s"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="5_q8xa2"]
+[ext_resource type="PackedScene" uid="uid://v7yjsv023ljn" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.tscn" id="6_history"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kisjk"]
 
@@ -114,6 +115,19 @@ theme_override_font_sizes/font_size = 24
 text = "Quizzes"
 horizontal_alignment = 1
 
+[node name="ClassTitle" type="Label" parent="MarginContainer/Vbox" unique_id=43348272]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Choose a class"
+horizontal_alignment = 1
+
+[node name="ClassContainer" type="VBoxContainer" parent="MarginContainer/Vbox" unique_id=1193586986]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Vbox" unique_id=899283427]
 layout_mode = 2
 size_flags_vertical = 3
@@ -136,5 +150,9 @@ expand_icon = true
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="BackButton" unique_id=2081772962 instance=ExtResource("5_q8xa2")]
+
+[node name="AttemptHistory" parent="." unique_id=1618823971 instance=ExtResource("6_history")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

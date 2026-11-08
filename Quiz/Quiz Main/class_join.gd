@@ -14,6 +14,12 @@ func join_class_pressed():
 	var code_inputed = normalize(join_code_edit.text)
 	if await FirebaseManager.Join_class(code_inputed):
 		print("Success join class")
+		join_code_edit.text = ""
+		# Join_class() re-parses the profile, so TeacherID is current — but the
+		# buttons on this screen were drawn before the join. Refresh them.
+		var screen := owner
+		if screen != null and screen.has_method("button_update"):
+			screen.button_update()
 	else:
 		print("Fail")
 	

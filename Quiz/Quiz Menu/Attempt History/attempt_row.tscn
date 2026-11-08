@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cpjuyomjeo1ew"]
+
+[ext_resource type="Script" uid="uid://cng3n2hh4q56r" path="res://Quiz/Quiz Menu/Attempt History/attempt_row.gd" id="1_row"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.055)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.905, 0.694, 0.322, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.741, 0.549, 0.19, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.945, 0.761, 0.427, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.306, 0.133, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="AttemptRow" type="PanelContainer" unique_id=1530211055]
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+script = ExtResource("1_row")
+
+[node name="Box" type="HBoxContainer" parent="." unique_id=669815144]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Info" type="VBoxContainer" parent="Box" unique_id=534534481]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Box/Info" unique_id=756677621]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AttemptLabel" type="Label" parent="Box/Info/Head" unique_id=1804873840]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Attempt 1"
+
+[node name="GradeLabel" type="Label" parent="Box/Info/Head" unique_id=924099973]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Good"
+
+[node name="DetailsLabel" type="Label" parent="Box/Info" unique_id=487078078]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 12
+text = "4 / 5 · 80% · 1 to review · 3 Nov 2026"
+autowrap_mode = 2
+
+[node name="ReviewButton" type="Button" parent="Box" unique_id=833841727]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/font_focus_color = Color(0.19, 0.13, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.19, 0.13, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.19, 0.13, 0.05, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "Review"
