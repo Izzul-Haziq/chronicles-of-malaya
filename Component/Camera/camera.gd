@@ -9,20 +9,47 @@ class_name GameCamera
 ## If the target jumps further than this, snap instead of lagging behind.
 @export var max_lag_distance: float = 1000.0
 
+@export_group("Zoom")
+@export var normal_zoom: Vector2 = Vector2.ONE
+@export var zoomed_zoom: Vector2 = Vector2(1.75, 1.75)
+@export var zoom_speed: float = 6.0
+
+## The player (default follow target). Set this on spawn.
 var target: Node2D
 var following: bool = true
 
+var _zoom_goal: Vector2
+## When set, the camera follows this instead of `target` (overridden by follow()).
+var _follow_override: Node2D = null
+
 func _ready() -> void:
+	_zoom_goal = normal_zoom
+	zoom = normal_zoom
 	if snap_on_start and is_instance_valid(target):
 		global_position = target.global_position
 
+## What the camera is currently trying to follow.
+func _current_follow_target() -> Node2D:
+	if is_instance_valid(_follow_override):
+		return _follow_override
+	return target
+
 func _process(delta: float) -> void:
-	if not (following and is_instance_valid(target)):
+	if zoom_speed <= 0.0:
+		zoom = _zoom_goal
+	else:
+		var zw := 1.0 - exp(-zoom_speed * delta)
+		zoom = zoom.lerp(_zoom_goal, zw)
+
+	if not following:
 		return
 
-	var goal := target.global_position
+	var goal_node := _current_follow_target()
+	if not is_instance_valid(goal_node):
+		return
 
-	# Big teleports: snap so we don't trail for half a second.
+	var goal := goal_node.global_position
+
 	if max_lag_distance > 0.0 and global_position.distance_to(goal) > max_lag_distance:
 		global_position = goal
 		return
@@ -30,28 +57,59 @@ func _process(delta: float) -> void:
 	if smoothing_speed <= 0.0:
 		global_position = goal
 	else:
-		# Frame-rate independent exponential smoothing.
 		var weight := 1.0 - exp(-smoothing_speed * delta)
 		global_position = global_position.lerp(goal, weight)
 
-func pan_to(pos: Vector2, duration: float = 1.0) -> void:
-	following = false  # disables smoothing so the tween owns global_position
+## Follows `node` (instead of the player) until return_to_player() is called.
+## duration > 0 does a cinematic pan-in first, then resumes following.
+## zoom_in toggles the zoomed_zoom target.
+func follow(node: Node2D, duration: float = 0.0, zoom_in: bool = true) -> void:
+	if not is_instance_valid(node):
+		return
+	_follow_override = node
+	_zoom_goal = zoomed_zoom if zoom_in else normal_zoom
+
+	if duration <= 0.0:
+		following = true
+		return
+
+	# Optional pan-in, then hand over to normal smoothing.
+	following = false
+	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(self, "global_position", node.global_position, duration)
+	await tw.finished
+	following = true
+
+## Drops the follow() override and goes back to the player.
+func stop_follow() -> void:
+	_follow_override = null
+
+## True if we're currently following a node set via follow() (not the player).
+func is_following_override() -> bool:
+	return is_instance_valid(_follow_override)
+
+## Pans to `pos`. `zoom_in` = true zooms in, false keeps/returns to normal zoom.
+func pan_to(pos: Vector2, duration: float = 1.0, zoom_in: bool = true) -> void:
+	following = false
+	_zoom_goal = zoomed_zoom if zoom_in else normal_zoom
 	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(self, "global_position", pos, duration)
 	await tw.finished
 
+func focus_on(pos: Vector2, duration: float = 1.0) -> void:
+	await pan_to(pos, duration, true)
+
 func return_to_player(duration: float = 1.0) -> void:
+	_follow_override = null
 	if not is_instance_valid(target):
+		_zoom_goal = normal_zoom
 		following = true
 		return
-	await pan_to(target.global_position, duration)
-	# Snap exactly to the player so smoothing doesn't drift back from the
-	# pan's final (potentially stale) position.
+	await pan_to(target.global_position, duration, false)
 	global_position = target.global_position
 	following = true
 
 func shake(strength: float = 8.0, duration: float = 0.4) -> void:
-	# Uses `offset`, so it never fights the smoothing of `global_position`.
 	var tw := create_tween()
 	var steps := 8
 	for i in steps:

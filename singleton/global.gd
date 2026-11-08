@@ -30,6 +30,19 @@ func close_app(): ##TODO For safety measure incase need to safe data
 	await SceneTransition.fade_out()
 	get_tree().quit()
 
+var player : Player
+signal player_instantiate(player:Player)
+signal player_exiting
+func set_player(the_player : Player):
+	player = the_player
+
+func delete_player():
+	player = null
+
+func _ready() -> void:
+	player_instantiate.connect(set_player)
+	player_exiting.connect(delete_player)
+
 func _measure_teacher() -> void:
 	print("=== PERF SNAPSHOT (TEACHER) ===")
 	if FirebaseManager.uid == "":

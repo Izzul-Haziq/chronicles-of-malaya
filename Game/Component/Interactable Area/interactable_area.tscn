@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://lq0bk8w7h0ng"]
+
+[ext_resource type="Script" uid="uid://cxufnfp5kofpa" path="res://Game/Component/Interactable Area/interactable_area.gd" id="1_m2gu2"]
+
+[node name="InteractableArea" type="Area2D" unique_id=2041985205]
+script = ExtResource("1_m2gu2")
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="Middle_pos" type="Node2D" parent="." unique_id=1032004794]
