@@ -16,6 +16,7 @@ $> Aiman.input_enabled = true
 
 ~ Nilam_muncul
 $> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
 $> NilamNPC.sprite_show(true)
 {{Global.mc_name}}: AAHH!!
 ?: : Siapakah kamu? Mengapa kamu berada di hadapan Perigi Hikayat?
@@ -39,5 +40,6 @@ Nilam: Benar, Aiman. Kamu kini berada di sebuah perkampungan di negeri Melaka.
 Nilam: Maaf, Aiman. Aku tidak dapat menemanimu lebih jauh. Mulai sekarang, kamu perlu meneroka sendiri dan mengenali kehidupan masyarakat di sini.
 {{Global.mc_name}}: Baiklah, Nilam. Terima kasih kerana membawaku ke sini.
 $> MissionManager.report_progress("well")
+$> camera.return_to_player()
 $> Aiman.input_enabled = true
 => END

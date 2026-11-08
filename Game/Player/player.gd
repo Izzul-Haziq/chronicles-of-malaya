@@ -14,6 +14,13 @@ var _walking_to_target: bool = false
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var walking_audio: AudioStreamPlayer = $WalkingAudio
 
+func _ready() -> void:
+	Global.player_instantiate.emit(self)
+	
+	tree_exiting.connect(player_exiting)
+
+func player_exiting():
+	Global.player_exiting.emit()
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO

@@ -10,7 +10,9 @@
 [ext_resource type="Resource" uid="uid://w57kbebmoac3" path="res://Game/Dialogue/Chapter 1 Dialogue/in forest 1.dialogue" id="8_g3qfd"]
 [ext_resource type="PackedScene" uid="uid://brwr13ugjio4i" path="res://Game/NPC/npc.tscn" id="9_f77u8"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="9_shbdh"]
+[ext_resource type="PackedScene" uid="uid://lq0bk8w7h0ng" path="res://Game/Component/Interactable Area/interactable_area.tscn" id="11_qufys"]
 [ext_resource type="Texture2D" uid="uid://b1cj3q3oht3sg" path="res://Game/Chapter_Scene/src/1hassan.png" id="11_shbdh"]
+[ext_resource type="Resource" uid="uid://bgp5jqxdfl5ib" path="res://Game/Chapter Mission/Chapter 1/investigate_well.tres" id="12_r1s7b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
 texture = ExtResource("4_csvd8")
@@ -23,10 +25,10 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_j6roc")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8rjg"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
 size = Vector2(710, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8rjg"]
 
 [node name="Chapter 1 Scene" type="Node2D" unique_id=1651592403]
 y_sort_enabled = true
@@ -76,10 +78,6 @@ dialogue_resource = ExtResource("8_g3qfd")
 dialogue_cue = "Nilam_muncul"
 metadata/_custom_type_script = "uid://cqcur1rm7433g"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Prologue item/NilamAction" unique_id=994380941]
-position = Vector2(-55, -12)
-shape = SubResource("RectangleShape2D_l8rjg")
-
 [node name="DialogueActionable2D" type="Area2D" parent="Prologue item" unique_id=115899927]
 unique_name_in_owner = true
 position = Vector2(-854, -1574)
@@ -93,6 +91,17 @@ metadata/_custom_type_script = "uid://cqcur1rm7433g"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Prologue item/DialogueActionable2D" unique_id=2094225983]
 position = Vector2(69, 10)
 shape = SubResource("RectangleShape2D_x3qhv")
+
+[node name="NilamInteractableArea" parent="Prologue item" unique_id=2041985205 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
+position = Vector2(-632, -1792)
+interact_once = true
+mission = ExtResource("12_r1s7b")
+npc = NodePath("../../NPC")
+dialogue_resource = ExtResource("8_g3qfd")
+dialogue_cue = "Nilam_muncul"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Prologue item/NilamInteractableArea" unique_id=994380941]
+shape = SubResource("RectangleShape2D_l8rjg")
 
 [node name="DialogueStateContext" type="Node" parent="." unique_id=166655664 node_paths=PackedStringArray("target")]
 script = ExtResource("9_shbdh")
