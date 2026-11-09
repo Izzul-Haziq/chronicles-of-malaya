@@ -28,7 +28,7 @@ func set_mission():
 	MissionManager.report_progress(mission_target)
 
 func player_enter(body):
-	print(body)
+	#print(body)
 	if body is Player:
 		#action()
 		in_dialogue = true
