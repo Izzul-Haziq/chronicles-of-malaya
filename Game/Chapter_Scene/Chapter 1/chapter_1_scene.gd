@@ -4,7 +4,6 @@ const IN_FOREST_1 = preload("uid://w57kbebmoac3")
 
 @onready var camera: GameCamera = $Camera
 @onready var player: CharacterBody2D = $Player
-@onready var dialogue_act: DialogueActionable2D = %DialogueActionable2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,6 +27,3 @@ func transport_to_melaka(): ##TODO TEMPORARY PATCH
 	#collision_shape_2d.disabled = true
 	player.global_position = mc_pos.global_position
 	npc.global_position = nilam_pos.global_position
-
-func _on_dialogue_actionable_2d_body_entered(_body: Node2D) -> void:
-	dialogue_act.action()
