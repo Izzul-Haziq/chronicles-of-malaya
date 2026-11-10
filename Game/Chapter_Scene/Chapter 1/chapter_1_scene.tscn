@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b1cj3q3oht3sg" path="res://Game/Chapter_Scene/src/1hassan.png" id="11_shbdh"]
 [ext_resource type="Resource" uid="uid://bgp5jqxdfl5ib" path="res://Game/Chapter Mission/Chapter 1/investigate_well.tres" id="12_r1s7b"]
 [ext_resource type="Texture2D" uid="uid://crgq4mc4qqoxy" path="res://Game/Chapter_Scene/src/1sultan.png" id="13_qufys"]
+[ext_resource type="PackedScene" uid="uid://cumc5iy2pns5o" path="res://Game/Game UI/game_ui.tscn" id="15_uicig"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
 texture = ExtResource("4_csvd8")
@@ -116,3 +117,5 @@ NPC_sprite = ExtResource("11_shbdh")
 position = Vector2(168, 2979)
 NPC_sprite = ExtResource("13_qufys")
 wander_enabled = true
+
+[node name="Game UI" parent="." unique_id=747073086 instance=ExtResource("15_uicig")]
