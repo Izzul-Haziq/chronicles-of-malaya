@@ -13,6 +13,7 @@ func _ready() -> void:
 
 
 func opening():
+	prologue_map.change_enviroment()
 	player.input_enabled = false
 	DialogueManager.show_dialogue_balloon(IN_FOREST_1, "first_dialogue")
 	await DialogueManager.dialogue_ended

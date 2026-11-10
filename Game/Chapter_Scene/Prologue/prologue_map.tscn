@@ -1723,6 +1723,7 @@ tile_map_data = PackedByteArray("AAAfARcAAgAAAAAAAACvASQAAwAAAAAAAACBADsACwAAAAA
 tile_set = SubResource("TileSet_h12el")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1606821685]
+visible = false
 color = Color(0.3998587, 0.42706162, 0.7404881, 1)
 
 [node name="PerigiMarker" type="Node2D" parent="." unique_id=859416318]

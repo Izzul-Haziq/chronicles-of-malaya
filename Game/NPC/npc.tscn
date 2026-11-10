@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brwr13ugjio4i"]
 
 [ext_resource type="Script" uid="uid://dq7fbwti5ceqs" path="res://Game/NPC/npc.gd" id="1_v7vck"]
-[ext_resource type="Texture2D" uid="uid://do0tdai8rps04" path="res://Game/Chapter_Scene/src/1nilam.png" id="2_v7vck"]
+[ext_resource type="Texture2D" uid="uid://1p24i3dj5e2o" path="res://Game/Chapter_Scene/src/1aiman.png" id="2_v7vck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v7vck"]
 size = Vector2(32, 6)
@@ -21,7 +21,6 @@ _data = {
 [node name="NPC" type="CharacterBody2D" unique_id=540155282]
 y_sort_enabled = true
 script = ExtResource("1_v7vck")
-NPC_sprite = ExtResource("2_v7vck")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=81425317]
 scale = Vector2(0.69680846, 0.69680846)
