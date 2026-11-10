@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cngu5cyyl1qr"]
+
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_w5qpr"]
+[ext_resource type="Script" uid="uid://dpt2t0k6ydwxr" path="res://Game/Game UI/menu.gd" id="2_dnoxy"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="3_7w28h"]
+[ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="4_w8edn"]
+
+[node name="Pause Menu" type="Control" unique_id=1268265836]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_w5qpr")
+script = ExtResource("2_dnoxy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1247385623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58431375)
+
+[node name="Panel" type="Panel" parent="." unique_id=1467835521]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2921875
+anchor_top = 0.072222225
+anchor_right = 0.7078125
+anchor_bottom = 0.92777777
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1851557384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=84537999]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=423257073]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=2081772962 instance=ExtResource("3_7w28h")]
+
+[node name="SettingsButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=2119404543]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=728228315 instance=ExtResource("3_7w28h")]
+
+[node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=1403124209]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Back to 
+Main Menu"
+
+[node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=208829548 instance=ExtResource("3_7w28h")]
+
+[node name="Settings" parent="." unique_id=261381751 instance=ExtResource("4_w8edn")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

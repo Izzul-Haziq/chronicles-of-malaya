@@ -4,9 +4,8 @@
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_17kgg"]
 [ext_resource type="Texture2D" uid="uid://bkn5iyj20qvun" path="res://src/Local/UI/menu button.png" id="2_b3ilk"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="3_y4pax"]
-[ext_resource type="Script" uid="uid://dpt2t0k6ydwxr" path="res://Game/Game UI/menu.gd" id="4_b3ilk"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="5_d5k2i"]
-[ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="5_y4pax"]
+[ext_resource type="PackedScene" uid="uid://cngu5cyyl1qr" path="res://Game/Game UI/Pause Menu/pause_menu.tscn" id="6_d5k2i"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x3qhv"]
 texture = ExtResource("2_b3ilk")
@@ -27,6 +26,7 @@ outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Game UI" type="CanvasLayer" unique_id=747073086]
+layer = 5
 script = ExtResource("1_lnxu2")
 
 [node name="Control" type="Control" parent="." unique_id=944394364]
@@ -36,6 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ControlUI" type="Control" parent="Control" unique_id=1943506667]
 unique_name_in_owner = true
@@ -45,6 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme = ExtResource("2_17kgg")
 
 [node name="ChapterLabel" type="Label" parent="Control/ControlUI" unique_id=1452233771]
@@ -74,6 +76,7 @@ anchor_left = 0.03125
 anchor_top = 0.5222222
 anchor_right = 0.284375
 anchor_bottom = 0.9444444
+mouse_filter = 1
 joystick_mode = 1
 action_left = &"move_left"
 action_right = &"move_right"
@@ -106,80 +109,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="Control/MenuButton" unique_id=2081772962 instance=ExtResource("5_d5k2i")]
 
-[node name="Menu" type="Control" parent="." unique_id=1861388456]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_17kgg")
-script = ExtResource("4_b3ilk")
-
-[node name="ColorRect" type="ColorRect" parent="Menu" unique_id=1580817229]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.58431375)
-
-[node name="Panel" type="Panel" parent="Menu" unique_id=1679072848]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2921875
-anchor_top = 0.072222225
-anchor_right = 0.7078125
-anchor_bottom = 0.92777777
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Menu/Panel" unique_id=164818870]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 40
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Panel/MarginContainer" unique_id=692105197]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="ResumeButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=244166140]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Resume"
-
-[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=813187937 instance=ExtResource("5_d5k2i")]
-
-[node name="SettingsButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=7411924]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Settings"
-
-[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=1014110524 instance=ExtResource("5_d5k2i")]
-
-[node name="MainMenuButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1397753256]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Back to 
-Main Menu"
-
-[node name="SFX_button" parent="Menu/Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=1789853563 instance=ExtResource("5_d5k2i")]
-
-[node name="Settings" parent="Menu" unique_id=261381751 instance=ExtResource("5_y4pax")]
-visible = false
-layout_mode = 1
+[node name="Pause Menu" parent="." unique_id=1268265836 instance=ExtResource("6_d5k2i")]
+unique_name_in_owner = true
 
 [connection signal="pressed" from="Control/MenuButton" to="." method="_on_menu_button_pressed"]
-[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/ResumeButton" to="Menu" method="_on_resume_button_pressed"]
-[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/SettingsButton" to="Menu" method="_on_settings_button_pressed"]
-[connection signal="pressed" from="Menu/Panel/MarginContainer/VBoxContainer/MainMenuButton" to="Menu" method="_on_main_menu_button_pressed"]

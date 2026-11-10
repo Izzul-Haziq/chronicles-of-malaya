@@ -222,6 +222,7 @@ shader_parameter/fade_opacity = 1.0
 shader_parameter/smoothness = 0.2
 
 [node name="Scene Transition" type="CanvasLayer" unique_id=769904943]
+layer = 10
 script = ExtResource("1_5h0vb")
 
 [node name="Control" type="Control" parent="." unique_id=687977332]

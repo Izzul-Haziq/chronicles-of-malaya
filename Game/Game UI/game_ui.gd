@@ -14,11 +14,10 @@ func _ready() -> void:
 func controlUI(_res, visibile):
 	control_ui.visible = visibile
 
-@onready var menu: Control = $Menu
-@onready var settings: Control = $Menu/Settings
+@onready var pause_menu: Control = %"Pause Menu"
 
 func _on_menu_button_pressed() -> void:
-	menu.show()
+	pause_menu.pause()
 
 @onready var chapter_label: Label = %ChapterLabel
 @onready var objective_label: Label = %ObjectiveLabel

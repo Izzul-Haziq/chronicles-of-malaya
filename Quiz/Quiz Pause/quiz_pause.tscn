@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://e81q5rp7bqbx"]
 
 [ext_resource type="Script" uid="uid://x7g6a2fd1g87" path="res://Quiz/Quiz Pause/quiz_pause.gd" id="1_egjvb"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_ekdhu"]
 [ext_resource type="PackedScene" uid="uid://evel88vipahj" path="res://Scene/Settings/settings.tscn" id="2_68i0x"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_ekdhu"]
 
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ekdhu")
 script = ExtResource("1_egjvb")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1817408469]
