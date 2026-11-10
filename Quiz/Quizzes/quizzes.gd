@@ -23,6 +23,12 @@ const USERS := "users"
 
 var _class_names: Dictionary = {}
 
+## Bumped on every refresh/navigation. An `await` inside a build loop used to let
+## a second refresh() free the node the first one was still holding, which
+## surfaced as "Attempt to call function 'setup' in base 'previously freed'".
+## Every continuation re-checks this and drops out if it is stale.
+var _generation: int = 0
+
 
 func _ready() -> void:
 	# Back button / deep link / reconnect: never list quizzes for a non-student.
@@ -32,6 +38,9 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	_generation += 1
+	var gen := _generation
+
 	_clear(class_container)
 	_clear(quiz_container)
 	class_title.hide()
@@ -45,32 +54,59 @@ func refresh() -> void:
 		return
 
 	if ids.size() == 1:
-		await load_quiz_card(str(ids[0]))
+		await load_quiz_card(str(ids[0]), gen)
 		return
+
+	# Resolve EVERY name first, then build the buttons in one synchronous pass.
+	# Awaiting between add_child() and setup() is what produced the
+	# "previously freed" error: another refresh could clear the container while
+	# this loop was suspended, and the resumed call landed on a dead node.
+	var names := {}
+	for tid in ids:
+		names[str(tid)] = await teacher_name(str(tid))
+		if gen != _generation:
+			return                       # superseded by a newer refresh
 
 	class_title.show()
 	for tid in ids:
 		var button = ClassButtonScene.instantiate()
 		class_container.add_child(button)              # _ready() runs here
-		button.setup(str(tid), await teacher_name(str(tid)))
+		button.setup(str(tid), str(names.get(str(tid), "Class")))
 		button.chosen.connect(_on_class_chosen)
 
 
 func _on_class_chosen(teacher_id: String) -> void:
+	_generation += 1
 	_clear(class_container)
 	class_title.hide()
-	await load_quiz_card(teacher_id)
+	await load_quiz_card(teacher_id, _generation)
 
 
-func load_quiz_card(teacher_id: String) -> void:
+## `gen` is the generation this call belongs to; -1 means "use the current one"
+## (RetryScreen calls this through bind(), which cannot supply it).
+func load_quiz_card(teacher_id: String, gen: int = -1) -> void:
+	if gen < 0:
+		gen = _generation
+
 	_clear(quiz_container)
 	# One query for every card on this screen; cards read the counts from it.
 	await QuizManager.load_my_attempt_counts()
+	if gen != _generation:
+		return
+
 	# load_quizzes_list drives the loading overlay and returns null on failure.
 	var quizzes = await QuizManager.load_quizzes_list(teacher_id)
+	if gen != _generation:
+		return
+
 	if quizzes == null:
 		print("Quiz cards failed to load for '%s'" % teacher_id)
-		RetryScreen.show_retry(load_quiz_card.bind(teacher_id))
+		# Text and a Back target, so the prompt is not a dead end when offline.
+		RetryScreen.show_retry(
+			load_quiz_card.bind(teacher_id),
+			"Could not load this class's quizzes.",
+			_on_back_button_pressed
+		)
 		return
 
 	var shown := 0
