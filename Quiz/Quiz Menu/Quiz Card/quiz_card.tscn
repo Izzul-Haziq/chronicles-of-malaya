@@ -62,8 +62,8 @@ paragraph_separator = "[p]"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 2
-theme_override_font_sizes/font_size = 8
-text = "Progress"
+theme_override_font_sizes/font_size = 10
+text = ""
 
 [node name="History" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1803934754]
 unique_name_in_owner = true

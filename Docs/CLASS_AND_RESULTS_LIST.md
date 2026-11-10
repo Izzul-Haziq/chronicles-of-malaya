@@ -729,3 +729,99 @@ positions against the live quiz.
 ten attempts nobody opens must cost nothing.
 
 **Still on the website:** progress chart, "since last attempt" delta, printing, teacher view.
+### Eighth look — the `previously freed` race, and readable card states (10 Nov 2026)
+
+#### The crash
+
+```
+Attempt to call function 'setup' in base 'previously freed' on a null instance.
+quizzes.gd:55 @ refresh()
+```
+
+The loop built a button, then **awaited inside the call to it**:
+
+```gdscript
+var button = ClassButtonScene.instantiate()
+class_container.add_child(button)
+button.setup(str(tid), await teacher_name(str(tid)))   # ← suspends HERE
+```
+
+`teacher_name()` does a Firestore read. While it was suspended, a second
+`refresh()` / `_on_class_chosen()` could run `_clear(class_container)`, which
+`remove_child()` + `queue_free()`s that very button. When the await resumed, Godot
+called `setup()` on the freed node.
+
+Two changes:
+
+1. **Resolve every name first, then build synchronously.** No `await` between
+   `add_child()` and `setup()` any more:
+
+```gdscript
+var names := {}
+for tid in ids:
+    names[str(tid)] = await teacher_name(str(tid))
+    if gen != _generation:
+        return
+for tid in ids:
+    var button = ClassButtonScene.instantiate()
+    class_container.add_child(button)
+    button.setup(str(tid), str(names.get(str(tid), "Class")))
+    button.chosen.connect(_on_class_chosen)
+```
+
+2. **A generation counter.** `refresh()` and `_on_class_chosen()` bump `_generation`;
+   every continuation checks it and drops out if it is stale. This protects
+   `load_quiz_card()` too, which awaits two network calls.
+
+**Rule for this project:** never `await` between creating a node and configuring it, and
+never `await` inside a loop that adds to a container another handler can clear. If an
+await is unavoidable, re-check both `is_instance_valid(node)` and a generation counter
+after it.
+
+#### Card states — the real gap
+
+The card had no way to say "nothing here yet" or "the check failed". A student on a
+fresh unlimited quiz saw the scene placeholder word **"Progress"**, and a failed query
+was completely silent — indistinguishable from never having played.
+
+`_apply_attempt_state()` now has four explicit outcomes:
+
+| `used` | Progress label | History button | Enter |
+|---|---|---|---|
+| `-1` (read failed) | *Couldn't load attempts* (amber) | **Retry** (amber) | enabled — never trap them |
+| `0` | *Not attempted yet* | hidden — nothing to open | enabled |
+| `n < limit` | *Attempts: n of m* | *View previous attempts* | enabled |
+| `n >= limit` | *Attempts used: n of m* | *View previous attempts* | **disabled**, "No attempts left" |
+| any, unlimited | *Attempts: n* | *View previous attempts* | enabled |
+
+The History button doubles as **Retry** when a read fails (`_retry_mode`), so one
+control covers both jobs without a second button.
+
+**Bug the state test caught:** `enter.disabled` was never reset on the unlimited path, so
+after a card had been locked once, an unlimited quiz stayed disabled forever — the
+student could not play at all. `_apply_attempt_state()` now resets `is_locked`,
+`enter.disabled` and `enter.text = "Enter"` before applying any state.
+
+The scene placeholder `text = "Progress"` was also cleared to `""` so nothing leaks
+before the first state arrives.
+
+#### Retries that now exist
+
+| Failure | Retry path |
+|---|---|
+| Quiz list failed to load | `RetryScreen` with "Could not load this class's quizzes." **and a Back button** (previously a dead end offline) |
+| Attempt counts failed | the card's own **Retry** button |
+| Teacher name failed | falls back to `Class <first 6 chars of uid>`; no retry needed |
+
+#### Verified
+
+A headless test drove all six states through the real card scene:
+
+```
+FAILED   -> 'Couldn't load attempts' | history=true 'Retry'
+ZERO     -> 'Not attempted yet' | history=false
+PARTIAL  -> 'Attempts: 2 of 3' | history=true 'View previous attempts' | enter_disabled=false
+LOCKED   -> 'Attempts used: 3 of 3' | history=true | enter='No attempts left' disabled=true
+UNL-0    -> 'Not attempted yet' | history=false
+UNL-4    -> 'Attempts: 4' | history=true | enter_disabled=false
+```

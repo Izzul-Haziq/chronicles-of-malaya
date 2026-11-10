@@ -14,7 +14,12 @@ signal history_requested(quiz_id: String, quiz_name: String)
 @onready var enter: Button = %Enter
 @onready var history: Button = %History
 
+const MUTED := Color(0.706, 0.729, 0.788)
+const WARN := Color(0.95, 0.72, 0.31)
+
 var Quiz_Dict : Dictionary
+## When the attempt count could not be read, the History button becomes Retry.
+var _retry_mode: bool = false
 
 func setup(quiz_dict : Dictionary): #THIS dict doesnt contain questions arrays
 	quiz_ID = quiz_dict["id"]
@@ -36,14 +41,21 @@ func button_setup():
 		# A teacher has no attempts of their own to review here.
 		history.hide()
 	else:
-		# Stays hidden until refresh_attempt_state() finds an attempt, so a quiz
-		# the student has never played shows no extra control.
+		# Stays hidden until refresh_attempt_state() decides: it appears for a quiz
+		# with attempts, and becomes Retry when the count could not be read.
 		history.hide()
+		progress_label.text = ""          # never show the scene placeholder
 		history.pressed.connect(_request_history)
 		enter.pressed.connect(enter_quiz)
 		await refresh_attempt_state()
 
 func _request_history() -> void:
+	# The same button serves two jobs; which one is decided by the last state.
+	if _retry_mode:
+		_retry_mode = false
+		history.hide()
+		await refresh_attempt_state()
+		return
 	history_requested.emit(quiz_ID, Quiz_name)
 
 @onready var title_label: Label = %TitleLabel
@@ -61,7 +73,7 @@ func update() -> void:
 			progress_label.text = "Last updated: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
 
 
-## Applies the attempt state. `used` is -1 when the count could not be read.
+## Reads the attempt count and hands it to _apply_attempt_state().
 func refresh_attempt_state() -> void:
 	# 0 / missing = unlimited. Anything non-numeric is treated as unlimited too,
 	# so a half-written field can never lock a student out.
@@ -83,31 +95,56 @@ func refresh_attempt_state() -> void:
 	var used := await QuizManager.attempts_used(quiz_ID, maxi(limit, 1))
 	_apply_attempt_state(used, limit)
 
-
+## Applies the attempt state. `used` is -1 when the count could not be read.
+##
+## Every branch leaves the card readable at a glance:
+##   -1  -> "Couldn't load attempts" and the button becomes Retry
+##    0  -> "Not attempted yet" — no History button, there is nothing to see
+##    n  -> "Attempts: n of m" / "No attempts left"
 func _apply_attempt_state(used: int, limit: int) -> void:
 	if used < 0:
-		# Query failed: let them play rather than trapping them behind a lock.
+		# Do not trap them behind a lock, but say plainly that the check failed.
+		# Silence here was indistinguishable from "you never played this quiz".
 		enter.disabled = false
-		_show_history(false)
+		_retry_mode = true
+		progress_label.text = "Couldn't load attempts"
+		progress_label.add_theme_color_override("font_color", WARN)
+		history.text = "Retry"
+		history.add_theme_color_override("font_color", WARN)
+		history.show()
 		return
 
+	_retry_mode = false
 	_attempts_used = used
 	_show_history(used > 0)
 
-	if limit <= 0:
-		if used > 0:
-			progress_label.text = "Played"
+	# Reset before applying: this runs again after a Retry, and a stale
+	# "No attempts left" used to survive into an unlimited quiz, leaving Enter
+	# disabled forever.
+	is_locked = false
+	enter.disabled = false
+	enter.text = "Enter"
+
+	if used == 0:
+		_plain_progress("Not attempted yet")
 		return
 
-	if used >= limit:
+	if limit > 0 and used >= limit:
 		is_locked = true
 		enter.disabled = true
 		enter.text = "No attempts left"
-		progress_label.text = "Attempts used: %d of %d" % [used, limit]
-	else:
-		enter.disabled = false
-		progress_label.text = "Attempts: %d of %d" % [used, limit]
+		_plain_progress("Attempts used: %d of %d" % [used, limit])
+		return
+
+	_plain_progress("Attempts: %d of %d" % [used, limit] if limit > 0 else "Attempts: %d" % used)
 	update()
+
+func _plain_progress(text: String) -> void:
+	progress_label.text = text
+	progress_label.add_theme_color_override("font_color", MUTED)
+	history.text = "View previous attempts"
+	history.remove_theme_color_override("font_color")
+
 
 func _show_history(has_attempts: bool) -> void:
 	history.visible = has_attempts
