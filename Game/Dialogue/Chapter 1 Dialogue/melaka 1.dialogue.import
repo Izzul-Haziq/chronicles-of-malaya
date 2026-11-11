@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8pbmj63284yn"
+path="res://.godot/imported/melaka 1.dialogue-a9bbb3622db066ec67aaff0e36f94fb1.tres"
+
+[deps]
+
+source_file="res://Game/Dialogue/Chapter 1 Dialogue/melaka 1.dialogue"
+dest_files=["res://.godot/imported/melaka 1.dialogue-a9bbb3622db066ec67aaff0e36f94fb1.tres"]
+
+[params]
+
+defaults=true

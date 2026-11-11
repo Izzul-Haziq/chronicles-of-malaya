@@ -8,6 +8,7 @@ extends DialogueActionable2D
 @export var npc : NPC
 
 var in_dialogue := false
+var interacted := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if !Engine.is_editor_hint():
@@ -30,10 +31,14 @@ func set_mission():
 func player_enter(body):
 	#print(body)
 	if body is Player:
+		if interacted and interact_once:
+			return
+		
 		#action()
 		in_dialogue = true
 		DialogueManager.show_dialogue_balloon(dialogue_resource, dialogue_cue, [self])
 		await DialogueManager.dialogue_ended
+		interacted = true
 		in_dialogue = false
 	pass
 
