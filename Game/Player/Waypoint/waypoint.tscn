@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://ffi6nhjrdqjy"]
+
+[ext_resource type="Script" uid="uid://qte2mfpwq0y5" path="res://Game/Player/Waypoint/waypoint.gd" id="1_bf6n6"]
+[ext_resource type="Texture2D" uid="uid://ba6nhlikplung" path="res://Game/Player/Waypoint/point_sprite.png" id="1_l63oq"]
+[ext_resource type="Texture2D" uid="uid://wewm1oeo6h2d" path="res://Game/Player/Waypoint/Event Marker.png" id="3_6dww6"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_2tjth"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tjth"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vcs1"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xux30"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt2md"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4uv6"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih8o0"]
+atlas = ExtResource("3_6dww6")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3qhv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tjth")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vcs1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xux30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt2md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4uv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih8o0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Waypoint" type="Node2D" unique_id=1824901685]
+script = ExtResource("1_bf6n6")
+
+[node name="point" type="Node2D" parent="." unique_id=1246610437]
+unique_name_in_owner = true
+
+[node name="point_sprite" type="Sprite2D" parent="point" unique_id=1401977412]
+z_index = 1
+rotation = 1.5707964
+texture = ExtResource("1_l63oq")
+offset = Vector2(0, -75)
+
+[node name="Goal" type="Node2D" parent="." unique_id=534164953]
+unique_name_in_owner = true
+
+[node name="VisibleNoti" type="VisibleOnScreenNotifier2D" parent="Goal" unique_id=1191425599]
+unique_name_in_owner = true
+
+[node name="event_point" type="AnimatedSprite2D" parent="Goal" unique_id=1834023149]
+unique_name_in_owner = true
+position = Vector2(0, -25)
+sprite_frames = SubResource("SpriteFrames_x3qhv")
+autoplay = "default"
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=1244217929 node_paths=PackedStringArray("target")]
+script = ExtResource("4_2tjth")
+alias = "waypoint"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"

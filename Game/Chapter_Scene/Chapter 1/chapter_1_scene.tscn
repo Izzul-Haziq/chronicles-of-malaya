@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bva2g8sqcpq2i" path="res://Game/Chapter_Scene/Chapter 1/chapter_1_map.tscn" id="2_sk3iy"]
 [ext_resource type="PackedScene" uid="uid://c5bixq1p7fkqk" path="res://Game/Player/player.tscn" id="3_sk3iy"]
 [ext_resource type="Texture2D" uid="uid://cgnttb4otqswx" path="res://Game/Chapter_Scene/pergilaa.png" id="4_csvd8"]
+[ext_resource type="PackedScene" uid="uid://ffi6nhjrdqjy" path="res://Game/Player/Waypoint/waypoint.tscn" id="5_16c4t"]
 [ext_resource type="PackedScene" uid="uid://br6oymylmttio" path="res://Component/Camera/camera.tscn" id="5_j6roc"]
 [ext_resource type="Texture2D" uid="uid://do0tdai8rps04" path="res://Game/Chapter_Scene/src/1nilam.png" id="6_r1s7b"]
 [ext_resource type="Resource" uid="uid://w57kbebmoac3" path="res://Game/Dialogue/Chapter 1 Dialogue/in forest 1.dialogue" id="8_g3qfd"]
@@ -48,6 +49,9 @@ position = Vector2(154, 2822)
 [node name="Player" parent="." unique_id=1423001084 instance=ExtResource("3_sk3iy")]
 y_sort_enabled = true
 position = Vector2(-2318, -1097)
+
+[node name="Waypoint" parent="Player" unique_id=1824901685 instance=ExtResource("5_16c4t")]
+position = Vector2(0, -25)
 
 [node name="NPC" parent="." unique_id=540155282 instance=ExtResource("9_f77u8")]
 position = Vector2(-577, -1780)
