@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b1cj3q3oht3sg" path="res://Game/Chapter_Scene/src/1hassan.png" id="11_shbdh"]
 [ext_resource type="Resource" uid="uid://bgp5jqxdfl5ib" path="res://Game/Chapter Mission/Chapter 1/investigate_well.tres" id="12_r1s7b"]
 [ext_resource type="Texture2D" uid="uid://crgq4mc4qqoxy" path="res://Game/Chapter_Scene/src/1sultan.png" id="13_qufys"]
+[ext_resource type="Resource" uid="uid://8pbmj63284yn" path="res://Game/Dialogue/Chapter 1 Dialogue/melaka 1.dialogue" id="15_0rfvx"]
 [ext_resource type="PackedScene" uid="uid://cumc5iy2pns5o" path="res://Game/Game UI/game_ui.tscn" id="15_uicig"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
@@ -32,6 +33,9 @@ sources/0 = SubResource("TileSetAtlasSource_j6roc")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
 size = Vector2(722, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pe0rn"]
+size = Vector2(33, 30)
 
 [node name="Chapter 1 Scene" type="Node2D" unique_id=1651592403]
 y_sort_enabled = true
@@ -113,9 +117,26 @@ position = Vector2(-387, 1954)
 
 [node name="Map2" type="Node2D" parent="." unique_id=1429701116]
 
-[node name="NPC" parent="Map2" unique_id=1224650172 instance=ExtResource("9_f77u8")]
+[node name="NPC_PakDaud" parent="Map2" unique_id=1224650172 instance=ExtResource("9_f77u8")]
 position = Vector2(207, 2151)
+npc_name = "Pak Daud"
 NPC_sprite = ExtResource("11_shbdh")
+
+[node name="DialogueStateContext" type="Node" parent="Map2/NPC_PakDaud" unique_id=832770155 node_paths=PackedStringArray("target")]
+script = ExtResource("9_shbdh")
+alias = "Pak_Daud"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="InteractableArea" parent="Map2/NPC_PakDaud" unique_id=1293856144 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
+interact_once = true
+npc = NodePath("..")
+dialogue_resource = ExtResource("15_0rfvx")
+dialogue_cue = "pak_daud"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map2/NPC_PakDaud/InteractableArea" unique_id=66602116]
+position = Vector2(-44.5, -6)
+shape = SubResource("RectangleShape2D_pe0rn")
 
 [node name="NPC2" parent="Map2" unique_id=793567394 instance=ExtResource("9_f77u8")]
 position = Vector2(168, 2979)

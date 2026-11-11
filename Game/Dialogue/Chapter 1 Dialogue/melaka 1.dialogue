@@ -1,0 +1,28 @@
+~ pak_daud
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+Pak Daud: Kamu bukan orang sini, kan? Pakaian kamu pun nampak berbeza daripada pakaian orang di sini.
+Aiman: Ya , saya bukan berasal dari sini. Saya berasal dari kampung sebelah. Saya Aiman.
+Pak Daud: Oh, Aiman. Namaku Daud, Orang kampung biasanya panggilku Pak Daud.
+Pak Daud: Selamat datang ke kampung kami. Apa tujuan kamu datang ke sini?
+Aiman: Saya sebenarnya ingin mengetahui kehidupan masyarakat di negeri Melaka.
+Pak Daud: Apa yang kamu ingin tahu tentang kehidupan masyarakat di negeri Melaka?
+Aiman: Saya ingin tahu tentang kehidupan rakyat Melaka dan bagaimana mereka menjalani kehidupan seharian.
+Pak Daud: Kehidupan rakyat di sini bermacam-macam. Ada yang berniaga, bertani dan menjadi tukang.
+Pak Daud: Ada juga yang berkhidmat kepada Sultan serta membantu dalam urusan pentadbiran negeri.
+Aiman: Oh, begitu. Jadi, setiap rakyat mempunyai peranan masing-masing dalam membangunkan negeri Melaka?
+Pak Daud: Betul! Setiap orang ada tanggungjawab masing-masing. 
+Pak Daud: Selain itu, rakyat juga perlu taat setia kepada Sultan dan mematuhi undang-undang yang ditetapkan.
+Aiman: Bagaimana pula dengan tanggungjawab Sultan terhadap rakyat?
+Pak Daud: Sultan pula bertanggungjawab menjaga kebajikan dan keselamatan rakyat. 
+Pak Daud: Hubungan yang baik antara Sultan dengan rakyat penting supaya negeri sentiasa aman dan makmur.
+Aiman: Jadi, rakyat bukan sahaja memainkan peranan dalam kehidupan seharian, malah turut bertanggungjawab menjaga keharmonian negeri.
+Pak Daud: Tepat sekali. Jika kamu ingin mengetahui lebih lanjut tentang negeri ini, berjalanlah ke kawasan pelabuhan. Kamu pasti akan mempelajari sesuatu yang menarik.
+Aiman: Baiklah, Pak Daud. Terima kasih kerana sudi berkongsi cerita dengan saya. Saya akan ke pelabuhan untuk melihat sendiri keadaan di sana.
+Pak Daud: Sama-sama, Aiman. Berhati-hati sepanjang perjalanan. Semoga kamu mendapat banyak pengalaman dan pengetahuan baharu.
+Aiman: Baiklah, Pak Daud. Saya pergi dahulu.
+$> MissionManager.report_progress("hassan_talk")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+=> END
