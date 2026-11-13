@@ -25,6 +25,16 @@
 [ext_resource type="Texture2D" uid="uid://k2b4od5ysf6l" path="res://Game/Chapter_Scene/src/dalma istana.png" id="23_lkbym"]
 [ext_resource type="Texture2D" uid="uid://c604vf3gagubp" path="res://Game/Chapter_Scene/src/Group 627.png" id="24_cr2q7"]
 [ext_resource type="Texture2D" uid="uid://4gxs8tgs68i8" path="res://Game/Chapter_Scene/src/dato onn jaafar.png" id="25_45ll7"]
+[ext_resource type="Texture2D" uid="uid://cn7mtrrj1mejs" path="res://Game/Chapter_Scene/src/manusia-1.png" id="26_ukgim"]
+[ext_resource type="Texture2D" uid="uid://dr3bq2hasrep8" path="res://Game/Chapter_Scene/src/manusia-2.png" id="27_y6adk"]
+[ext_resource type="Texture2D" uid="uid://drwvuhbotmq2y" path="res://Game/Chapter_Scene/src/manusia-3.png" id="28_2w6fc"]
+[ext_resource type="Texture2D" uid="uid://bf1phoqsvc302" path="res://Game/Chapter_Scene/src/manusia-4.png" id="29_65004"]
+[ext_resource type="Texture2D" uid="uid://d2dcebjpyttmi" path="res://Game/Chapter_Scene/src/manusia-5.png" id="30_02rnv"]
+[ext_resource type="Texture2D" uid="uid://cskwhhmwgnmdv" path="res://Game/Chapter_Scene/src/manusia-6.png" id="31_0fhec"]
+[ext_resource type="Texture2D" uid="uid://cb36ydidjappq" path="res://Game/Chapter_Scene/src/manusia.png" id="32_jj0hi"]
+[ext_resource type="Texture2D" uid="uid://kfnxqnqpbcd0" path="res://Game/Chapter_Scene/src/Group 628.png" id="33_1leap"]
+[ext_resource type="Texture2D" uid="uid://ct8imh4a4y88m" path="res://Game/Chapter_Scene/src/1bendahara.png" id="34_pary1"]
+[ext_resource type="Texture2D" uid="uid://b6ni1jiwsmfbj" path="res://Game/Chapter_Scene/src/1temenggung.png" id="35_o7w6q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rrihp"]
 texture = ExtResource("1_6xnsf")
@@ -2871,17 +2881,700 @@ scale = Vector2(2.2219148, 2.0134451)
 texture = ExtResource("24_cr2q7")
 flip_h = true
 
-[node name="Group628" type="Sprite2D" parent="." unique_id=18672958]
-position = Vector2(-499, 54.000004)
-scale = Vector2(2.2492616, 1.9647471)
+[node name="Group628" type="Sprite2D" parent="Group629" unique_id=18672958]
+position = Vector2(-173.72404, 73.0092)
+scale = Vector2(1.0123079, 0.9758136)
 texture = ExtResource("24_cr2q7")
 
-[node name="Group627" type="Sprite2D" parent="." unique_id=1249762149]
-position = Vector2(-71, 187)
-scale = Vector2(2.1923077, 1.7580645)
+[node name="Group627" type="Sprite2D" parent="Group629" unique_id=1249762149]
+position = Vector2(17.552431, 134.59518)
+scale = Vector2(0.9866751, 0.8731624)
 texture = ExtResource("24_cr2q7")
 
-[node name="DatoOnnJaafar" type="Sprite2D" parent="." unique_id=1480648978]
-position = Vector2(384, 250.99997)
-scale = Vector2(2.0937512, 1.7258065)
+[node name="Group639" type="Sprite2D" parent="Group629" unique_id=1882523637]
+position = Vector2(-149.42068, -332.26633)
+scale = Vector2(0.9866751, 0.8731624)
+texture = ExtResource("24_cr2q7")
+
+[node name="DatoOnnJaafar" type="Sprite2D" parent="Group629" unique_id=1480648978]
+position = Vector2(222.33078, 166.38148)
+scale = Vector2(0.9423185, 0.8571411)
 texture = ExtResource("25_45ll7")
+
+[node name="DatoOnnJaafar3" type="Sprite2D" parent="Group629" unique_id=347064621]
+position = Vector2(93.16291, -320.84317)
+scale = Vector2(0.9423185, 0.8571411)
+texture = ExtResource("25_45ll7")
+
+[node name="DatoOnnJaafar2" type="Sprite2D" parent="Group629" unique_id=798684675]
+position = Vector2(417.2078, 110.25879)
+scale = Vector2(0.9423185, 0.8571411)
+texture = ExtResource("25_45ll7")
+
+[node name="Manusia1" type="Sprite2D" parent="Group629" unique_id=642290977]
+position = Vector2(2098.1904, -136.08516)
+scale = Vector2(0.9001246, 0.9271009)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia21" type="Sprite2D" parent="Group629" unique_id=1619483613]
+position = Vector2(2221.5076, -447.4917)
+scale = Vector2(0.9001246, 0.9271009)
+texture = ExtResource("26_ukgim")
+flip_h = true
+
+[node name="Manusia13" type="Sprite2D" parent="Group629" unique_id=1046556075]
+position = Vector2(2193.6038, -131.36688)
+scale = Vector2(0.9563832, 0.8774346)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia14" type="Sprite2D" parent="Group629" unique_id=1382284194]
+position = Vector2(2199.4543, -266.2104)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia15" type="Sprite2D" parent="Group629" unique_id=2098209084]
+position = Vector2(2023.4801, -263.23044)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+flip_h = true
+
+[node name="Manusia19" type="Sprite2D" parent="Group629" unique_id=1763365929]
+position = Vector2(1961.3717, -284.58685)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia2" type="Sprite2D" parent="Group629" unique_id=1795030340]
+position = Vector2(2153.9983, -27.31636)
+scale = Vector2(0.84566706, 0.8731304)
+texture = ExtResource("27_y6adk")
+flip_h = true
+
+[node name="Manusia3" type="Sprite2D" parent="Group629" unique_id=1492972940]
+position = Vector2(2199.0044, -296.01007)
+scale = Vector2(0.9001246, 0.9692904)
+texture = ExtResource("28_2w6fc")
+
+[node name="Manusia4" type="Sprite2D" parent="Group629" unique_id=1901930662]
+position = Vector2(2000.9772, -104.7955)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia9" type="Sprite2D" parent="Group629" unique_id=1914936218]
+position = Vector2(2007.2778, -272.667)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia10" type="Sprite2D" parent="Group629" unique_id=175603623]
+position = Vector2(2209.356, -137.57516)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia11" type="Sprite2D" parent="Group629" unique_id=1224393319]
+position = Vector2(2222.8577, -96.84892)
+scale = Vector2(1.153289, 1.1735623)
+texture = ExtResource("29_65004")
+
+[node name="Manusia12" type="Sprite2D" parent="Group629" unique_id=1430359063]
+position = Vector2(2182.4646, -295.01678)
+scale = Vector2(1.2798631, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia5" type="Sprite2D" parent="Group629" unique_id=643184534]
+position = Vector2(1994.2261, -255.78052)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia18" type="Sprite2D" parent="Group629" unique_id=1334632089]
+position = Vector2(1961.3715, -134.09851)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia8" type="Sprite2D" parent="Group629" unique_id=610749834]
+position = Vector2(2173.801, -255.28387)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia6" type="Sprite2D" parent="Group629" unique_id=1257269727]
+position = Vector2(2210.256, -105.292175)
+scale = Vector2(1.2235882, 1.059544)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia" type="Sprite2D" parent="Group629" unique_id=404041902]
+position = Vector2(2011.3284, -243.86066)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia7" type="Sprite2D" parent="Group629" unique_id=1271082595]
+position = Vector2(2007.2778, -121.18535)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia20" type="Sprite2D" parent="Group629" unique_id=1348209377]
+position = Vector2(2252.1118, -141.05179)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia16" type="Sprite2D" parent="Group629" unique_id=188580347]
+position = Vector2(2182.8022, -246.53015)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia17" type="Sprite2D" parent="Group629" unique_id=40281307]
+position = Vector2(2189.1028, -262.92)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+
+[node name="Group630" type="Sprite2D" parent="Group629" unique_id=9156317]
+position = Vector2(2236.8096, -302.96332)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group631" type="Sprite2D" parent="Group629" unique_id=811340168]
+position = Vector2(2039.6826, -280.61356)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group632" type="Sprite2D" parent="Group629" unique_id=51629558]
+position = Vector2(2006.828, -89.39902)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group633" type="Sprite2D" parent="Group629" unique_id=1594082700]
+position = Vector2(2195.404, -116.40497)
+scale = Vector2(0.91743463, 0.98130655)
+texture = ExtResource("33_1leap")
+flip_h = true
+
+[node name="Manusia22" type="Sprite2D" parent="Group629" unique_id=355625821]
+position = Vector2(1526.4988, -157.93825)
+scale = Vector2(0.9001246, 0.9271009)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia23" type="Sprite2D" parent="Group629" unique_id=59258843]
+position = Vector2(1572.4052, -477.29138)
+scale = Vector2(0.9001246, 0.9271009)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia24" type="Sprite2D" parent="Group629" unique_id=1446091413]
+position = Vector2(1618.4241, -126.40027)
+scale = Vector2(0.9563832, 0.8774346)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia25" type="Sprite2D" parent="Group629" unique_id=1708654879]
+position = Vector2(1643.515, -283.96603)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia26" type="Sprite2D" parent="Group629" unique_id=2139260102]
+position = Vector2(1451.7885, -285.08353)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+flip_h = true
+
+[node name="Manusia27" type="Sprite2D" parent="Group629" unique_id=2050706825]
+position = Vector2(1359.5259, -298.12088)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia28" type="Sprite2D" parent="Group629" unique_id=916063952]
+position = Vector2(1582.3065, -49.169456)
+scale = Vector2(0.84566706, 0.8731304)
+texture = ExtResource("27_y6adk")
+
+[node name="Manusia29" type="Sprite2D" parent="Group629" unique_id=2122505868]
+position = Vector2(1643.065, -313.7657)
+scale = Vector2(0.9001246, 0.9692904)
+texture = ExtResource("28_2w6fc")
+
+[node name="Manusia30" type="Sprite2D" parent="Group629" unique_id=337907761]
+position = Vector2(1405.9946, -123.358185)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia70" type="Sprite2D" parent="Group629" unique_id=806624661]
+position = Vector2(1211.1178, 247.33728)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia31" type="Sprite2D" parent="Group629" unique_id=1689752572]
+position = Vector2(1435.5862, -294.52008)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia32" type="Sprite2D" parent="Group629" unique_id=1434285381]
+position = Vector2(1653.5289, -128.13858)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia33" type="Sprite2D" parent="Group629" unique_id=530407900]
+position = Vector2(1642.7275, -123.668625)
+scale = Vector2(1.153289, 1.1735623)
+texture = ExtResource("29_65004")
+
+[node name="Manusia34" type="Sprite2D" parent="Group629" unique_id=904001748]
+position = Vector2(1626.5251, -312.7724)
+scale = Vector2(1.2798631, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia35" type="Sprite2D" parent="Group629" unique_id=126615914]
+position = Vector2(1422.5344, -277.6336)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia36" type="Sprite2D" parent="Group629" unique_id=1049322334]
+position = Vector2(1359.5256, -147.63254)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia37" type="Sprite2D" parent="Group629" unique_id=1736086717]
+position = Vector2(1617.8615, -273.03952)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia38" type="Sprite2D" parent="Group629" unique_id=1794690217]
+position = Vector2(1635.0765, -100.32556)
+scale = Vector2(1.2235882, 1.059544)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia39" type="Sprite2D" parent="Group629" unique_id=1847116986]
+position = Vector2(1439.6367, -265.71378)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia40" type="Sprite2D" parent="Group629" unique_id=1848832582]
+position = Vector2(1412.2953, -139.74803)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia41" type="Sprite2D" parent="Group629" unique_id=2084742253]
+position = Vector2(1689.984, -130.62189)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia42" type="Sprite2D" parent="Group629" unique_id=142302224]
+position = Vector2(1626.8627, -264.2858)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia43" type="Sprite2D" parent="Group629" unique_id=817733611]
+position = Vector2(1633.1633, -280.67566)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia44" type="Sprite2D" parent="Group629" unique_id=944901412]
+position = Vector2(1444.5875, -427.5011)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+flip_h = true
+
+[node name="Manusia45" type="Sprite2D" parent="Group629" unique_id=2106453518]
+position = Vector2(1444.1375, -457.30078)
+scale = Vector2(0.9001246, 0.9692904)
+texture = ExtResource("28_2w6fc")
+flip_h = true
+
+[node name="Manusia46" type="Sprite2D" parent="Group629" unique_id=2130712396]
+position = Vector2(1427.5977, -456.30746)
+scale = Vector2(1.2798631, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia47" type="Sprite2D" parent="Group629" unique_id=367973958]
+position = Vector2(1418.934, -416.57455)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia48" type="Sprite2D" parent="Group629" unique_id=1035951694]
+position = Vector2(1427.9352, -407.82086)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia49" type="Sprite2D" parent="Group629" unique_id=1706307356]
+position = Vector2(1434.2358, -424.21072)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Group634" type="Sprite2D" parent="Group629" unique_id=102369733]
+position = Vector2(1688.6338, -305.9433)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group635" type="Sprite2D" parent="Group629" unique_id=321330263]
+position = Vector2(1467.991, -302.46664)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+flip_h = true
+
+[node name="Manusia50" type="Sprite2D" parent="Group629" unique_id=939502469]
+position = Vector2(1651.166, -460.28076)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia51" type="Sprite2D" parent="Group629" unique_id=2090165969]
+position = Vector2(1634.9639, -469.71732)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia52" type="Sprite2D" parent="Group629" unique_id=1727171975]
+position = Vector2(1621.912, -452.83084)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia53" type="Sprite2D" parent="Group629" unique_id=1927410697]
+position = Vector2(1639.0144, -440.91098)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia54" type="Sprite2D" parent="Group629" unique_id=576055974]
+position = Vector2(2132.3953, -477.78802)
+scale = Vector2(0.9001246, 0.9271009)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia55" type="Sprite2D" parent="Group629" unique_id=48718863]
+position = Vector2(2020.2172, -432.4677)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+flip_h = true
+
+[node name="Manusia56" type="Sprite2D" parent="Group629" unique_id=1119253328]
+position = Vector2(2019.7671, -462.2674)
+scale = Vector2(0.9001246, 0.9692904)
+texture = ExtResource("28_2w6fc")
+flip_h = true
+
+[node name="Manusia57" type="Sprite2D" parent="Group629" unique_id=1388933263]
+position = Vector2(2003.2273, -461.27408)
+scale = Vector2(1.2798631, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia58" type="Sprite2D" parent="Group629" unique_id=1039513356]
+position = Vector2(2018.5294, -405.7722)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia59" type="Sprite2D" parent="Group629" unique_id=740255272]
+position = Vector2(2003.5648, -412.78748)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia60" type="Sprite2D" parent="Group629" unique_id=656381054]
+position = Vector2(2009.8655, -429.17734)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia61" type="Sprite2D" parent="Group629" unique_id=695506984]
+position = Vector2(2181.4521, -446.99503)
+scale = Vector2(0.8298056, 1.0512657)
+texture = ExtResource("26_ukgim")
+
+[node name="Manusia62" type="Sprite2D" parent="Group629" unique_id=973779735]
+position = Vector2(2166.0374, -438.92432)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia63" type="Sprite2D" parent="Group629" unique_id=1559888377]
+position = Vector2(2152.9856, -422.03784)
+scale = Vector2(0.99857444, 0.9492647)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia64" type="Sprite2D" parent="Group629" unique_id=38840514]
+position = Vector2(2170.088, -410.118)
+scale = Vector2(1.0126247, 1.0133488)
+texture = ExtResource("32_jj0hi")
+
+[node name="Group638" type="Sprite2D" parent="Group629" unique_id=1669412833]
+position = Vector2(1689.5339, -479.77472)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group636" type="Sprite2D" parent="Group629" unique_id=609792811]
+position = Vector2(1411.8455, -107.961685)
+scale = Vector2(0.91743463, 0.77703446)
+texture = ExtResource("33_1leap")
+
+[node name="Group637" type="Sprite2D" parent="Group629" unique_id=518618019]
+position = Vector2(1620.2245, -111.438354)
+scale = Vector2(0.91743463, 0.98130655)
+texture = ExtResource("33_1leap")
+
+[node name="Manusia65" type="Sprite2D" parent="Group629" unique_id=1003369671]
+position = Vector2(-85.06178, 64.56596)
+scale = Vector2(0.8860597, 0.9572743)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia66" type="Sprite2D" parent="Group629" unique_id=1508411895]
+position = Vector2(-192.62666, 79.962456)
+scale = Vector2(0.8860597, 0.9572743)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia67" type="Sprite2D" parent="Group629" unique_id=465868682]
+position = Vector2(-162.02243, -92.87564)
+scale = Vector2(0.8860597, 0.9572743)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia68" type="Sprite2D" parent="Group629" unique_id=500051351]
+position = Vector2(98.11358, -169.85812)
+scale = Vector2(0.8860597, 0.9572743)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia69" type="Sprite2D" parent="Group629" unique_id=1098572148]
+position = Vector2(176.87448, -277.6336)
+scale = Vector2(0.8860597, 0.9572743)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="1Bendahara" type="Sprite2D" parent="Group629" unique_id=2102536939]
+position = Vector2(13.501869, -272.667)
+scale = Vector2(0.30187106, 0.31880283)
+texture = ExtResource("34_pary1")
+
+[node name="Manusia71" type="Sprite2D" parent="Group629" unique_id=1974901609]
+position = Vector2(1225.0696, 253.79387)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia72" type="Sprite2D" parent="Group629" unique_id=996451168]
+position = Vector2(1226.4198, 286.5735)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia73" type="Sprite2D" parent="Group629" unique_id=43007709]
+position = Vector2(1251.6234, 250.81392)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia74" type="Sprite2D" parent="Group629" unique_id=1441587701]
+position = Vector2(1278.177, 255.28386)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+
+[node name="Group640" type="Sprite2D" parent="Group629" unique_id=95584498]
+position = Vector2(1301.1302, 250.31725)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+
+[node name="Group641" type="Sprite2D" parent="Group629" unique_id=1100770565]
+position = Vector2(1206.167, 266.2104)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+
+[node name="Manusia75" type="Sprite2D" parent="Group629" unique_id=251242162]
+position = Vector2(1371.4524, 252.42805)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia76" type="Sprite2D" parent="Group629" unique_id=513384573]
+position = Vector2(1385.4043, 258.88464)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia77" type="Sprite2D" parent="Group629" unique_id=395786994]
+position = Vector2(1386.7545, 291.6643)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia78" type="Sprite2D" parent="Group629" unique_id=1761067424]
+position = Vector2(1411.958, 255.9047)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia79" type="Sprite2D" parent="Group629" unique_id=376187371]
+position = Vector2(1438.5117, 260.37463)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+
+[node name="Group642" type="Sprite2D" parent="Group629" unique_id=953792112]
+position = Vector2(1461.465, 255.40802)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+
+[node name="Group643" type="Sprite2D" parent="Group629" unique_id=2132180372]
+position = Vector2(1366.5017, 271.30118)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+
+[node name="Manusia80" type="Sprite2D" parent="Group629" unique_id=420508561]
+position = Vector2(1039.7566, 412.35297)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia81" type="Sprite2D" parent="Group629" unique_id=1157305055]
+position = Vector2(1053.7084, 418.80954)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia82" type="Sprite2D" parent="Group629" unique_id=1523869237]
+position = Vector2(1055.0586, 451.58917)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia83" type="Sprite2D" parent="Group629" unique_id=1560592610]
+position = Vector2(1080.2621, 415.8296)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia84" type="Sprite2D" parent="Group629" unique_id=116952035]
+position = Vector2(1106.8158, 420.29953)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+
+[node name="Group644" type="Sprite2D" parent="Group629" unique_id=1449915592]
+position = Vector2(1129.769, 415.33292)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+
+[node name="Group645" type="Sprite2D" parent="Group629" unique_id=1665905931]
+position = Vector2(1034.8058, 431.22607)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+
+[node name="Manusia85" type="Sprite2D" parent="Group629" unique_id=1219194857]
+position = Vector2(948.39386, 259.38132)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+
+[node name="Manusia86" type="Sprite2D" parent="Group629" unique_id=397698540]
+position = Vector2(962.3457, 265.8379)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+
+[node name="Manusia87" type="Sprite2D" parent="Group629" unique_id=1234048984]
+position = Vector2(963.6959, 298.61755)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+
+[node name="Manusia88" type="Sprite2D" parent="Group629" unique_id=40729666]
+position = Vector2(988.8995, 262.85794)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+
+[node name="Manusia89" type="Sprite2D" parent="Group629" unique_id=28212871]
+position = Vector2(1015.4532, 267.32788)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+
+[node name="Group646" type="Sprite2D" parent="Group629" unique_id=1637114973]
+position = Vector2(1038.4064, 262.36127)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+
+[node name="Group647" type="Sprite2D" parent="Group629" unique_id=1786555208]
+position = Vector2(943.4431, 278.25446)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+
+[node name="Manusia90" type="Sprite2D" parent="Group629" unique_id=2014292777]
+position = Vector2(914.6392, 491.81876)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia91" type="Sprite2D" parent="Group629" unique_id=320936093]
+position = Vector2(928.591, 498.27533)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia92" type="Sprite2D" parent="Group629" unique_id=655442936]
+position = Vector2(929.9412, 531.05493)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+flip_h = true
+
+[node name="Manusia93" type="Sprite2D" parent="Group629" unique_id=222050243]
+position = Vector2(955.14484, 495.29538)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia94" type="Sprite2D" parent="Group629" unique_id=1436576994]
+position = Vector2(981.6985, 499.76532)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+flip_h = true
+
+[node name="Group648" type="Sprite2D" parent="Group629" unique_id=1024210611]
+position = Vector2(1004.6517, 494.7987)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+flip_h = true
+
+[node name="Group649" type="Sprite2D" parent="Group629" unique_id=770374303]
+position = Vector2(909.6884, 510.69186)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+flip_h = true
+
+[node name="Manusia95" type="Sprite2D" parent="Group629" unique_id=723111840]
+position = Vector2(1374.1528, 420.7962)
+scale = Vector2(0.9563824, 0.9372477)
+texture = ExtResource("29_65004")
+flip_h = true
+
+[node name="Manusia96" type="Sprite2D" parent="Group629" unique_id=1607711309]
+position = Vector2(1388.1046, 427.25278)
+scale = Vector2(0.8719957, 0.8891837)
+texture = ExtResource("32_jj0hi")
+flip_h = true
+
+[node name="Manusia97" type="Sprite2D" parent="Group629" unique_id=1523151616]
+position = Vector2(1389.4548, 460.03244)
+scale = Vector2(0.9563824, 1.0760993)
+texture = ExtResource("31_0fhec")
+flip_h = true
+
+[node name="Manusia98" type="Sprite2D" parent="Group629" unique_id=426353809]
+position = Vector2(1414.6584, 424.27283)
+scale = Vector2(1.1673411, 1.0173544)
+texture = ExtResource("30_02rnv")
+flip_h = true
+
+[node name="Manusia99" type="Sprite2D" parent="Group629" unique_id=506466571]
+position = Vector2(1441.2122, 428.74277)
+scale = Vector2(0.92825353, 1.0173544)
+texture = ExtResource("27_y6adk")
+flip_h = true
+
+[node name="Group650" type="Sprite2D" parent="Group629" unique_id=141834956]
+position = Vector2(1464.1653, 423.77615)
+scale = Vector2(0.91743463, 0.9052051)
+texture = ExtResource("24_cr2q7")
+flip_h = true
+
+[node name="Group651" type="Sprite2D" parent="Group629" unique_id=802002494]
+position = Vector2(1369.202, 439.6693)
+scale = Vector2(0.84819436, 0.8371149)
+texture = ExtResource("33_1leap")
+flip_h = true
+
+[node name="1Temenggung" type="Sprite2D" parent="Group629" unique_id=985870918]
+position = Vector2(2472.1921, -876.60706)
+scale = Vector2(0.3388705, 0.3131125)
+texture = ExtResource("35_o7w6q")
+flip_h = true
+
+[node name="1Temenggung2" type="Sprite2D" parent="Group629" unique_id=1953656711]
+position = Vector2(2404.6829, -876.60706)
+scale = Vector2(0.3388705, 0.3131125)
+texture = ExtResource("35_o7w6q")
