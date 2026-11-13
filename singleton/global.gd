@@ -69,6 +69,14 @@ func _ready() -> void:
 	player_instantiate.connect(set_player)
 	player_exiting.connect(delete_player)
 
+
+func open_cct(url: String) -> void:
+	if Engine.has_singleton("CustomTabs"):
+		Engine.get_singleton("CustomTabs").openUrl(url)
+	else:
+		OS.shell_open(url)  # editor / desktop fallback
+
+
 func _measure_teacher() -> void:
 	print("=== PERF SNAPSHOT (TEACHER) ===")
 	if FirebaseManager.uid == "":

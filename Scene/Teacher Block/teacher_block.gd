@@ -19,4 +19,5 @@ func _ready() -> void:
 
 
 func _open_dashboard() -> void:
-	OS.shell_open(TEACHER_URL)
+	#OS.shell_open(TEACHER_URL)
+	Global.open_cct(TEACHER_URL)

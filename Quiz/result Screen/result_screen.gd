@@ -162,4 +162,5 @@ func button_connect():
 
 
 func Review_Result():
-	OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
+	Global.open_cct("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
+	#OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
