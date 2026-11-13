@@ -21,7 +21,8 @@ const DASHBOARD_URL := "https://chronicles-of-malaya.web.app/#/login"
 func _ready() -> void:
 	retry_button.pressed.connect(_retry)
 	logout_button.pressed.connect(FirebaseManager.logout_account)
-	open_button.pressed.connect(OS.shell_open.bind(DASHBOARD_URL))
+	#open_button.pressed.connect(OS.shell_open.bind(DASHBOARD_URL))
+	open_button.pressed.connect(Global.open_cct.bind(DASHBOARD_URL))
 	status_label.hide()
 
 	if FirebaseManager.ProfileKnown:

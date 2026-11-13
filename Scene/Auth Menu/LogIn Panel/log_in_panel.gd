@@ -50,4 +50,5 @@ func _on_log_in_button_pressed():
 @onready var label_info: RichTextLabel = %LabelInfo
 func _on_meta_clicked(meta: Variant) -> void:
 	# Opens the URL passed from the BBCode in the OS browser
-	OS.shell_open(str(meta))
+	#OS.shell_open(str(meta))
+	Global.open_cct(str(meta))
