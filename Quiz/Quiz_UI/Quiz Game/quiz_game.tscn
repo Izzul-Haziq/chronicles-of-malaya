@@ -1,11 +1,44 @@
 [gd_scene format=3 uid="uid://bi357ay4m8ue"]
 
 [ext_resource type="Script" uid="uid://dic8e1o0p56ra" path="res://Quiz/Quiz_UI/Quiz Game/quiz_game.gd" id="1_g3iyl"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_ncn0f"]
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_0kulg"]
 [ext_resource type="PackedScene" uid="uid://bvwbprlwbtfmu" path="res://Quiz/Quiz_UI/Card_Track/card_track.tscn" id="2_3heqh"]
 [ext_resource type="Texture2D" uid="uid://bkn5iyj20qvun" path="res://src/Local/UI/menu button.png" id="4_cbu3p"]
+[ext_resource type="Texture2D" uid="uid://bhy1vp231tdwk" path="res://Quiz/Quiz_UI/Quiz Game/UI/left_button.png" id="4_jcohf"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="5_ag44r"]
+[ext_resource type="Texture2D" uid="uid://bbl48g2tm6tt5" path="res://Quiz/Quiz_UI/Quiz Game/UI/left_button_clicked.png" id="5_ncn0f"]
+[ext_resource type="Texture2D" uid="uid://c3ffguua7mau3" path="res://Quiz/Quiz_UI/Quiz Game/UI/right_button.png" id="6_o6f4q"]
 [ext_resource type="PackedScene" uid="uid://e81q5rp7bqbx" path="res://Quiz/Quiz Pause/quiz_pause.tscn" id="6_qalho"]
+[ext_resource type="Texture2D" uid="uid://cel4ocaonnkhm" path="res://Quiz/Quiz_UI/Quiz Game/UI/right_button_clicked.png" id="7_ui214"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jh43g"]
+texture = ExtResource("4_jcohf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ohuns"]
+texture = ExtResource("5_ncn0f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qqnxk"]
+texture = ExtResource("4_jcohf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fihdm"]
+texture = ExtResource("5_ncn0f")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_284v2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8dlp"]
+texture = ExtResource("6_o6f4q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8gn4o"]
+texture = ExtResource("7_ui214")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eq4ue"]
+texture = ExtResource("6_o6f4q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfeu6"]
+texture = ExtResource("7_ui214")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ifwtj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_flgqo"]
 texture = ExtResource("4_cbu3p")
@@ -32,6 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ncn0f")
 script = ExtResource("1_g3iyl")
 
 [node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("2_0kulg")]
@@ -39,35 +73,49 @@ layout_mode = 1
 
 [node name="Card_Track" parent="." unique_id=1267061194 node_paths=PackedStringArray("left_button", "right_button") instance=ExtResource("2_3heqh")]
 layout_mode = 1
+mouse_filter = 1
 left_button = NodePath("../Left")
 right_button = NodePath("../Right")
 
 [node name="Left" type="Button" parent="." unique_id=1140708059]
+custom_minimum_size = Vector2(49, 360)
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = -1
+anchor_left = 0.003125
+anchor_right = 0.0953125
 anchor_bottom = 1.0
-offset_right = 39.0
+offset_right = -10.0
 grow_vertical = 2
-text = "Left"
+theme_override_styles/normal = SubResource("StyleBoxTexture_jh43g")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ohuns")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qqnxk")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fihdm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_284v2")
+metadata/_edit_use_anchors_ = true
 
 [node name="Right" type="Button" parent="." unique_id=331467846]
+custom_minimum_size = Vector2(49, 360)
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
+anchors_preset = -1
+anchor_left = 0.9203125
+anchor_right = 0.996875
 anchor_bottom = 1.0
-offset_left = -49.0
 grow_horizontal = 0
 grow_vertical = 2
-text = "Right"
+theme_override_styles/normal = SubResource("StyleBoxTexture_n8dlp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8gn4o")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eq4ue")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nfeu6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ifwtj")
+metadata/_edit_use_anchors_ = true
 
 [node name="SubmitButton" type="Button" parent="." unique_id=839352863]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.265625
+anchor_left = 0.2734375
 anchor_top = 0.925
-anchor_right = 0.734375
+anchor_right = 0.7265625
 anchor_bottom = 0.9916667
 grow_horizontal = 2
 grow_vertical = 0

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bk2b5dcjwvcd4"]
 
 [ext_resource type="Script" uid="uid://cdm7jbbxfavm2" path="res://Quiz/Quiz_UI/Question_Card/question_card.gd" id="1_0sco3"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_dnwoa"]
 
 [node name="Question Card" type="PanelContainer" unique_id=1348991322]
 custom_minimum_size = Vector2(500, 300)
@@ -15,6 +16,7 @@ offset_right = 250.0
 offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_dnwoa")
 script = ExtResource("1_0sco3")
 question_type = "single"
 
