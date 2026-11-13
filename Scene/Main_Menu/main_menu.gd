@@ -30,7 +30,8 @@ func _on_logout_button_pressed() -> void:
 func _ready() -> void:
 	FirebaseManager.Data_Updated.connect(update_user)
 	update_user()
-	profile.pressed.connect(OS.shell_open.bind("https://chronicles-of-malaya.web.app/#/student"))
+	#profile.pressed.connect(OS.shell_open.bind("https://chronicles-of-malaya.web.app/#/student"))
+	profile.pressed.connect(Global.open_cct.bind("https://chronicles-of-malaya.web.app/#/student"))
 	test.connect("pressed", go_to_test)
 	
 	var game_version: String = ProjectSettings.get_setting("application/config/version", "1.0.0")
