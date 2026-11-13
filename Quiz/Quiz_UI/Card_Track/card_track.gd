@@ -64,7 +64,6 @@ func go_to_index(new_index: int) -> void:
 	update_page_number()
 	
 	var count := track.get_child_count() - 1
-	printt(index, count)
 	if index == count:
 		final_card.emit()
 
