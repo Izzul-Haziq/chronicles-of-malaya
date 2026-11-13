@@ -5,7 +5,7 @@
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_hqf77"]
 [ext_resource type="Texture2D" uid="uid://bo7p6dghg6cqn" path="res://src/Local/Art/FYP_GAME_BACKGROUND.png" id="2_r4oqi"]
 [ext_resource type="Script" uid="uid://bqok3rvjm7jp2" path="res://Scene/Main_Menu/start_menu.gd" id="4_2qgh5"]
-[ext_resource type="Texture2D" uid="uid://cgjbgfe77jq0y" path="res://src/Local/Icon/Game logo.png" id="4_j1m5m"]
+[ext_resource type="Texture2D" uid="uid://b8le4lndj47oe" path="res://Scene/Main_Menu/logo_game.png" id="5_pp4l5"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="5_xo8jb"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_j1m5m"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="6_xkcch"]
@@ -212,7 +212,7 @@ offset_left = -139.19232
 offset_right = 139.19232
 offset_bottom = 118.0
 grow_horizontal = 2
-texture = ExtResource("4_j1m5m")
+texture = ExtResource("5_pp4l5")
 expand_mode = 1
 stretch_mode = 5
 
