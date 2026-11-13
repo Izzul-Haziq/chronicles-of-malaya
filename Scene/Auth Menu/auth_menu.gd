@@ -72,7 +72,8 @@ func _show_version_block_ui() -> void:
 func _on_version_update() -> void:
 	var url := str(VersionChecker.state.get("url", ""))
 	if url != "":
-		OS.shell_open(url)
+		#OS.shell_open(url)
+		Global.open_cct(url)
 
 func _on_version_continue() -> void:
 	VersionChecker.blocked = false
