@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://con5y8b0ppm88" path="res://singleton/Confirm Screen/confirm_screen.gd" id="1_m881f"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_65016"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_bfh33"]
 
 [node name="Confirm Screen" type="CanvasLayer" unique_id=952592499]
 script = ExtResource("1_m881f")
@@ -25,6 +26,7 @@ grow_vertical = 2
 flat = true
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1293305885]
+custom_minimum_size = Vector2(320, 162)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -36,6 +38,7 @@ offset_right = 160.0
 offset_bottom = 81.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_bfh33")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1941896578]
 layout_mode = 2
