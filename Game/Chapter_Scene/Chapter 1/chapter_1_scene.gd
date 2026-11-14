@@ -5,6 +5,7 @@ const IN_FOREST_1 = preload("uid://w57kbebmoac3")
 const FLAG_INTRO_SEEN := "intro_seen"
 const FLAG_IN_MELAKA := "in_melaka"
 
+
 ## Which chapter in data/story.tres this scene plays. Used to reset a finished
 ## chapter when the player walks back in, so it replays from Beat 1.
 @export var chapter_id: String = "chapter_1"
@@ -96,3 +97,7 @@ func transport_to_melaka() -> void:
 func chapter_end() -> void:
 	await SceneTransition.fade_out()
 	SceneTransition.change_scene_to_packed(Global.CHAPTER_END)
+	
+func start_sultan_game():
+	var result: Dictionary = await DragDropBoard.play("res://Game/Component/games/Sultan_game.tscn")
+	print(result)

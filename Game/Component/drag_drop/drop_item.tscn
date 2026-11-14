@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c27jug6w3q3rn"]
+
+[ext_resource type="Script" uid="uid://lwry8g6swy4j" path="res://Game/Component/drag_drop/drop_item.gd" id="1_item"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.42, 0.29, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DropItem" type="PanelContainer" unique_id=1053600029]
+offset_right = 120.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+script = ExtResource("1_item")
+
+[node name="Label" type="Label" parent="." unique_id=1418934846]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Texture" type="TextureRect" parent="." unique_id=1136918131]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

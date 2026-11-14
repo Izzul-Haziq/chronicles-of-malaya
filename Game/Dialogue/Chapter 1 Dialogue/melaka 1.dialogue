@@ -197,6 +197,9 @@ $> waypoint.set_target()
 $> Aiman.input_enabled = false
 $> camera.follow(middle, 0.8)
 
+#$> locals.results = Chapter1Scene.SULTAN_DRAG_GAME.start()
+$> Chapter1Scene.start_sultan_game()
+
 Sultan: Kamu kelihatan mempunyai banyak persoalan. Apakah yang ingin kamu ketahui tentang negeri Melaka?
 Aiman: Ampun, Tuanku. Patik ingin memahami bagaimana negeri Melaka ditadbir sehingga menjadi sebuah kerajaan yang makmur.
 Sultan: Sepanjang berada di Melaka, apakah yang telah kamu pelajari?
