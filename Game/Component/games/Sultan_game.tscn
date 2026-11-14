@@ -115,6 +115,7 @@ zone_id = "bendahara"
 layout_mode = 0
 offset_left = 139.0
 offset_top = 232.0
+offset_right = 241.0
 offset_bottom = 266.0
 zone_id = "low1"
 
