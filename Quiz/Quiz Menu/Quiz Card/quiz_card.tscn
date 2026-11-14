@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://2bkyy0g4fsrr" path="res://Quiz/Quiz Menu/Quiz Card/quiz_card.gd" id="1_1fdlf"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="2_bpqmy"]
-[ext_resource type="Texture2D" uid="uid://ccg0uwa2um42f" path="res://Quiz/Quiz Menu/Quiz Card/Quiz card.png" id="2_olv7l"]
+[ext_resource type="Texture2D" uid="uid://dotxd5oyo5x6s" path="res://Quiz/Quiz Menu/Quiz Card/game card.png" id="3_bpqmy"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pe0rn"]
-texture = ExtResource("2_olv7l")
+texture = ExtResource("3_bpqmy")
 
 [sub_resource type="Theme" id="Theme_l8rjg"]
 Label/fonts/font = ExtResource("2_bpqmy")
@@ -63,7 +63,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 10
-text = ""
 
 [node name="History" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1803934754]
 unique_name_in_owner = true
