@@ -19,6 +19,8 @@ extends Control
 
 @export_tool_button("Update") var update_card : Callable = update
 
+const START_PROMPT := preload("res://Scene/Chapter Start/chapter_start_prompt.tscn")
+
 @onready var image: TextureRect = %Image
 @onready var Label_chapter_name: Label = %Chapter_name
 @onready var progress: Label = %Progress
@@ -35,6 +37,34 @@ func _ready() -> void:
 func _on_enter_pressed() -> void:
 	if not _unlocked():
 		return
+	if Chapter_Scene == null:
+		return
+	# Nothing saved for this chapter yet: no need to ask anything.
+	if not MissionManager.has_save_for(chapter_id):
+		_enter()
+		return
+	_ask_then_enter()
+
+
+## Asks "continue or start over" before the chapter scene loads, so the player
+## never lands in a world state they did not pick.
+func _ask_then_enter() -> void:
+	var prompt := START_PROMPT.instantiate()
+	(get_tree().current_scene as Node).add_child(prompt)
+	var info := _progress()
+	var choice: String = await prompt.open(Chapter_name, bool(info.get("complete", false)))
+
+	match choice:
+		"restart":
+			MissionManager.restart_chapter(chapter_id)
+			_enter()
+		"continue":
+			_enter()
+		_:
+			pass # cancelled — stay on the chapter select
+
+
+func _enter() -> void:
 	if Chapter_Scene:
 		SceneTransition.change_scene_to_packed(Chapter_Scene)
 

@@ -131,7 +131,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 [node name="InteractableArea" parent="Entities/NPC_PakDaud" unique_id=1293856144 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
 activation = 1
 interact_once = true
-once_flag = "pak_daud_done"
+once_flag = "talk_pak_daud"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "pak_daud"
@@ -166,6 +166,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 position = Vector2(40, 0)
 activation = 1
 interact_once = true
+once_flag = "talk_hassan"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Hassan"
@@ -194,6 +195,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 position = Vector2(-45, 0)
 activation = 1
 interact_once = true
+once_flag = "talk_laksamana"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Laksamana"
@@ -231,6 +233,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 [node name="InteractableArea" parent="Entities/NPC_Temenggung" unique_id=1010329253 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
 position = Vector2(-149, -10)
 interact_once = true
+once_flag = "talk_temenggung"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Temenggung"
@@ -256,14 +259,15 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Jurutulis" unique_id=38449217 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
+position = Vector2(-46, -17)
 activation = 1
 interact_once = true
+once_flag = "talk_jurutulis"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Jurutulis"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Jurutulis/InteractableArea" unique_id=1207626090]
-position = Vector2(-49, -19)
 shape = SubResource("RectangleShape2D_gqi4i")
 
 [node name="DialogueStateContext" type="Node" parent="Entities/NPC_Jurutulis/InteractableArea" unique_id=132389495 node_paths=PackedStringArray("target")]
@@ -284,7 +288,7 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Hulubalang_point" type="Node2D" parent="Entities/NPC_Hulubalang" unique_id=1263541665]
-position = Vector2(52, -5)
+position = Vector2(52, 7)
 
 [node name="DialogueStateContext" type="Node" parent="Entities/NPC_Hulubalang/Hulubalang_point" unique_id=586952234 node_paths=PackedStringArray("target")]
 script = ExtResource("9_shbdh")
@@ -293,6 +297,8 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Hulubalang" unique_id=821046632 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
+interact_once = true
+once_flag = "talk_hulubalang"
 npc = NodePath("..")
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Hulubalang"
@@ -321,8 +327,11 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Bendahara" unique_id=1401070911 instance=ExtResource("11_qufys")]
 position = Vector2(-72.08594, 14.400452)
+interact_once = true
+once_flag = "talk_bendahara"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Bendahara"
+npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Bendahara/InteractableArea" unique_id=107168735]
 shape = SubResource("RectangleShape2D_cm5mj")
@@ -344,9 +353,13 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Sultan" unique_id=1155692543 instance=ExtResource("11_qufys")]
-position = Vector2(0, 21)
+position = Vector2(0, 27)
+activation = 1
+interact_once = true
+once_flag = "talk_sultan"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "sultan"
+npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Sultan/InteractableArea" unique_id=95388347]
 shape = SubResource("RectangleShape2D_2u4xk")
@@ -379,6 +392,12 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Nilam2" unique_id=311381281 instance=ExtResource("11_qufys")]
 position = Vector2(-46, -8)
+activation = 1
+interact_once = true
+once_flag = "talk_nilam2"
+dialogue_resource = ExtResource("15_0rfvx")
+dialogue_cue = "Nilam2"
+npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Nilam2/InteractableArea" unique_id=926834802]
 shape = SubResource("RectangleShape2D_aaiyy")
@@ -415,6 +434,7 @@ interact_once = true
 once_flag = "area_perigi"
 dialogue_resource = ExtResource("8_g3qfd")
 dialogue_cue = "perigi"
+activation = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Area_Perigi" unique_id=2094225983]
 position = Vector2(-1, -2)
@@ -429,12 +449,18 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 [node name="Masuk_Istana" type="Area2D" parent="Triggers" unique_id=1637102004]
 position = Vector2(5449, 992)
 script = ExtResource("20_mmgd4")
-activation = 1
 interact_name = "Enter"
 interact_once = true
+once_flag = "enter_istana"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "teleport_inside"
 metadata/_custom_type_script = "uid://cxufnfp5kofpa"
+
+[node name="DialogueStateContext" type="Node" parent="Triggers/Masuk_Istana" unique_id=1989476517 node_paths=PackedStringArray("target")]
+script = ExtResource("9_shbdh")
+alias = "MasukIstanaArea"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Masuk_Istana" unique_id=111203176]
 shape = SubResource("RectangleShape2D_4bnfx")
@@ -453,11 +479,16 @@ position = Vector2(5530, -532)
 monitoring = false
 monitorable = false
 script = ExtResource("20_mmgd4")
-activation = 1
 interact_name = "Exit"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "teleport_outside"
 metadata/_custom_type_script = "uid://cxufnfp5kofpa"
+
+[node name="DialogueStateContext" type="Node" parent="Triggers/Keluar_Istana" unique_id=870656988 node_paths=PackedStringArray("target")]
+script = ExtResource("9_shbdh")
+alias = "KeluarIstanaArea"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Keluar_Istana" unique_id=1811418939]
 shape = SubResource("RectangleShape2D_4bnfx")
@@ -475,19 +506,36 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 position = Vector2(7762, 1708)
 interact_name = "check"
 interact_once = true
+once_flag = "area_nilam2_appear"
 npc = NodePath("../../Entities/NPC_Nilam2")
 dialogue_resource = ExtResource("15_0rfvx")
+dialogue_cue = "perigi2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Area_NilamAppear2" unique_id=1884298613]
 shape = SubResource("RectangleShape2D_l8rjg")
 
 [node name="DialogueStateContext" type="Node" parent="Triggers/Area_NilamAppear2" unique_id=324336079 node_paths=PackedStringArray("target")]
 script = ExtResource("9_shbdh")
-alias = "NilamArea"
+alias = "Nilam2AppearArea"
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Markers" type="Node2D" parent="." unique_id=214848249]
+
+[node name="Hassan_pos" type="Marker2D" parent="Markers" unique_id=1991963851]
+position = Vector2(4486, 3015)
+
+[node name="Temenggung_pos" type="Marker2D" parent="Markers" unique_id=1526315290]
+position = Vector2(4787, 2043)
+
+[node name="Hulubalang_pos" type="Marker2D" parent="Markers" unique_id=396940129]
+position = Vector2(5688, 1019)
+
+[node name="Istana_pos" type="Marker2D" parent="Markers" unique_id=319072400]
+position = Vector2(5483, -619)
+
+[node name="Perigi2_pos" type="Marker2D" parent="Markers" unique_id=1084308181]
+position = Vector2(7620, 1708)
 
 [node name="Start_pos" type="Marker2D" parent="Markers" unique_id=435105483]
 position = Vector2(-2318, -1097)

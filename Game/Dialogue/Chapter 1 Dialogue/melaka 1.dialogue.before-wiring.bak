@@ -1,0 +1,250 @@
+~ pak_daud
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+Pak Daud: Kamu bukan orang sini, kan? Pakaian kamu pun nampak berbeza daripada pakaian orang di sini.
+Aiman: Ya , saya bukan berasal dari sini. Saya berasal dari kampung sebelah. Saya Aiman.
+Pak Daud: Oh, Aiman. Namaku Daud, Orang kampung biasanya panggilku Pak Daud.
+Pak Daud: Selamat datang ke kampung kami. Apa tujuan kamu datang ke sini?
+Aiman: Saya sebenarnya ingin mengetahui kehidupan masyarakat di negeri Melaka.
+Pak Daud: Apa yang kamu ingin tahu tentang kehidupan masyarakat di negeri Melaka?
+Aiman: Saya ingin tahu tentang kehidupan rakyat Melaka dan bagaimana mereka menjalani kehidupan seharian.
+Pak Daud: Kehidupan rakyat di sini bermacam-macam. Ada yang berniaga, bertani dan menjadi tukang.
+Pak Daud: Ada juga yang berkhidmat kepada Sultan serta membantu dalam urusan pentadbiran negeri.
+Aiman: Oh, begitu. Jadi, setiap rakyat mempunyai peranan masing-masing dalam membangunkan negeri Melaka?
+Pak Daud: Betul! Setiap orang ada tanggungjawab masing-masing. 
+Pak Daud: Selain itu, rakyat juga perlu taat setia kepada Sultan dan mematuhi undang-undang yang ditetapkan.
+Aiman: Bagaimana pula dengan tanggungjawab Sultan terhadap rakyat?
+Pak Daud: Sultan pula bertanggungjawab menjaga kebajikan dan keselamatan rakyat. 
+Pak Daud: Hubungan yang baik antara Sultan dengan rakyat penting supaya negeri sentiasa aman dan makmur.
+Aiman: Jadi, rakyat bukan sahaja memainkan peranan dalam kehidupan seharian, malah turut bertanggungjawab menjaga keharmonian negeri.
+Pak Daud: Tepat sekali. Jika kamu ingin mengetahui lebih lanjut tentang negeri ini, berjalanlah ke kawasan pelabuhan. Kamu pasti akan mempelajari sesuatu yang menarik.
+Aiman: Baiklah, Pak Daud. Terima kasih kerana sudi berkongsi cerita dengan saya. Saya akan ke pelabuhan untuk melihat sendiri keadaan di sana.
+Pak Daud: Sama-sama, Aiman. Berhati-hati sepanjang perjalanan. Semoga kamu mendapat banyak pengalaman dan pengetahuan baharu.
+Aiman: Baiklah, Pak Daud. Saya pergi dahulu.
+$> MissionManager.report_progress("daud_talk")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target(HassanArea)
+=> END
+
+~ Hassan
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+?: Kamu kelihatan seperti orang yang baru tiba di pelabuhan ini. Apakah tujuanmu datang ke sini?
+Aiman: Saya datang untuk mengetahui tentang kegiatan perdagangan di Melaka.
+Hassan: Namaku Hassan, aku seorang pedagang di pelabuhan ini. Jika kau nak mengetahui tentang perdagangan, tempat ini memang sesuai untuk kau.
+Aiman: Banyak sungguh kapal yang berlabuh di sini. Adakah kapal-kapal ini datang dari negeri yang berlainan?
+Hassan: Benar, pelabuhan Melaka dikunjungi pedagang dari pelbagai tempat. 
+Hassan: Kedudukan Melaka yang strategik menjadikannya tumpuan pedagang untuk menjalankan urusan perdagangan.
+Aiman: Apakah barangan yang biasanya dibawa oleh para pedagang itu?
+Hassan: Pelbagai jenis barangan dibawa ke sini, antaranya rempah-ratus, kain dan tembikar. 
+Hassan: Ada pedagang yang datang untuk menjual barangan mereka, manakala yang lain membeli barangan dari Melaka.
+Aiman: Patutlah pelabuhan ini sibuk betul. Jadi, kegiatan perdagangan membawa kemajuan kepada negeri Melaka?
+Hassan: Tepat sekali! Kegiatan perdagangan yang pesat menjadikan Melaka terkenal sebagai pusat perdagangan yang penting dan menarik kedatangan pedagang dari pelbagai tempat.
+Aiman: Terima kasih, Hassan. Sekarang saya lebih faham sebab kenapa Melaka menjadi tumpuan para pedagang.
+Hassan: Sama-sama, Anak muda. Cubalah bersiar-siar di kawasan pelabuhan Melaka ini. Kamu pasti akan menemui pelbagai perkara menarik tentang kegiatan perdagangan di sini. 
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target(LaksamanaArea)
+=> END
+
+~ Laksamana
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+?: Kamu baru datang dari kawasan pelabuhan?
+Aiman: Benar! Nama saya Aiman, saya tertarik melihat kapal-kapal dagang yang berlabuh di sana.
+Laksamana: Aku ialah Laksamana Melaka yang bertanggungjawab menjaga keselamatan perairan negeri ini.
+Aiman: Laksamana. Siapakah yang bertanggungjawab memastikan kapal-kapal dagang selamat daripada ancaman di laut?
+Laksamana:  Angkatan laut Melaka memainkan peranan penting dalam menjaga keselamatan perairan. Sebagai Laksamana, aku bertanggungjawab dalam urusan pertahanan laut dan membantu memastikan laluan perdagangan selamat.
+Aiman: Jadi, keselamatan laut amat penting untuk kemajuan perdagangan Melaka?
+Laksamana: Benar, Jika perairan tidak selamat, pedagang akan berasa bimbang untuk datang berdagang. Oleh itu, keselamatan laut perlu sentiasa dipelihara.
+Aiman: Kini saya faham. Kemakmuran perdagangan Melaka bukan sahaja bergantung pada kedudukan pelabuhannya, tetapi juga pada keselamatan perairannya.
+Laksamana: Tepat sekali, Aiman. Keamanan dan keselamatan merupakan antara perkara penting bagi memastikan perdagangan berjalan lancar.
+
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ Temenggung
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+?: Berhenti! Siapakah kamu dan apakah tujuanmu berada di sini?
+$> Aiman.walk_to(Temenggung_point.global_position)
+$> camera.follow(middle, 0.8)
+
+Aiman: Saya Aiman. Saya cuma bersiar-siar di kawasan bandar Melaka ini sahaja.
+Temenggung: Baiklah, Namaku Temenggung. Aku yang bertugas untuk menjaga keamanan dan keselamatan dalam negeri Melaka.
+Aiman: Temenggung. Apakah tugas temenggung dalam menjaga keamanan dan keselamatan negeri ini?
+Temenggung: Tugasku adalah menjaga keamanan dan keselamatan dalam negeri, termasuk mengawal ketenteraman di kawasan darat serta memastikan undang-undang dipatuhi.
+Aiman: Jadi, jika berlaku kekacauan atau jenayah di darat, temenggung yang akan mengambil tindakan?
+Temenggung: Benar. Tugasku juga terlibat dalam urusan kehakiman bagi kes-kes tertentu di darat. Hal ini penting supaya keamanan dan keadilan dapat dilindungi.
+Aiman: Sekarang saya lebih faham bahawa tugas Temenggung bukan sahaja bertanggungjawab menjaga keselamatan di kawasan darat, malah turut memainkan peranan penting dalam bidang kehakiman.
+Temenggung: Benar. Keamanan dan keadilan merupakan asas penting dalam sesebuah kerajaan. Perananku amat penting bagi memastikan keselamatan rakyat terpelihara dan undang-undang sentiasa dipatuhi. 
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ Jurutulis
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+?: Wahai, anak muda! Apakah hajatmu datang ke tempat ini?
+Aiman: Saya ingin mengetahui tentang undang-undang di negeri Melaka.
+Jurutulis: Oh, baiklah kalau begitu. Aku Jurutulis undang. Di Melaka ini terdapat dua undang-undang utama yang dipakai iaitu Hukum Kanun Melaka dan Undang-undang Laut Melaka. 
+Aiman: Apakah perbezaan antara kedua-duanya, jurutulis?
+Jurutulis: Hukum Kanun Melaka mengandungi 44 fasal yang merangkumi jenayah, bidang kuasa sultan dan pembesar, kekeluargaan serta ekonomi.
+Aiman: Bagaimanakah pula dengan Undang-Undang Laut Melaka?
+Jurutulis: Undang-undang ini mengatur hal pelayaran, tugas nakhoda, jenayah di atas kapal dan percukaian.
+Aiman: Jadi, Hukum Kanun Melaka mengatur kehidupan masyarakat dan pemerintahan, manakala Undang-Undang Laut Melaka mengatur urusan pelayaran dan perdagangan di laut?
+Jurutulis: Benar sekali, Aiman . Kedua-dua undang-undang ini penting untuk menjamin keamanan, melancarkan perdagangan dan memelihara kemakmuran negeri Melaka.
+Aiman: Kini saya faham. Undang-undang yang tersusun merupakan salah satu asas penting dalam pemerintahan Kesultanan Melayu Melaka.
+Jurutulis: Tepat sekali. Sesebuah kerajaan memerlukan undang-undang yang jelas agar pemerintahan berjalan dengan teratur dan negeri kekal aman.
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ Hulubalang
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+Hulubalang: Berhenti! Kamu hendak ke mana? Tiada sesiapa dibenarkan memasuki istana tanpa kebenaran.
+$> Aiman.walk_to(Hulubalang_Point.global_position)
+$> camera.follow(middle, 0.8)
+
+Aiman: Maaf, Hulubalang. Nama saya Aiman. Saya ingin menghadap Sultan Melaka untuk mengetahui dengan lebih lanjut tentang pemerintahan negeri ini.
+Hulubalang: Apakah tujuan sebenar kamu ingin menghadap Sultan? Adakah kamu membawa sebarang urusan penting?
+Aiman: Hulubalang. Saya hanya ingin mempelajari sistem pemerintahan dan kehidupan di negeri Melaka.
+Hulubalang: Hasratmu itu baik, tetapi istana merupakan tempat bersemayam Sultan. Keselamatan istana perlulah sentiasa dijaga dan setiap tetamu perlu mendapat kebenaran sebelum masuk.
+Aiman: Baiklah , Hulubalang .saya akan menunggu sehingga mendapat kebenaran. 
+Hulubalang: Bagus. Untuk pengetahuan kamu, tugasku adalah menjaga keselamatan Sultan dan istana daripada sebarang ancaman. 
+Aiman: Oh, begitu rupanya. Keselamatan istana amat penting bagi memastikan Sultan dapat menjalankan pemerintahan dengan aman.
+Hulubalang: Benar. Tunggulah di sini. aku akan menyampaikan hasratmu kepada pihak istana.
+
+$> SceneTransition.fade_out()
+$> Hulubalang.sprite_show(false)
+$> SceneTransition.fade_in()
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ teleport_inside
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> SceneTransition.fade_out()
+$> Aiman.global_position = inside_node.global_position
+$> SceneTransition.fade_in()
+$> Aiman.input_enabled = true
+=> END
+
+~ teleport_outside
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> SceneTransition.fade_out()
+$> Aiman.global_position = Outside_node.global_position
+$> SceneTransition.fade_in()
+$> Aiman.input_enabled = true
+=> END
+
+~ Bendahara
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+?: Berhenti sebentar! Apakah tujuan kamu datang ke istana ini?
+Aiman: Nama saya Aiman .Saya ingin mengetahui bagaimana Kesultanan Melayu Melaka ditadbir.
+Bendahara: aku Bendahara. Aku merupakan salah seorang pembesar yang membantu Sultan dalam urusan pentadbiran negeri. Apakah yang ingin kamu ketahui?
+Aiman: Bendahara. Saya ingin mengetahui tentang ciri-ciri negara bangsa Kesultanan Melayu Melaka.
+Bendahara: Oh mudah sahaja. Kerajaan Alam Melayu terdahulu seperti Funan, Champa dan Srivijaya telah mempunyai ciri-ciri negara bangsa yang diwarisi oleh Kesultanan Melayu Melaka.
+Aiman: Apakah antara ciri negara bangsa tersebut, Bendahara?
+Bendahara: Antaranya ialah wilayah pengaruh, iaitu kawasan pemerintahan raja yang diterima dan diakui oleh rakyat.
+Aiman: Sejauh manakah luasnya wilayah pengaruh Kesultanan Melayu Melaka?
+Bendahara: Wilayah pengaruhnya meliputi keseluruhan Semenanjung Tanah Melayu dan pantai timur Sumatera. Wilayah ini diperoleh melalui penaklukan, naungan dan perkahwinan.
+Aiman: Jadi, wilayah pengaruh yang luas menunjukkan kewibawaan pemerintah Melaka?
+Bendahara: Benar. Wilayah pengaruh merupakan salah satu ciri penting yang mengukuhkan pemerintahan Kesultanan Melayu Melaka.
+Aiman: Oh, sekarang saya faham. Wilayah pengaruh juga memainkan peranan penting dalam membentuk Kesultanan Melayu Melaka.
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ sultan
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+
+Sultan: Kamu kelihatan mempunyai banyak persoalan. Apakah yang ingin kamu ketahui tentang negeri Melaka?
+Aiman: Ampun, Tuanku. Patik ingin memahami bagaimana negeri Melaka ditadbir sehingga menjadi sebuah kerajaan yang makmur.
+Sultan: Sepanjang berada di Melaka, apakah yang telah kamu pelajari?
+Aiman: Patik telah mempelajari kehidupan rakyat, kegiatan perdagangan, tugas pembesar serta kepentingan undang-undang dalam pemerintahan.
+Sultan: Pada pandanganmu, apakah yang menjadikan sesebuah kerajaan itu kuat?
+Aiman: Ampun, Tuanku. Patik sedar bahawa kekuatan kerajaan bukan hanya bergantung pada Sultan, tetapi juga pada rakyat, pembesar, undang-undang dan wilayah pengaruh.
+Sultan: Benar. Pemerintahan yang teratur, kesetiaan rakyat dan undang-undang yang dipatuhi penting untuk menjamin keamanan serta kemakmuran negeri.
+Aiman: Terima kasih, Tuanku. Kini patik memahami kepentingan ciri-ciri negara bangsa dalam mengukuhkan Kesultanan Melayu Melaka.
+Sultan: Semoga ilmu yang telah kamu pelajari dapat dijadikan panduan dalam kehidupan kamu. 
+
+$> SceneTransition.fade_out()
+$> Aiman.global_position = Last_Point.global_position
+$> SceneTransition.fade_in()
+
+$> MissionManager.report_progress("")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+$> waypoint.set_target()
+=> END
+
+~ perigi2
+$> Nilam2.sprite_show(false)
+$> Aiman.input_enabled = false
+$> camera.pan_to(Nilam2Area.global_position)
+Aiman: Eh, kenapa perigi hikayat ada di sini?
+$> MissionManager.report_progress("found_forest")
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+=> END
+
+~ Nilam2
+$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> camera.follow(middle, 0.8)
+$> Nilam2.sprite_show(true)
+Nilam: BOO!
+Aiman: AAHH!!
+Aiman: Terkejut aku!
+Nilam: Hahaha...
+
+Nilam: Nampaknya kamu telah selesai meneroka negeri Melaka. Apakah yang telah kamu pelajari sepanjang perjalananmu?
+Aiman: Banyak yang telah aku pelajari, Nilam. Kini aku lebih memahami kehidupan masyarakat dan keagungan Kesultanan Melayu Melaka.
+Nilam: Baguslah kalau begitu. Jadi, zaman sejarah mana pula yang ingin kau terokai selepas ini?
+Aiman: Maksud Nilam, saya masih boleh menjelajah ke zaman sejarah yang lain?
+Nilam: Betul. Cepat beritahu aku, zaman mana yang ingin kau kunjungi selepas ini?
+Aiman: Aku ingin pergi ke zaman kebangkitan semangat nasionalisme!
+Nilam: Ayuh!
+
+$> Chapter1Scene.chapter_end()
+
+=> END

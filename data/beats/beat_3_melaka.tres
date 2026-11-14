@@ -1,18 +1,20 @@
-[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://bkfuj3lr0lvx8"]
+[gd_resource type="Resource" script_class="StoryBeat" load_steps=4 format=3]
 
-[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
-[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" path="res://Script/story/story_objective.gd" id="2_obj"]
 
-[sub_resource type="Resource" id="obj_hassan_talk"]
+[sub_resource type="Resource" id="obj_daud_talk"]
 script = ExtResource("2_obj")
 id = "daud_talk"
-text = "Speak to Pak Daud"
+text = "Berbual dengan Pak Daud"
 target_id = "daud_talk"
+required_amount = 1
+required = true
 
 [resource]
 script = ExtResource("1_beat")
 id = "beat_3_melaka"
-title = "Melaka, 1511"
+title = "Sampai di Melaka"
 resume_marker = "MC_pos"
 resume_env = "melaka"
-objectives = Array[ExtResource("2_obj")]([SubResource("obj_hassan_talk")])
+objectives = Array[ExtResource("2_obj")]([SubResource("obj_daud_talk")])

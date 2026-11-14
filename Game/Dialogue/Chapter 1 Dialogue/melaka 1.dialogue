@@ -47,7 +47,7 @@ Hassan: Tepat sekali! Kegiatan perdagangan yang pesat menjadikan Melaka terkenal
 Aiman: Terima kasih, Hassan. Sekarang saya lebih faham sebab kenapa Melaka menjadi tumpuan para pedagang.
 Hassan: Sama-sama, Anak muda. Cubalah bersiar-siar di kawasan pelabuhan Melaka ini. Kamu pasti akan menemui pelbagai perkara menarik tentang kegiatan perdagangan di sini. 
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("hassan_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
 $> waypoint.set_target(LaksamanaArea)
@@ -69,10 +69,10 @@ Aiman: Kini saya faham. Kemakmuran perdagangan Melaka bukan sahaja bergantung pa
 Laksamana: Tepat sekali, Aiman. Keamanan dan keselamatan merupakan antara perkara penting bagi memastikan perdagangan berjalan lancar.
 
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("laksamana_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(TemenggungArea)
 => END
 
 ~ Temenggung
@@ -93,10 +93,10 @@ Temenggung: Benar. Tugasku juga terlibat dalam urusan kehakiman bagi kes-kes ter
 Aiman: Sekarang saya lebih faham bahawa tugas Temenggung bukan sahaja bertanggungjawab menjaga keselamatan di kawasan darat, malah turut memainkan peranan penting dalam bidang kehakiman.
 Temenggung: Benar. Keamanan dan keadilan merupakan asas penting dalam sesebuah kerajaan. Perananku amat penting bagi memastikan keselamatan rakyat terpelihara dan undang-undang sentiasa dipatuhi. 
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("temenggung_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(JurutulisArea)
 => END
 
 ~ Jurutulis
@@ -116,10 +116,10 @@ Jurutulis: Benar sekali, Aiman . Kedua-dua undang-undang ini penting untuk menja
 Aiman: Kini saya faham. Undang-undang yang tersusun merupakan salah satu asas penting dalam pemerintahan Kesultanan Melayu Melaka.
 Jurutulis: Tepat sekali. Sesebuah kerajaan memerlukan undang-undang yang jelas agar pemerintahan berjalan dengan teratur dan negeri kekal aman.
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("jurutulis_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(HulubalangArea)
 => END
 
 ~ Hulubalang
@@ -144,10 +144,10 @@ $> SceneTransition.fade_out()
 $> Hulubalang.sprite_show(false)
 $> SceneTransition.fade_in()
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("hulubalang_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(MasukIstanaArea)
 => END
 
 ~ teleport_inside
@@ -186,10 +186,10 @@ Aiman: Jadi, wilayah pengaruh yang luas menunjukkan kewibawaan pemerintah Melaka
 Bendahara: Benar. Wilayah pengaruh merupakan salah satu ciri penting yang mengukuhkan pemerintahan Kesultanan Melayu Melaka.
 Aiman: Oh, sekarang saya faham. Wilayah pengaruh juga memainkan peranan penting dalam membentuk Kesultanan Melayu Melaka.
 
-$> MissionManager.report_progress("")
+$> MissionManager.report_progress("bendahara_talk")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(SultanArea)
 => END
 
 ~ sultan
@@ -209,12 +209,12 @@ Sultan: Semoga ilmu yang telah kamu pelajari dapat dijadikan panduan dalam kehid
 
 $> SceneTransition.fade_out()
 $> Aiman.global_position = Last_Point.global_position
+$> camera.return_to_player()
 $> SceneTransition.fade_in()
 
-$> MissionManager.report_progress("")
-$> camera.return_to_player()
+$> MissionManager.report_progress("sultan_talk")
 $> Aiman.input_enabled = true
-$> waypoint.set_target()
+$> waypoint.set_target(Nilam2AppearArea)
 => END
 
 ~ perigi2
@@ -222,9 +222,10 @@ $> Nilam2.sprite_show(false)
 $> Aiman.input_enabled = false
 $> camera.pan_to(Nilam2Area.global_position)
 Aiman: Eh, kenapa perigi hikayat ada di sini?
-$> MissionManager.report_progress("found_forest")
+$> MissionManager.report_progress("perigi2")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
+$> waypoint.set_target(Nilam2Area)
 => END
 
 ~ Nilam2
@@ -245,6 +246,8 @@ Nilam: Betul. Cepat beritahu aku, zaman mana yang ingin kau kunjungi selepas ini
 Aiman: Aku ingin pergi ke zaman kebangkitan semangat nasionalisme!
 Nilam: Ayuh!
 
+$> MissionManager.report_progress("nilam2_talk")
+$> waypoint.set_target()
 $> Chapter1Scene.chapter_end()
 
 => END

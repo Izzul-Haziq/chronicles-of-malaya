@@ -1,16 +1,21 @@
-[gd_resource type="Resource" script_class="StoryChapter" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://Script/story/story_chapter.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://Script/story/story_beat.gd" id="2_beat"]
 [ext_resource type="Resource" path="res://data/beats/beat_1_forest.tres" id="3_b1"]
 [ext_resource type="Resource" path="res://data/beats/beat_2_perigi.tres" id="4_b2"]
 [ext_resource type="Resource" path="res://data/beats/beat_3_melaka.tres" id="5_b3"]
+[ext_resource type="Resource" path="res://data/beats/beat_4_people.tres" id="6_b4"]
+[ext_resource type="Resource" path="res://data/beats/beat_5_order.tres" id="7_b5"]
+[ext_resource type="Resource" path="res://data/beats/beat_6_gate.tres" id="8_b6"]
+[ext_resource type="Resource" path="res://data/beats/beat_7_istana.tres" id="9_b7"]
+[ext_resource type="Resource" path="res://data/beats/beat_8_return.tres" id="10_b8"]
 
 [resource]
 script = ExtResource("1_chapter")
 id = "chapter_1"
-title = "The Road to Melaka"
+title = "Warisan Negara Bangsa"
 scene_path = "res://Game/Chapter_Scene/Chapter 1/chapter_1_scene.tscn"
 unlocked_at_start = true
-reset_flags = PackedStringArray("intro_seen", "in_melaka", "area_nilam_appear", "area_perigi", "pak_daud_done")
-beats = Array[ExtResource("2_beat")]([ExtResource("3_b1"), ExtResource("4_b2"), ExtResource("5_b3")])
+reset_flags = PackedStringArray("intro_seen", "in_melaka", "area_nilam_appear", "area_perigi", "talk_pak_daud", "talk_hassan", "talk_laksamana", "talk_temenggung", "talk_jurutulis", "talk_hulubalang", "enter_istana", "talk_bendahara", "talk_sultan", "area_nilam2_appear", "talk_nilam2")
+beats = Array[ExtResource("2_beat")]([ExtResource("3_b1"), ExtResource("4_b2"), ExtResource("5_b3"), ExtResource("6_b4"), ExtResource("7_b5"), ExtResource("8_b6"), ExtResource("9_b7"), ExtResource("10_b8")])

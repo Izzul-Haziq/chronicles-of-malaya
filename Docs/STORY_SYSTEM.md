@@ -348,7 +348,15 @@ beats are `@export objectives: Array[StoryObjective]`. Nothing reads JSON any mo
 
 ## 10. Verification
 
-The system was checked headlessly twice — 35 assertions for the story tree, then 61 for the Chapter 1 scene restructure, NPC fitting and trigger modes. Both tests were deleted afterwards, a third run (26 assertions) covered the floating arrow and chapter replay, and a fourth (20) covered night scoping and the aliased waypoint targets.
+These checks are **kept**, not thrown away. Tests/ holds 218 regression assertions across four
+suites (story tree and dialogue wiring, saving and restart, the chapter scene, the two UI
+screens). Run them with:
+
+```powershell
+godot --headless --path "<project>" "res://Tests/test_runner.tscn"
+```
+
+Exit code 0 = pass. See Tests/README.md. Your own save is backed up and restored around the run.
 
 - `story.tres` casts to `StoryBook`; 1 chapter, 3 beats, ids/titles/markers correct
 - the beat `target_id`s match what the `.dialogue` files actually call
@@ -578,10 +586,12 @@ Other chapters are never touched.
 
 ---
 
+---
+
 ## 17. Night mode (forest only)
 
-`Prologue Map` owns the night look: `prologue_map.gd` sets **`modulate` on itself**, so the
-tint covers that map and nothing else.
+`Prologue Map` owns the night look. It carries a **`CanvasModulate`**, so the whole
+forest — map art, NPCs **and** the player — is tinted, not just the map's own sprites.
 
 ```gdscript
 prologue_map.set_night(true)    # forest at night
@@ -591,16 +601,79 @@ prologue_map.set_night(false)   # daytime
 `change_enviroment()` still exists as a toggle for the editor tool button, but prefer
 `set_night()` — it is a *set*, not a flip.
 
-**`chapter_1_scene.gd`** calls `set_night(true)` in `opening()` and `set_night(false)` in
-`transport_to_melaka()`.
+**Who calls it.** `chapter_1_scene.gd` decides once, at the top of `_resume_or_open()`:
 
-Two things this replaced:
+```gdscript
+var in_melaka := env == "melaka" or MissionManager.has_flag(FLAG_IN_MELAKA)
+prologue_map.set_night(not in_melaka)
+```
 
-| Before | After |
+Deriving it from the resume state is what makes saving safe: whatever order things ran in,
+a loaded game gets the lighting that matches where the player is.
+
+**Why it used to break.** It was a toggle. `opening()` flipped it once (night), then
+`transport_to_melaka()` flipped it again (day) — but resuming straight into Melaka only ran
+the second flip, leaving permanent night over everything.
+
+> A CanvasModulate tints the entire canvas. That is fine here because the Melaka half sits
+> 3000+ px away and is never on screen while night is on. If two halves ever become visible
+> at once, tint `World/Prologue Map`, `Entities` and `Triggers` by `modulate` instead.
+
+---
+
+## 18. Saving: version, prompt, and starting over
+
+**Save file:** `user://progress.cfg`, one section, now carrying `version = 2`.
+
+**Version check.** `load_progress()` compares the stored version to `SAVE_VERSION`. A save
+from a different story layout is **deleted** rather than reinterpreted — mismatched
+objective ids are what "corrupt save" actually means. **Bump `SAVE_VERSION` whenever you add,
+remove or rename objectives, beats or flags.**
+
+**The prompt.** Before a chapter loads, `chapter_card.gd` checks
+`MissionManager.has_save_for(chapter_id)`. If there is progress, it opens
+`Scene/Chapter Start/chapter_start_prompt.tscn`:
+
+| Situation | Buttons |
 |---|---|
-| A `CanvasModulate` inside the prologue map | Deleted. A CanvasModulate tints the **whole canvas**, so "night" also darkened the Melaka map, every NPC and the player |
-| A toggle | Explicit state. A toggle made the result depend on how many times it ran: `opening()` flipped it once, `transport_to_melaka()` twice — but resuming straight into Melaka only ran once, leaving permanent night over Melaka |
+| Chapter in progress | **Continue** · Start over · (tap outside = cancel) |
+| Chapter finished | Start over · (tap outside = cancel) — nothing to continue |
 
-**Not tinted, on purpose:** the player and NPCs live under `Entities`, not inside the map.
-If a dark forest with bright characters looks wrong to you, add them to the same tint in
-`chapter_1_scene.gd` — the map-only version keeps it exactly where you asked for it.
+"Start over" calls `MissionManager.restart_chapter(id)` and then enters; "Continue" enters
+without touching anything.
+
+**API**
+
+| Call | Meaning |
+|---|---|
+| `has_save_for(chapter_id)` | true if that chapter has any progress on disk |
+| `restart_chapter(chapter_id)` | zero that chapter's objectives + clear its `reset_flags` |
+| `wipe_save_file()` | delete `user://progress.cfg` |
+| `reset_progress()` | delete the file *and* zero everything in memory |
+
+**Trap:** `once_flag` names live in `StoryChapter.reset_flags`. Forget one and a replay walks
+through a chapter where nobody will talk to you.
+
+---
+
+## 19. The chapter end screen
+
+`Game/end_UI/chapter_end.tscn` + `chapter_end.gd`. Reached from the last line of
+`melaka 1.dialogue`:
+
+```
+$> MissionManager.report_progress("nilam2_talk")
+$> waypoint.set_target()
+$> Chapter1Scene.chapter_end()
+```
+
+`chapter_end()` fades out and loads `Global.CHAPTER_END`. The screen itself is data-driven —
+it lists the beats that are complete and shows `n / total scenes · percent`, so the same
+scene works for every chapter with no edits.
+
+| Node | Purpose |
+|---|---|
+| `%Heading` | "Chapter 1 complete!" — set the text in the Inspector per chapter if you want |
+| `%Summary` | one line per completed beat |
+| `%Stats` | `5 / 8 scenes · 62%` |
+| `%ChapterSelectButton` / `%MainMenuButton` | wired in `chapter_end.gd` |

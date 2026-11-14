@@ -26,7 +26,7 @@ const PROMPT_SCENE := preload("res://Game/Component/Interactable Area/interact_p
 @export var activation: Activation = Activation.WALK_IN
 ## Prompt label used by the Game UI button for PRESS_INTERACT.
 @export var interact_name: String = "Talk"
-## Where the floating arrow sits, relative to this trigger (negative Y = above).
+## Where the floating arrow sits, relative to the NPC (negative Y = above).
 @export var prompt_offset: Vector2 = Vector2(0, -78)
 ## Set false to rely on the Game UI button alone, with no arrow in the world.
 @export var show_prompt: bool = true
@@ -56,6 +56,11 @@ func _ready() -> void:
 	super()
 	if Engine.is_editor_hint():
 		return
+	# A trigger parented to an NPC is talking about that NPC. Inferring it means a
+	# dropped `npc` export in the .tscn degrades to "still works" instead of
+	# "no arrow and a broken camera midpoint".
+	if npc == null and get_parent() is NPC:
+		npc = get_parent()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_arm.call_deferred()
@@ -129,8 +134,12 @@ func play() -> void:
 # ---------------------------------------------------------------- arrow
 
 ## Shows or hides the floating arrow to match the current state.
+## The arrow marks the NPC you talk to, so it only appears when `npc` is set —
+## a trigger that is just a spot on the ground keeps only the Game UI button.
 func _refresh_arrow() -> void:
-	if show_prompt and activation == Activation.PRESS_INTERACT and _player_in_range and can_play():
+	var has_target := npc != null and is_instance_valid(npc)
+	if show_prompt and activation == Activation.PRESS_INTERACT and has_target \
+			and _player_in_range and can_play():
 		_show_arrow()
 	else:
 		_hide_arrow()
@@ -139,9 +148,13 @@ func _refresh_arrow() -> void:
 func _show_arrow() -> void:
 	if _prompt != null and is_instance_valid(_prompt):
 		return
+	if not is_instance_valid(npc):
+		return
 	_prompt = PROMPT_SCENE.instantiate()
 	_prompt.position = prompt_offset
-	add_child(_prompt)
+	# Parented to the NPC, not to this trigger: the arrow then sits on the
+	# character and follows them if they wander.
+	npc.add_child(_prompt)
 
 
 func _hide_arrow() -> void:
