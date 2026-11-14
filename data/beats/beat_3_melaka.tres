@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://bkfuj3lr0lvx8"]
+
+[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="obj_hassan_talk"]
+script = ExtResource("2_obj")
+id = "daud_talk"
+text = "Speak to Pak Daud"
+target_id = "daud_talk"
+
+[resource]
+script = ExtResource("1_beat")
+id = "beat_3_melaka"
+title = "Melaka, 1511"
+resume_marker = "MC_pos"
+resume_env = "melaka"
+objectives = Array[ExtResource("2_obj")]([SubResource("obj_hassan_talk")])

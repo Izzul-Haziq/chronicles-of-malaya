@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cunkv1ir2pd4f"]
+
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_gb32j"]
+[ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_xe5ve"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="3_iicr2"]
+
+[node name="Chapter_End" type="Control" unique_id=1118012034]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gb32j")
+
+[node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("2_xe5ve")]
+layout_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=525613959]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.5
+offset_top = -125.0
+offset_right = 186.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1551699424]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Chapter 1 finished!"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1657361952]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="MainMenu" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1909558720]
+layout_mode = 2
+text = "Main menu"
+
+[node name="SFX_button" parent="VBoxContainer/HBoxContainer/MainMenu" unique_id=2081772962 instance=ExtResource("3_iicr2")]
+
+[node name="Continue" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1021915180]
+layout_mode = 2
+disabled = true
+text = "Continue"
+
+[node name="SFX_button" parent="VBoxContainer/HBoxContainer/Continue" unique_id=1086435736 instance=ExtResource("3_iicr2")]

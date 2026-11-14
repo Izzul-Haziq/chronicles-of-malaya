@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Game/Component/Interactable Area/interact_prompt.gd" id="1_prompt"]
+[ext_resource type="Texture2D" path="res://Game/Player/Waypoint/point_sprite.png" id="2_arrow"]
+
+[node name="InteractPrompt" type="Node2D"]
+z_index = 100
+script = ExtResource("1_prompt")
+
+[node name="Arrow" type="Sprite2D" parent="."]
+rotation = 3.1415927
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_arrow")
