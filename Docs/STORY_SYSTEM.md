@@ -1,0 +1,606 @@
+# Story system — how to use it
+
+Chapter → Beat → Objective, defined as Godot **Resources**, saved locally.
+
+Implemented 14 Nov 2026. Replaces the old `MissionManager` + `.tres` missions.
+Converted from JSON to Resources the same day — see §9 for why.
+
+## 0. Cheat sheet — the four things you actually do
+
+**Add a line of dialogue** → open a `.dialogue` file in `Game/Dialogue/`, type
+`Name: what they say`. Nothing else needed.
+
+**Add an NPC that talks** → drag `Game/NPC/npc.tscn` into the chapter scene (put it under
+`Entities`). In the Inspector set `sprite_texture`, `npc_name`, and `Target Height` if they
+look too big/small. Give them a trigger (below).
+
+**Add something to interact with** → drag `Game/Component/Interactable Area/interactable_area.tscn`
+into the scene. Set `dialogue_resource` (the `.dialogue` file = the `Resource`) and
+`dialogue_cue` (the label inside it). Then pick `activation`:
+
+  * `PRESS_INTERACT` — a small arrow floats over it when you get close, and the hand
+    button appears. Use for people and objects you choose to interact with.
+  * `WALK_IN` — fires the moment you walk into it. Use for cutscenes and surprises.
+
+Tick `interact_once` if it should only ever happen once. Put the trigger under `Triggers/`
+if it is a place on the map, or inside the NPC if it should follow them.
+
+**Make the story advance** → somewhere in that `.dialogue`, add a line:
+
+```
+$> MissionManager.report_progress("found_forest")
+```
+
+The text in quotes is the `target_id` of an Objective in `data/story.tres`. When every
+required objective of a Beat is done, the next Beat starts automatically.
+
+---
+
+---
+
+## 1. The three tiers
+
+| Tier | What it is | Saved? | Count in a chapter |
+|---|---|---|---|
+| **Chapter** | one Bab, e.g. "Warisan Negara Bangsa" | — | 1 |
+| **Beat** | one story scene, e.g. "Hutan" | ✅ **this is the save point** | 5–8 |
+| **Objective** | one thing to do, e.g. "Siasat Perigi Hikayat" | counter only | 3–10 |
+
+**A Beat is where the player resumes.** Not every objective — 300 checkpoints would
+be meaningless. A Beat is 2–5 minutes of play: short enough to replay without
+annoyance, long enough to be worth saving.
+
+**Objectives are order-free.** Any objective in the *current chapter* can be reported
+at any time, including ones that belong to a later Beat. Walking to Nilam before
+examining the well records `well` instead of throwing it away.
+
+A Beat completes when every `required` objective is satisfied.
+
+---
+
+## 2. Adding content — edit in the Inspector
+
+The whole story hangs off one file, `res://data/story.tres`, which `MissionManager`
+loads by path:
+
+```
+res://data/story.tres           StoryBook      ← loaded by MissionManager
+├─ chapters[0]  res://data/chapter_1.tres      StoryChapter
+│  ├─ beats[0]  res://data/beats/beat_1_forest.tres
+│  │  └─ objectives[0]  (inline sub-resource)
+│  ├─ beats[1]  res://data/beats/beat_2_perigi.tres
+│  └─ beats[2]  res://data/beats/beat_3_melaka.tres
+```
+
+**To edit:** double-click `data/story.tres` in the FileSystem dock. The Inspector shows
+`Chapters` as a list — expand it, expand a chapter's `Beats`, expand a beat's
+`Objectives`, and every field is a labelled input box. Save (Ctrl+S) and press F5.
+
+**To add an objective:** expand a beat → `Objectives` → *Add Element* → set `id`,
+`text`, `target_id`. Done, no new file.
+
+**To add a beat:** create `data/beats/beat_4_x.tres` (right-click → *New* →
+*Resource*, search "StoryBeat"), fill it in, then drag it into the chapter's `Beats`
+array. Or just *Add Element* on `Beats` and pick `StoryBeat` — that keeps the beat
+inside `chapter_1.tres`, which is fine too; separate files are only nicer to diff.
+
+**To add a chapter:** create `data/chapter_2.tres` (`StoryChapter`) and add it to
+`story.tres`'s `Chapters` array.
+
+### Field reference
+
+**StoryBook** (`data/story.tres`)
+
+| Field | Type | Notes |
+|---|---|---|
+| `title` | string | Not shown in-game yet |
+| `chapters` | array | In play order |
+
+**StoryChapter**
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique. Used in saves — never rename it once players have progress |
+| `title` | string | Shown in the HUD (`Chapter 1: The Road to Melaka`) |
+| `scene_path` | file | The `.tscn` that plays this chapter |
+| `unlocked_at_start` | bool | Chapter 1 = true; the rest unlock on progress |
+| `reset_flags` | strings | Flags wiped when the chapter is replayed. List every trigger `once_flag` and every flag the chapter sets |
+| `beats` | array | In play order |
+
+**Beat**
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique. Used in saves |
+| `title` | string | Not shown yet; available for a scene title card |
+| `resume_marker` | string | Node name of a `Marker2D` in the chapter scene. `""` = leave the player where the scene puts them |
+| `resume_env` | string | `""` or `"melaka"`. `"melaka"` runs the chapter's `transport_to_melaka()` on resume |
+| `objectives` | array | |
+
+**StoryObjective**
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `id` | string | — | Unique **within the chapter**. Used in saves |
+| `text` | string | — | HUD line. Keep it short |
+| `target_id` | string | — | The string passed to `report_progress()` |
+| `required_amount` | int | 1 | >1 gives a counter, e.g. `(2/3)` |
+| `required` | bool | true | `false` = optional, tracked but never gates the Beat |
+
+`have` (current count) is a **plain variable, not `@export`** — deliberately. Exported
+values are written back into the `.tres` when you save in the editor, which would
+bake a player's progress into the content file. Runtime progress lives only in
+`user://progress.cfg`.
+
+### Two rules that matter
+
+1. **`target_id` must be unique across the whole chapter.** `report_progress()` stops at
+   the first match — two objectives sharing a target means the second never fires.
+2. **Never rename an `id` after release.** Saves are keyed by id; a rename silently
+   resets that objective for everyone.
+
+---
+
+## 3. Reporting progress from dialogue
+Unchanged. Keep writing this in `.dialogue` files:
+
+```
+~ pak_daud
+Pak Daud: ...
+$> MissionManager.report_progress("hassan_talk")
+=> END
+```
+
+That is the whole integration. A `target_id` that matches nothing is ignored silently,
+so a dialogue can be replayed safely.
+
+For counters:
+
+```
+$> MissionManager.report_progress("herb", 2)
+```
+
+Which pairs with an objective whose `target_id` is `herb` and `required_amount` is `3`.
+
+The HUD then reads **Kumpul herba (2/3)**.
+
+---
+
+## 4. Resume markers in the chapter scene
+
+Every resume point is a `Marker2D` under the scene's `Markers` node, referenced by
+**name only**:
+
+```
+Chapter 1 Scene
+└─ Markers            Node2D
+   ├─ Start_pos       Marker2D   (-2318, -1097)     beat_1_forest
+   ├─ Perigi_pos      Marker2D   (-784, -1562)      beat_2_perigi
+   ├─ MC_pos          Marker2D   (-461, 1954)       beat_3_melaka
+   └─ Nilam_pos       Marker2D   (-387, 1954)       (not a resume point)
+```
+
+`_move_to_marker()` resolves it as `Markers/<name>`, so **`resume_marker` stays a plain
+name** — never write `Markers/Start_pos` in the Inspector.
+
+The save stores the **name**, never the coordinates. Editing the map moves the marker,
+so a returning player can never resume inside a wall.
+
+---
+
+## 5. Flags — remembering what already happened
+
+Named booleans that outlive the scene and are saved:
+
+```gdscript
+MissionManager.set_flag("intro_seen")
+MissionManager.has_flag("intro_seen")      # true
+MissionManager.clear_flag("intro_seen")
+```
+
+Used automatically by:
+
+| Consumer | Flag |
+|---|---|
+| `chapter_1_scene.gd` | `intro_seen` — skips the opening dialogue on later visits |
+| `chapter_1_scene.gd` | `in_melaka` — keeps the map on the Melaka half |
+| `interactable_area.gd` | `seen:<node path>` — `interact_once` is now durable |
+
+Override the auto key on a trigger if you rename nodes often:
+
+```
+InteractableArea
+├─ interact_once = true
+└─ once_flag = "pak_daud_done"
+```
+
+---
+
+## 6. API reference
+
+Reading state — safe to call any time:
+
+| Call | Returns |
+|---|---|
+| `MissionManager.get_current_chapter()` | chapter or `null` when finished |
+| `MissionManager.get_current_beat()` | beat or `null` |
+| `MissionManager.get_current()` | next unsatisfied objective or `null` |
+| `MissionManager.get_objective_text()` | HUD line, with counter if needed |
+| `MissionManager.get_chapter_title()` | `"Chapter 1: Warisan Negara Bangsa"` |
+| `MissionManager.get_beat_title()` | current beat title |
+| `MissionManager.get_resume_marker()` | marker name for the chapter scene |
+| `MissionManager.get_resume_env()` | `""` or `"melaka"` |
+| `MissionManager.is_finished()` | true when every chapter is complete |
+| `MissionManager.get_chapter_progress(id)` | `{done, total, percent, complete, started}` |
+
+Writing state:
+
+| Call | Effect |
+|---|---|
+| `report_progress(target_id, amount=1)` | record progress; saves |
+| `set_flag(name, value=true)` | set a flag; saves |
+| `clear_flag(name)` | remove a flag; saves |
+| `save_progress()` | force a save now |
+| `load_progress()` | reload from disk; returns bool |
+| `reset_progress()` / `reset()` | wipe progress **and delete the save file** |
+| `get_save_data()` / `load_save_data(d)` | the serialisable form, for a future Firestore mirror |
+
+Signals:
+
+| Signal | Fires when |
+|---|---|
+| `mission_updated(obj, have)` | progress changed — `game_ui.gd` listens |
+| `beat_started(beat)` | the current beat changed |
+| `beat_completed(beat)` | a beat just finished (once only) |
+| `objective_completed(obj)` | one objective finished |
+| `chapter_completed(chapter)` | a chapter just finished (once only) |
+| `all_missions_completed` | everything finished |
+| `flags_changed` | a flag was set or cleared |
+| `progress_changed` | anything worth persisting changed |
+
+`mission_updated` and `all_missions_completed` are kept from the old system, so
+`game_ui.gd` and any existing listener did not have to change.
+
+---
+
+## 7. Where it saves
+
+`user://progress.cfg`:
+
+```ini
+[progress]
+chapter_id = "chapter_2"
+beat_id    = "beat_1_market"
+objectives = {"found_forest": 1, "well": 1, "hassan_talk": 1}
+flags      = {"intro_seen": true, "in_melaka": true}
+updated_at = 1762594521
+```
+
+- Written automatically after every change (coalesced to one write per frame).
+- Also written when Android pauses or closes the app.
+- **Ids, not indices** — reordering beats in the Inspector cannot mis-place a save.
+- A save naming content that no longer exists is ignored, not an error.
+
+**Not yet mirrored to Firestore.** That needs rules for a `progress/{uid}` collection;
+until then the game works fully offline and the website simply has nothing to show.
+
+---
+
+## 8. What changed vs the old system
+
+| Before | Now |
+|---|---|
+| `chapters` array hardcoded with `preload()` | loaded from `res://data/story.tres` |
+| 3 × `Mission.tres` files | objectives are `StoryObjective` sub-resources |
+| `report_progress` only matched the **current** mission | matches **any** objective in the chapter |
+| Out-of-order progress silently dropped → possible softlock | recorded |
+| `interact_once` remembered in a var, lost on scene exit | persisted flag |
+| `get_save_data()` returned 3 indices, never called | returns ids + flags, called automatically |
+| Chapter card `%Progress` never written | shows `Scene 2 / 3 · 66%`, auto-unlocks when started |
+| `opening()` replayed on every launch | skipped once `intro_seen` is set |
+| `Mission`/`Chapter` `.tres` + `chapter.gd`/`mission.gd` | **legacy** — still on disk and loadable, no longer used |
+
+`singleton/Mission/mission.gd` and `chapter.gd` are kept so the old `.tres` files still
+load; nothing reads them. `interactable_area.gd` no longer exports `Mission`, so the
+`mission = ExtResource(...)` values left in the scene are ignored by Godot.
+
+---
+
+## 9. Adding a second chapter — checklist
+
+1. Add a `Marker2D` per resume point under the new chapter scene's `Markers` node.
+2. Create `data/chapter_2.tres` (`StoryChapter`): set `id`, `title`, `scene_path`.
+3. Add it to `data/story.tres` → `Chapters` → *Add Element*.
+4. Create the beats as `data/beats/beat_*.tres` and add them to that chapter's `Beats`.
+5. On the chapter select card: set `chapter_id = "chapter_2"`, assign the scene and image.
+6. Write the dialogue, calling `report_progress()` with your `target_id`s.
+7. Test: play to the middle, force-quit, relaunch, confirm you resume at the right marker.
+
+No GDScript edit and no `MissionManager` change. (Re-export the APK, though — see §9a.)
+
+---
+
+## 9a. Why Resources instead of JSON
+
+Both work, and **neither avoids a re-export**: everything under `res://` is packed into
+the APK, so changing `story.tres` needs a rebuild exactly as much as changing a `.json`
+would. Deployment is a tie.
+
+Resources win on authoring, which is where the time actually goes:
+
+| | JSON | Resources (`.tres`) |
+|---|---|---|
+| Editing | hand-typed text, commas and braces | Inspector fields with the right types |
+| Mistake | a stray comma silently loads nothing | a wrong value is rejected on load |
+| Typed fields | no — everything is a string, converted by code | yes — `required_amount` is an `int` spinbox |
+| Duplicate a beat | copy-paste and re-edit | *Duplicate* in the Inspector |
+| Diff in git | readable | readable enough |
+
+The one real JSON advantage — bulk generation from a spreadsheet — does not apply here;
+the story is hand-written.
+
+**Class map:** `StoryBook` (root) → `StoryChapter` → `StoryBeat` → `StoryObjective`, all
+in `Script/story/`. `StoryBook` is `@export chapters`, chapters are `@export beats`,
+beats are `@export objectives: Array[StoryObjective]`. Nothing reads JSON any more, and
+`story_loader.gd` has been deleted.
+
+---
+
+## 10. Verification
+
+The system was checked headlessly twice — 35 assertions for the story tree, then 61 for the Chapter 1 scene restructure, NPC fitting and trigger modes. Both tests were deleted afterwards, a third run (26 assertions) covered the floating arrow and chapter replay, and a fourth (20) covered night scoping and the aliased waypoint targets.
+
+- `story.tres` casts to `StoryBook`; 1 chapter, 3 beats, ids/titles/markers correct
+- the beat `target_id`s match what the `.dialogue` files actually call
+- typed arrays survived serialisation (`objectives[0] is StoryObjective`)
+- `have` is **not** an exported property, so it cannot leak into the `.tres`
+- starts on `beat_1_forest`, HUD shows the first objective
+- **out-of-order**: reporting `hassan_talk` first records it and still stays on beat 1
+- 1 of 3 objectives → 33%; completing beat 1 advances to beat 2
+- chapter completion + `is_finished()` work
+- save → wipe memory → reload restores the finished state
+- `reset_progress()` clears progress
+- with everything complete, `get_resume_marker()` still returns `MC_pos`
+
+Re-run any time with:
+
+```powershell
+godot --headless --path <project> "res://Game/Chapter_Scene/Chapter 1/chapter_1_scene.tscn" --quit-after 5
+```
+
+If a resource fails to load, `MissionManager.load_story()` prints a
+`MissionManager: … is missing` / `… is not a StoryBook` error instead of crashing.
+
+---
+
+## 11. Aiming the waypoint at an area instead of an NPC
+
+`waypoint.set_target(new_target : Node2D = null)` accepts **any** `Node2D` — and an
+`InteractableArea` is an `Area2D`, which *is* a `Node2D`. So there is nothing to change
+in the waypoint itself; you only have to hand it a different node.
+
+```
+$> waypoint.set_target(Chapter1Scene.get_node("Prologue item/InteractableArea"))
+$> waypoint.set_target()          # no argument = hide it
+```
+
+`Chapter1Scene` is an existing dialogue alias pointing at the chapter root, so that line
+works today with no scene editing. `get_node()` returns a plain `Node` to the parser, but
+the object really is an `Area2D`, so the `Node2D` parameter accepts it.
+
+### The nicer way — give the area an alias
+
+Untyped `get_node("...")` paths break silently if you rename or reparent a node. A
+`DialogueStateContext` child turns it into a name the dialogue (and the scene tree) can
+check:
+
+1. Select the `InteractableArea` node in `chapter_1_scene.tscn`.
+2. *Add Child Node* → `DialogueStateContext` (same script the NPCs use).
+3. Set `alias = "PerigiArea"` and `target = NodePath("..")` — `..` is the area itself,
+   exactly how `NilamNPC`'s context works on the `NPC` node.
+4. In the dialogue:
+
+```
+$> waypoint.set_target(PerigiArea)
+```
+
+Now renaming the area is caught by the editor instead of silently aiming at nothing.
+
+**Chapter 1 already has these.** Its triggers are aliased, so dialogue just uses the name:
+
+| Alias | Node |
+|---|---|
+| `NilamArea` | `Triggers/Area_NilamAppear` |
+| `PerigiArea` | `Triggers/Area_Perigi` |
+| `PakDaudArea` | Pak Daud's own trigger (child of the NPC) |
+
+```
+$> waypoint.set_target(NilamArea)
+$> waypoint.set_target(PakDaudArea)
+$> waypoint.set_target()          # hide
+```
+
+Do **not** use `get_node("...")` in a `$>` line. Dialogue Manager has its own expression
+resolver, and an aliased name is the form it is built for.
+
+### Things that will bite you
+
+- **A child area renders in the same place as its parent NPC.** `Pak_Daud`'s area is a
+  child of `Map2/NPC_PakDaud`, so pointing at the area and pointing at the NPC put the
+  arrow in the identical spot. Pointing at an *area* only looks different when the area
+  is offset from the NPC — e.g. the well trigger, `Prologue item/InteractableArea` at
+  `(-784, -1562)`, which is nowhere near Nilam.
+- **The goal follows the target every frame** (`_process` re-reads
+  `target.global_position`), so an area that moves drags the arrow with it. No cleanup
+  needed when the node is freed — but do call `set_target()` when the objective is done,
+  or the arrow keeps pointing at something that no longer matters.
+- **Any `Node2D` works**, including a `Marker2D`: `waypoint.set_target(Chapter1Scene.get_node("Markers/MC_pos"))`.
+  A non-`Node2D` (`Node`, `Control`) fails the parameter's type check.
+
+---
+
+## 12. The chapter scene layout
+
+`Game/Chapter_Scene/Chapter 1/chapter_1_scene.tscn` — one shape for every chapter:
+
+```
+Chapter 1 Scene        Node2D, y_sort_enabled
+├─ Bg                  ColorRect (world-space black backdrop)
+├─ World               Node2D, y_sorted
+│  ├─ Prologue Map     map instance
+│  ├─ Chapter 1 Map    map instance
+│  └─ Collision        TileMapLayer, invisible, only for walls
+├─ Entities            Node2D, y_sorted
+│  ├─ Player           + Waypoint child
+│  ├─ NPC_Nilam        + DialogueStateContext (alias "NilamNPC")
+│  ├─ NPC_PakDaud      + DialogueStateContext (alias "Pak_Daud")
+│  │  └─ InteractableArea  (his trigger follows him)
+│  └─ NPC_Sultan
+├─ Triggers            Node2D
+│  ├─ Area_NilamAppear WALK_IN
+│  └─ Area_Perigi      PRESS_INTERACT, "Examine"
+├─ Markers             Node2D   Start_pos · Perigi_pos · MC_pos · Nilam_pos
+├─ Camera
+├─ DialogueStateContext  alias "Chapter1Scene"
+└─ Game UI             CanvasLayer
+```
+
+**Why `Player` lives inside `Entities`.** `y_sort_enabled` sorts a node's *direct
+children* by their own `position.y`. A wrapper becomes a single sort point at its own Y, so
+NPCs in their own container would always draw in front of the player in the forest (all
+negative Y) and behind him in Melaka (all positive Y). Player and NPCs must be siblings
+under one sorted parent to interleave correctly.
+
+**Trigger names are also flag keys.** `once_key()` falls back to the node path, so renaming
+an area would orphan its "already seen" flag. Every trigger therefore sets `once_flag`
+explicitly in the Inspector.
+
+---
+
+## 13. Two ways to start a dialogue
+
+`InteractableArea` (`Game/Component/Interactable Area/`) is the single trigger component:
+
+| `activation` | Fires when | Use for |
+|---|---|---|
+| `WALK_IN` | the player steps into the shape | appearance cutscenes, ambushes, scripted beats |
+| `PRESS_INTERACT` | the player presses interact while inside | talking to people, examining objects |
+
+`PRESS_INTERACT` shows a button in the Game UI labelled with `interact_name` ("Talk",
+"Examine"). Space or E does the same on desktop. Nothing appears if the trigger is already
+used up.
+
+**Other fields**
+
+| Field | Meaning |
+|---|---|
+| `interact_name` | prompt label; ignored by `WALK_IN` |
+| `interact_once` | remember that this conversation happened |
+| `once_flag` | explicit flag key; empty = derived from the node path |
+| `npc` | whose position the camera frames between player and NPC during the dialogue |
+
+**Arming.** A trigger ignores its first `body_entered` for two physics frames. Without that,
+a resume marker sitting inside a trigger (`Perigi_pos` is exactly on `Area_Perigi`) would
+fire the dialogue the instant the scene loads.
+
+**Order of operations in `play()`:** start the balloon → wait for `dialogue_ended` → set
+`interacted` → write the flag. The flag is written last on purpose: a dialogue cut short by
+a crash or a dropped connection does not burn the trigger.
+
+---
+
+## 14. NPC sprite exports
+
+Art sizes are not uniform (`1aiman` 123x112, `1nilam` 94x107, `1pak daud` 93x129), so one
+baked scale/offset cannot foot-align all of them. The NPC node derives everything from the
+texture instead.
+
+| Field | Default | Meaning |
+|---|---|---|
+| `sprite_texture` | `1aiman.png` | Art for this NPC. Assigning it re-fits immediately and previews in the editor. |
+| `sprite_target_height` | `78` | Drawn height in pixels. `scale = target_height / texture.height`; `offset.y = -texture.height / 2` lands the feet on the node origin. |
+| `sprite_flip_h` | `false` | For art authored facing right. |
+| `npc_name` | `"NPC"` | Used in warnings. |
+
+`Fit Sprite` is a tool button in the Inspector for re-fitting by hand.
+
+---
+
+## 15. The floating interact arrow
+
+A `PRESS_INTERACT` trigger spawns a small bobbing arrow above itself while the player is
+standing inside it — `Game/Component/Interactable Area/interact_prompt.tscn`. The hand
+button in the Game UI still appears at the same time; the arrow is what tells the player
+*where* the thing is.
+
+| Field on the trigger | Default | Meaning |
+|---|---|---|
+| `prompt_offset` | `(0, -78)` | Where the arrow sits relative to the trigger. Negative Y = above. Lower it for short objects, raise it for tall ones. |
+| `show_prompt` | `true` | Untick to rely on the Game UI button alone. |
+
+The arrow hides itself when the dialogue starts, when the player leaves, and once the
+trigger has been used up (`interact_once` + flag). `WALK_IN` triggers never show one.
+
+Edit `interact_prompt.tscn` for the look: `bob_height`, `bob_speed`, `pop_in`, and the
+`Arrow` Sprite2D's texture/scale/rotation.
+
+---
+
+## 16. Replaying a chapter
+
+**Entering a chapter that is already finished starts it over.** The chapter scene calls
+`MissionManager.begin_chapter(chapter_id)` on load, which — only when that chapter is
+complete — calls `restart_chapter()`:
+
+1. every objective in the chapter goes back to 0
+2. every flag listed in the chapter's `reset_flags` is deleted
+3. completion announcements are rebuilt, so the beat/chapter signals can fire again
+
+Because the objectives are zeroed, the current beat becomes Beat 1, so
+`get_resume_marker()` returns the first beat's marker and the intro dialogue plays again.
+Nothing has to be special-cased in the chapter script.
+
+**Why `reset_flags` matters.** Triggers remember "already seen" as a saved flag. Without
+clearing those, a replay would walk through a silent chapter. List every flag the chapter
+touches — `once_flag`s on its triggers plus anything set by `MissionManager.set_flag()`
+in its dialogue. `chapter_1` uses:
+
+```
+intro_seen, in_melaka, area_nilam_appear, area_perigi, pak_daud_done
+```
+
+**Manual replay.** For a "Replay chapter" button, call
+`MissionManager.restart_chapter("chapter_1")` then change scene. `begin_chapter()` is the
+automatic version and returns `true` only when it actually reset something, so it is safe
+to call on every entry.
+
+Other chapters are never touched.
+
+---
+
+## 17. Night mode (forest only)
+
+`Prologue Map` owns the night look: `prologue_map.gd` sets **`modulate` on itself**, so the
+tint covers that map and nothing else.
+
+```gdscript
+prologue_map.set_night(true)    # forest at night
+prologue_map.set_night(false)   # daytime
+```
+
+`change_enviroment()` still exists as a toggle for the editor tool button, but prefer
+`set_night()` — it is a *set*, not a flip.
+
+**`chapter_1_scene.gd`** calls `set_night(true)` in `opening()` and `set_night(false)` in
+`transport_to_melaka()`.
+
+Two things this replaced:
+
+| Before | After |
+|---|---|
+| A `CanvasModulate` inside the prologue map | Deleted. A CanvasModulate tints the **whole canvas**, so "night" also darkened the Melaka map, every NPC and the player |
+| A toggle | Explicit state. A toggle made the result depend on how many times it ran: `opening()` flipped it once, `transport_to_melaka()` twice — but resuming straight into Melaka only ran once, leaving permanent night over Melaka |
+
+**Not tinted, on purpose:** the player and NPCs live under `Entities`, not inside the map.
+If a dark forest with bright characters looks wrong to you, add them to the same tint in
+`chapter_1_scene.gd` — the map-only version keeps it exactly where you asked for it.
