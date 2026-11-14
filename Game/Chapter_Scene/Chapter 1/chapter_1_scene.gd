@@ -40,7 +40,13 @@ func _ready() -> void:
 ## current Beat expect the player to stand?
 func _resume_or_open() -> void:
 	var env := MissionManager.get_resume_env()
-	if env == "melaka" or MissionManager.has_flag(FLAG_IN_MELAKA):
+	var in_melaka: bool = env == "melaka" or MissionManager.has_flag(FLAG_IN_MELAKA)
+
+	# Night belongs to the forest. Setting it from the resume state means a load
+	# can never inherit the wrong lighting, whichever order things ran in.
+	prologue_map.set_night(not in_melaka)
+
+	if in_melaka:
 		transport_to_melaka()
 
 	_move_to_marker(MissionManager.get_resume_marker())
@@ -84,5 +90,9 @@ func transport_to_melaka() -> void:
 	npc.global_position = nilam_pos.global_position
 	MissionManager.set_flag(FLAG_IN_MELAKA, true)
 
-func chapter_end():
+
+## Called from the last line of melaka 1.dialogue. Closes the chapter out: the
+## final objective, then the end screen.
+func chapter_end() -> void:
+	await SceneTransition.fade_out()
 	SceneTransition.change_scene_to_packed(Global.CHAPTER_END)

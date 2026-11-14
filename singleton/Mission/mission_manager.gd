@@ -21,9 +21,7 @@ extends Node
 ## Persistence is local (user://progress.cfg). No Firebase here — this node stays
 ## offline-safe and testable. Mirror it to Firestore from a connector once the
 ## `progress` collection has rules.
-
 signal mission_updated(mission, current)      # kept: game_ui.gd listens to this
-signal mission_completed(mission)
 signal chapter_completed(chapter)
 signal all_missions_completed
 
@@ -40,6 +38,11 @@ const STORY_PATH := "res://data/story.tres"
 
 const SAVE_PATH := "user://progress.cfg"
 const SAVE_SECTION := "progress"
+
+## Bumped whenever the story tree changes shape. A save written by an older
+## version is discarded instead of being reinterpreted against a different
+## chapter — that mismatch is what "corrupt save" actually looks like.
+const SAVE_VERSION := 2
 
 ## Array[StoryChapter] from story.tres.
 var chapters: Array = []
@@ -350,6 +353,7 @@ func save_progress() -> void:
 		return
 	var data := get_save_data()
 	var cfg := ConfigFile.new()
+	cfg.set_value(SAVE_SECTION, "version", SAVE_VERSION)
 	cfg.set_value(SAVE_SECTION, "chapter_id", data["chapter_id"])
 	cfg.set_value(SAVE_SECTION, "beat_id", data["beat_id"])
 	cfg.set_value(SAVE_SECTION, "objectives", data["objectives"])
@@ -364,11 +368,41 @@ func load_progress() -> bool:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:
 		return false
+
+	# A save from a different story layout cannot be trusted: the objective ids
+	# and beat markers may no longer mean the same thing. Throw it away.
+	var version := int(cfg.get_value(SAVE_SECTION, "version", -1))
+	if version != SAVE_VERSION:
+		push_warning("MissionManager: discarding save version %d (current %d)" % [version, SAVE_VERSION])
+		wipe_save_file()
+		return false
+
 	load_save_data({
 		"objectives": cfg.get_value(SAVE_SECTION, "objectives", {}),
 		"flags": cfg.get_value(SAVE_SECTION, "flags", {}),
 	})
 	return true
+
+
+## Deletes user://progress.cfg and nothing else.
+func wipe_save_file() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+
+
+## True when there is real progress on disk for this chapter. The chapter card
+## uses it to decide whether to ask "continue or start over".
+func has_save_for(chapter_id: String) -> bool:
+	var chapter = chapter_by_id(chapter_id)
+	if chapter == null or not FileAccess.file_exists(SAVE_PATH):
+		return false
+	for objective in chapter.all_objectives():
+		if objective.have > 0:
+			return true
+	for flag_name in chapter.reset_flags:
+		if flags.get(flag_name, false) == true:
+			return true
+	return chapter.is_complete()
 
 
 ## Coalesces multiple changes in one frame into a single write.
@@ -387,8 +421,7 @@ func _flush_save() -> void:
 
 ## Wipes progress and deletes the save file. `reset()` kept as the old name.
 func reset_progress() -> void:
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	wipe_save_file()
 	for c in chapters:
 		for o in c.all_objectives():
 			o.have = 0

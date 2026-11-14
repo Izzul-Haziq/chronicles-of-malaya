@@ -10,7 +10,7 @@ var QUIZ_TEST = load("uid://dlqisbfgjajuv")
 var QUIZ_GAME = load("uid://bi357ay4m8ue")
 var QUIZ_MANAGE = load("uid://bbjear3n8q8x")
 var QUIZZES = load("uid://bqc6saalhctj1")
-var CHAPTER_END = load("uid://cunkv1ir2pd4f")
+var CHAPTER_END = load("res://Game/end_UI/chapter_end.tscn")
 
 var mc_name : String = "Aiman"
 
