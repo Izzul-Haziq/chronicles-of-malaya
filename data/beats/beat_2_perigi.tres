@@ -1,20 +1,17 @@
-[gd_resource type="Resource" script_class="StoryBeat" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://kmgaallqge8o"]
 
-[ext_resource type="Script" path="res://Script/story/story_beat.gd" id="1_beat"]
-[ext_resource type="Script" path="res://Script/story/story_objective.gd" id="2_obj"]
+[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
 
 [sub_resource type="Resource" id="obj_well"]
 script = ExtResource("2_obj")
 id = "well"
-text = "Bercakap dengan Nilam"
+text = "Memeriksa perigi lama itu"
 target_id = "well"
-required_amount = 1
-required = true
 
 [resource]
 script = ExtResource("1_beat")
 id = "beat_2_perigi"
 title = "Perigi Hikayat"
 resume_marker = "Perigi_pos"
-resume_env = ""
 objectives = Array[ExtResource("2_obj")]([SubResource("obj_well")])

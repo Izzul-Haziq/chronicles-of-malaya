@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dlj8d6dwal2dc"]
+
+[ext_resource type="Script" uid="uid://0txrom2naag2" path="res://Game/Component/drag_drop/drop_zone.gd" id="1_zone"]
+
+[node name="DropZone" type="Control" unique_id=593451464]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 80.0
+mouse_filter = 2
+script = ExtResource("1_zone")
+
+[node name="Hint" type="Label" parent="." unique_id=2049534177]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -59,7 +59,7 @@ size = Vector2(180, 20)
 size = Vector2(44, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l8rjg"]
-size = Vector2(90, 302)
+size = Vector2(44, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
 size = Vector2(722, 40)
@@ -331,7 +331,6 @@ interact_once = true
 once_flag = "talk_bendahara"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Bendahara"
-npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Bendahara/InteractableArea" unique_id=107168735]
 shape = SubResource("RectangleShape2D_cm5mj")
@@ -359,7 +358,6 @@ interact_once = true
 once_flag = "talk_sultan"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "sultan"
-npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Sultan/InteractableArea" unique_id=95388347]
 shape = SubResource("RectangleShape2D_2u4xk")
@@ -397,7 +395,6 @@ interact_once = true
 once_flag = "talk_nilam2"
 dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "Nilam2"
-npc = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_Nilam2/InteractableArea" unique_id=926834802]
 shape = SubResource("RectangleShape2D_aaiyy")
@@ -434,7 +431,6 @@ interact_once = true
 once_flag = "area_perigi"
 dialogue_resource = ExtResource("8_g3qfd")
 dialogue_cue = "perigi"
-activation = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Area_Perigi" unique_id=2094225983]
 position = Vector2(-1, -2)
