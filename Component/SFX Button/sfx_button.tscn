@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvgaesxfmvepq"]
 
 [ext_resource type="Script" uid="uid://b5hv4dcxno0t7" path="res://Component/SFX Button/sfx_button.gd" id="1_wwxpe"]
-[ext_resource type="AudioStream" uid="uid://k6sv3t8yxjh5" path="res://src/Local/Audio/SFX/clickSFX.wav" id="2_ptxm4"]
+[ext_resource type="AudioStream" uid="uid://g41poyaue5i1" path="res://src/Local/Audio/SFX/pop_sfx.wav" id="2_ptxm4"]
 
 [node name="SFX_button" type="Node" unique_id=2081772962]
 script = ExtResource("1_wwxpe")

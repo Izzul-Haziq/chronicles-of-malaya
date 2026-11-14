@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bifa2uulknn6t" path="res://Quiz/Quiz_UI/Answer Option/answer_option.gd" id="1_88fly"]
 [ext_resource type="FontFile" uid="uid://batt3fv61uebp" path="res://src/Local/Font/DejaVuSans.ttf" id="2_5rk4l"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_8iwvv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8iwvv"]
 
@@ -70,6 +71,8 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
+
+[node name="SFX_button" parent="Button" unique_id=2081772962 instance=ExtResource("2_8iwvv")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1945663167]
 layout_mode = 2

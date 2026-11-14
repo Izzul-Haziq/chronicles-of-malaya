@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvlik6jjhq41v"
+path="res://.godot/imported/Quiz Time!.mp3-270183a0710557030b81267268071dfd.mp3str"
+
+[deps]
+
+source_file="res://src/Local/Audio/Music/Quiz Time!.mp3"
+dest_files=["res://.godot/imported/Quiz Time!.mp3-270183a0710557030b81267268071dfd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://v7yjsv023ljn"]
 
 [ext_resource type="Script" uid="uid://cvasec3285dlv" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.gd" id="1_hist"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_tvnrh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sheet"]
 bg_color = Color(0.118, 0.098, 0.129, 0.99)
@@ -164,6 +165,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_close")
 theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
 text = "Close"
+
+[node name="SFX_button" parent="Sheet/Pad/VBox/Header/CloseButton" unique_id=2081772962 instance=ExtResource("2_tvnrh")]
 
 [node name="SubtitleLabel" type="Label" parent="Sheet/Pad/VBox" unique_id=729885797]
 unique_name_in_owner = true
