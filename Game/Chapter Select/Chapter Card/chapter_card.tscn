@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ws4mqtr18qnj" path="res://Game/Chapter Select/Chapter Card/chapter_card.gd" id="1_43wdk"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="1_qbrv5"]
 [ext_resource type="Texture2D" uid="uid://b56a3ltct546d" path="res://src/Local/UI/construction.png" id="3_j88gr"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_gkj5t"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x3qhv"]
 
@@ -184,5 +185,7 @@ grow_vertical = 2
 mouse_filter = 1
 theme = SubResource("Theme_l8rjg")
 flat = true
+
+[node name="SFX_button" parent="Enter" unique_id=2081772962 instance=ExtResource("4_gkj5t")]
 
 [connection signal="pressed" from="Enter" to="." method="_on_enter_pressed"]

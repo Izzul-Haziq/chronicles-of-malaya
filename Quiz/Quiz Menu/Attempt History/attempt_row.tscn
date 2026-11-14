@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpjuyomjeo1ew"]
 
 [ext_resource type="Script" uid="uid://cng3n2hh4q56r" path="res://Quiz/Quiz Menu/Attempt History/attempt_row.gd" id="1_row"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="2_8f385"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
 content_margin_left = 12.0
@@ -104,3 +105,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "Review"
+
+[node name="SFX_button" parent="Box/ReviewButton" unique_id=2081772962 instance=ExtResource("2_8f385")]

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_o3alg"]
 [ext_resource type="PackedScene" uid="uid://cpdtcl07p37xw" path="res://Game/Chapter_Scene/Chapter 1/chapter_1_scene.tscn" id="4_o3alg"]
 [ext_resource type="Texture2D" uid="uid://u61xnuievl8g" path="res://Game/Chapter_Scene/src/icon for chapter.png" id="4_v1ken"]
+[ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="7_ihvvy"]
 
 [node name="ChapterSelect" type="Control" unique_id=1351415803]
 layout_mode = 3
@@ -74,5 +75,7 @@ icon = ExtResource("2_hdvin")
 flat = true
 expand_icon = true
 metadata/_edit_use_anchors_ = true
+
+[node name="SFX_button" parent="BackButton" unique_id=2081772962 instance=ExtResource("7_ihvvy")]
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

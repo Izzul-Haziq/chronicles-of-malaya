@@ -98,3 +98,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sye2a")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rg2ri")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_x3qhv")
 text = "Back"
+
+[node name="SFX_button" parent="MarginContainer/VBoxContainer/BackButton" unique_id=222070325 instance=ExtResource("4_hmmtj")]
