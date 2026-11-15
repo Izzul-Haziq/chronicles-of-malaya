@@ -3511,8 +3511,7 @@ flip_h = true
 
 [node name="Group710" type="Sprite2D" parent="NPC sprites" unique_id=934901782]
 y_sort_enabled = true
-position = Vector2(-111, -228)
+position = Vector2(-426, -226)
 scale = Vector2(0.15053786, 0.13872997)
 texture = ExtResource("33_k65do")
 offset = Vector2(0, -200)
-flip_h = true
