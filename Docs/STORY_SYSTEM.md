@@ -754,6 +754,21 @@ stale in a way that matters.
 * `MissionManager.progress_changed` → marks dirty; a write happens **5 s later**
   (`PUSH_DEBOUNCE`), so a whole conversation is one document write.
 
+**One device, several accounts.** `user://progress.cfg` belongs to the *device*, not to the
+account, so the save carries an `owner` key next to `schema`. On sign-in,
+`ProgressSync.account_action()` decides:
+
+| Save owner | Cloud copy | Result |
+|---|---|---|
+| the account signing in | any | merge (normal multi-device case) |
+| nobody yet (played offline) | none | adopt the local progress into the account |
+| nobody yet (played offline) | exists | **discard** the local file — the cloud copy wins |
+| a different account | any | **discard** the local file, start the new account clean |
+
+Discarding means: file deleted, objectives/flags/stats cleared, owner stamped. Without this,
+the second student to sign in on a shared phone would inherit the first one's chapter *and*
+have it pushed into their own cloud document.
+
 **Conflict rule: merge by max.** Not "newest device wins". Every mergeable field is
 monotonic in the direction that protects the player:
 
@@ -791,4 +806,34 @@ always the one the game plays from.
 The printable student report (`#/report/student?uid=…`) gained a **Story progress** table:
 percent, scenes, current scene, playtime, last played, completed. Objectives are left out on
 purpose — a parent reading a PDF does not want 12 internal ids.
+
+---
+
+## 23. Publishing an update without a deploy
+
+The game checks two sources at launch, in order:
+
+1. **`appConfig/version` in Firestore** — editable from the dashboard (Admin → *App update*).
+2. `version.json` on the hosting site — the old static file, kept as the fallback.
+
+So forcing an update, or putting the game into maintenance, is now a form and a confirm
+dialog rather than editing a file and running `firebase deploy`.
+
+| Field | Meaning |
+|---|---|
+| `min_version` | a build older than this is asked to update |
+| `latest_version` | the version the prompt points at |
+| `force_update` | on → the build must reach `latest_version`, not just `min_version` |
+| `maintenance` | on → every build that checks in is blocked |
+| `maintenance_message` | the line shown while blocked |
+| `changelog` / `download_url` | what the prompt shows and where it links |
+
+The read is a plain HTTPS GET against the Firestore REST API with the public web key — no
+sign-in, because the check happens before login. The rules allow `get` on that one document
+and nothing else, and every failure falls back to `version.json`, then to "let them play".
+`VersionChecker.source` says which one answered.
+
+**Note:** builds exported before this change still read only `version.json`. Ship the file
+once for them, or make them the minimum version.
+
 

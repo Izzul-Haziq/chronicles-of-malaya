@@ -26,12 +26,12 @@ wipes it (the suites need a clean slate), and copies it back at the end. You wil
 |---|---|
 | `test_story_dialogue.gd` | 8 beats and their titles, every beat's marker exists in the scene, every `report_progress()` target has a matching objective, every `set_target()` alias resolves, no duplicate dialogue alias |
 | `test_save_progress.gd` | the `SAVE_VERSION` gate discards old saves, `has_save_for()`, `restart_chapter()` clears the chapter's objectives and its `reset_flags` but nothing else, `begin_chapter()` leaves a live chapter alone |
-| `test_progress_sync.gd` | the save document (`schema` 3, per-chapter stats, report payload shape), that a `schema` 2 file is discarded, that a replay keeps `best_percent`, and `ProgressSync.merge()` — max per objective / percent / playtime, earliest timestamps, OR-ed flags, idempotent |
+| `test_progress_sync.gd` | the save document (`schema` 3, per-chapter stats, report payload shape), that a `schema` 2 file is discarded, that a replay keeps `best_percent`, `ProgressSync.merge()` (max per objective / percent / playtime, earliest timestamps, OR-ed flags, idempotent), and the account-ownership rule — a second account on the same device starts clean instead of inheriting the first one's chapter |
 | `test_chapter_scene.gd` | scene layout, NPC sprite auto-fit, trigger modes, the floating arrow (only on NPCs, parented to them, follows them), night state and its idempotence |
 | `test_ui_screens.gd` | the start prompt (Continue offered/hidden correctly), the end screen labels, recap, stats and buttons, and that its panel fits a 640×360 screen |
 | `test_drag_drop.gd` | the minigame's zones and chips sit at the same canvas positions at every aspect ratio, and no chip overlaps another |
 
-323 checks in total, about one second.
+343 checks in total, about one second.
 
 ## When to run them
 

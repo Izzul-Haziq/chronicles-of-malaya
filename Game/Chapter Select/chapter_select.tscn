@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b3vq5ld2qhvqp" path="res://Game/Chapter Select/Chapter Card/chapter_card.tscn" id="1_16daw"]
 [ext_resource type="Script" uid="uid://dpvph6pxc3v0r" path="res://Game/Chapter Select/chapter_select.gd" id="1_ij2bu"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_ira1p"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="2_hdvin"]
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_o3alg"]
 [ext_resource type="PackedScene" uid="uid://cpdtcl07p37xw" path="res://Game/Chapter_Scene/Chapter 1/chapter_1_scene.tscn" id="4_o3alg"]
@@ -15,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ira1p")
 script = ExtResource("1_ij2bu")
 
 [node name="BlurBG" parent="." unique_id=1037318395 instance=ExtResource("2_o3alg")]
@@ -45,8 +47,8 @@ theme_override_constants/separation = 30
 layout_mode = 2
 Chapter_Image = ExtResource("4_v1ken")
 Chapter_name = "Chapter 1: Warisan Negara  Bangsa"
-chapter_id = "chapter_1"
 Chapter_Scene = ExtResource("4_o3alg")
+chapter_id = "chapter_1"
 
 [node name="ChapterCard2" parent="ScrollContainer/HBoxContainer" unique_id=1665892204 instance=ExtResource("1_16daw")]
 layout_mode = 2

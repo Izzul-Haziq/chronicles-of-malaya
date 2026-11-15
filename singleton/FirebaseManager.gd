@@ -252,6 +252,9 @@ func logout_account() -> void:
 	UserData.clear()
 	clear_parsed_data()
 	Current_Join_Code = ""
+	# Stop ProgressSync: without this it would keep pushing the signed-out
+	# student's progress at the next account's document.
+	uid = ""
 	print("Logged out and userdata wiped")
 	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 

@@ -57,6 +57,11 @@ var flags: Dictionary = {}
 ##   { best_percent, started_at, last_played_at, completed_at, play_seconds }
 var chapter_stats: Dictionary = {}
 
+## The account that owns `user://progress.cfg` on this device, or "" when nobody
+## who has ever signed in wrote it. Local only — it is *not* part of the pushed
+## document, so one student's chapter can never be merged into another's.
+var save_owner: String = ""
+
 var _save_queued: bool = false
 ## Wall-clock anchor for playtime, 0 when not playing.
 var _play_started_ms: int = 0
@@ -463,6 +468,7 @@ func save_progress() -> void:
 	var data := get_save_data()
 	var cfg := ConfigFile.new()
 	cfg.set_value(SAVE_SECTION, "schema", data["schema"])
+	cfg.set_value(SAVE_SECTION, "owner", save_owner)
 	cfg.set_value(SAVE_SECTION, "updated_at", data["updated_at"])
 	cfg.set_value(SAVE_SECTION, "flags", data["flags"])
 	cfg.set_value(SAVE_SECTION, "chapters", data["chapters"])
@@ -484,6 +490,7 @@ func load_progress() -> bool:
 		wipe_save_file()
 		return false
 
+	save_owner = String(cfg.get_value(SAVE_SECTION, "owner", ""))
 	load_save_data({
 		"chapters": cfg.get_value(SAVE_SECTION, "chapters", {}),
 		"flags": cfg.get_value(SAVE_SECTION, "flags", {}),
@@ -573,6 +580,40 @@ func wipe_save_file() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 
 
+# ---------------------------------------------------------------- account owner
+# `user://progress.cfg` is per *device*, not per account. Without this, the second
+# student to sign in on a shared phone would inherit the first one's chapter — and
+# worse, it would be pushed into their cloud document.
+
+## Stamps the save as belonging to `uid` and persists that immediately.
+func take_ownership(uid: String) -> void:
+	if uid == "" or save_owner == uid:
+		return
+	save_owner = uid
+	save_progress()
+
+
+## Throws away whatever is on this device and starts `uid` clean. Used when a
+## different account signs in than the one that wrote the file.
+func discard_for_new_account(uid: String) -> void:
+	wipe_save_file()
+	_clear_progress_in_memory()
+	save_owner = uid
+	save_progress()
+	_refresh_signals()
+	progress_changed.emit()
+
+
+func _clear_progress_in_memory() -> void:
+	for c in chapters:
+		for o in c.all_objectives():
+			o.have = 0
+	flags.clear()
+	chapter_stats.clear()
+	_announced.clear()
+	_play_started_ms = 0
+
+
 ## True when there is real progress on disk for this chapter. The chapter card
 ## uses it to decide whether to ask "continue or start over".
 func has_save_for(chapter_id: String) -> bool:
@@ -612,6 +653,7 @@ func reset_progress() -> void:
 	chapter_stats.clear()
 	_play_started_ms = 0
 	_announced.clear()
+	save_owner = ""
 	_refresh_signals()
 	progress_changed.emit()
 
