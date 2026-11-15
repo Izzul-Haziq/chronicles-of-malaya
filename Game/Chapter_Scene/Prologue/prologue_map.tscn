@@ -1706,6 +1706,10 @@ sources/11 = SubResource("TileSetAtlasSource_5edqe")
 y_sort_enabled = true
 script = ExtResource("1_ms1p3")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.3998587, 0.42706162, 0.7404881, 1)
+
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1462822577]
 z_index = -1
 y_sort_enabled = true
@@ -1721,10 +1725,6 @@ tile_set = SubResource("TileSet_vtpqy")
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAfARcAAgAAAAAAAACvASQAAwAAAAAAAACBADsACwAAAAAAAACDAD0ACwAAAAAAABCAAD4ACwAAAAAAAAALAUkACwAAAAAAAAAOAUoACwAAAAAAABALAUoACwAAAAAAAADGADcABAADAAAAAAC0ADkABAADAAAAAAC0ADcABAADAAAAAACbAC4ABAADAAAAAACnACAACwAAAAAAAACoABwACwAAAAAAABARAUoAAgAAAAAAAABcAUUAAgAAAAAAAAC+ADoAAgARAAkAAACKADwAAgARAAkAAAA/AS8AAgARAAkAAACeACIAAgAAAAAAAAD4AEAAAgARAAkAAADgACEAAgARAAkAAAA=")
 tile_set = SubResource("TileSet_h12el")
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1606821685]
-visible = false
-color = Color(0.3998587, 0.42706162, 0.7404881, 1)
 
 [node name="PerigiMarker" type="Node2D" parent="." unique_id=859416318]
 position = Vector2(6902, 629)

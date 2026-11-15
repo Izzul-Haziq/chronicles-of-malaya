@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://bbvikswrr8g7d"]
+
+[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="obj_hulubalang_talk"]
+script = ExtResource("2_obj")
+id = "hulubalang_talk"
+text = "Mengunjungi Istana"
+target_id = "hulubalang_talk"
+
+[resource]
+script = ExtResource("1_beat")
+id = "beat_6_gate"
+title = "Gerbang Istana"
+resume_marker = "Hulubalang_pos"
+resume_env = "melaka"
+objectives = Array[ExtResource("2_obj")]([SubResource("obj_hulubalang_talk")])

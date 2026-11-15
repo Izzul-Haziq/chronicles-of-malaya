@@ -12,6 +12,7 @@ class_name GameCamera
 @export_group("Zoom")
 @export var normal_zoom: Vector2 = Vector2.ONE
 @export var zoomed_zoom: Vector2 = Vector2(1.75, 1.75)
+@export var zoomed_out_zoom: Vector2 = Vector2(0.6, 0.6)
 @export var zoom_speed: float = 6.0
 
 ## The player (default follow target). Set this on spawn.
@@ -88,16 +89,22 @@ func stop_follow() -> void:
 func is_following_override() -> bool:
 	return is_instance_valid(_follow_override)
 
-## Pans to `pos`. `zoom_in` = true zooms in, false keeps/returns to normal zoom.
-func pan_to(pos: Vector2, duration: float = 1.0, zoom_in: bool = true) -> void:
+## Pans to `pos`. `zoom_in` = true zooms in, false returns to normal zoom.
+## `custom_zoom` (optional) overrides both, e.g. Vector2(0.5, 0.5) to zoom out.
+func pan_to(pos: Vector2, duration: float = 1.0, zoom_in: bool = true, custom_zoom: Vector2 = Vector2.ZERO) -> void:
 	following = false
-	_zoom_goal = zoomed_zoom if zoom_in else normal_zoom
+	if custom_zoom != Vector2.ZERO:
+		_zoom_goal = custom_zoom
+	else:
+		_zoom_goal = zoomed_zoom if zoom_in else normal_zoom
 	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(self, "global_position", pos, duration)
 	await tw.finished
 
-func focus_on(pos: Vector2, duration: float = 1.0) -> void:
-	await pan_to(pos, duration, true)
+## Convenience: pan and zoom OUT (uses zoomed_out_zoom unless you pass one).
+func zoom_out_to(pos: Vector2, duration: float = 1.0, custom_zoom: Vector2 = Vector2.ZERO) -> void:
+	var z := custom_zoom if custom_zoom != Vector2.ZERO else zoomed_out_zoom
+	await pan_to(pos, duration, false, z)
 
 func return_to_player(duration: float = 1.0) -> void:
 	_follow_override = null
