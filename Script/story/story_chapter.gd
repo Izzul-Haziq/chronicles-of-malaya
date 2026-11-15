@@ -73,15 +73,27 @@ func done_count() -> int:
 	return n
 
 
+## Required objectives satisfied, for the progress report.
+func done_objectives() -> int:
+	var n := 0
+	for b in beats:
+		if b != null:
+			n += b.done_count()
+	return n
+
+
+## Required objectives in the whole chapter.
+func total_objectives() -> int:
+	var n := 0
+	for b in beats:
+		if b != null:
+			n += b.total_count()
+	return n
+
+
 ## Objective-granular 0-100, so a long Beat still visibly moves.
 func percent() -> int:
-	var total := 0
-	var done := 0
-	for b in beats:
-		if b == null:
-			continue
-		total += b.total_count()
-		done += b.done_count()
+	var total := total_objectives()
 	if total == 0:
 		return 0
-	return int(round(100.0 * float(done) / float(total)))
+	return int(round(100.0 * float(done_objectives()) / float(total)))

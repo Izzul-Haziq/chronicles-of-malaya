@@ -13,6 +13,7 @@ extends Control
 @onready var scroll: ScrollContainer = $Panel/Margin/VBox/Scroll
 @onready var chapter_select_button: Button = %ChapterSelectButton
 @onready var main_menu_button: Button = %MainMenuButton
+@onready var progress_button: Button = %ProgressButton
 
 ## The recap can be 3 lines or 12, so the panel is sized to its content instead
 ## of a fixed height — a fixed panel is either half empty or overflows.
@@ -22,6 +23,7 @@ const MAX_RECAP_HEIGHT := 150.0
 func _ready() -> void:
 	chapter_select_button.pressed.connect(_on_chapter_select)
 	main_menu_button.pressed.connect(_on_main_menu)
+	progress_button.pressed.connect(_on_progress)
 	refresh()
 
 
@@ -63,3 +65,10 @@ func _on_chapter_select() -> void:
 
 func _on_main_menu() -> void:
 	SceneTransition.change_scene_to_packed(Global.MAIN_MENU)
+
+
+func _on_progress() -> void:
+	var chapter = MissionManager.get_current_chapter()
+	if chapter == null:
+		chapter = MissionManager.chapter_by_id("chapter_1")
+	Global.open_progress_page(chapter.id if chapter != null else "")

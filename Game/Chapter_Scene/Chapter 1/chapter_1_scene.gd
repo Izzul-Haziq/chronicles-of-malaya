@@ -23,6 +23,10 @@ func _ready() -> void:
 	# and the NPC during dialogue. Nothing used to set it, so that never worked.
 	Global.player = player
 
+	# Wall-clock playtime starts here and is flushed by MissionManager on every
+	# save, so a killed process cannot lose more than the last save window.
+	MissionManager.start_play_session()
+
 	# A chapter that was already finished starts over: objectives and trigger
 	# flags are wiped, so `_resume_or_open()` below naturally lands on Beat 1 and
 	# replays the intro instead of dropping the player at the last marker.
@@ -95,9 +99,17 @@ func transport_to_melaka() -> void:
 ## Called from the last line of melaka 1.dialogue. Closes the chapter out: the
 ## final objective, then the end screen.
 func chapter_end() -> void:
+	# Bank the session before the scene change, otherwise the finish screen would
+	# report a playtime that is missing the last stretch.
+	MissionManager.stop_play_session()
 	await SceneTransition.fade_out()
 	SceneTransition.change_scene_to_packed(Global.CHAPTER_END)
-	
+
+
+func _exit_tree() -> void:
+	MissionManager.stop_play_session()
+
+
 func start_sultan_game():
 	var result: Dictionary = await DragDropBoard.play("res://Game/Component/games/Sultan_game.tscn")
 	print(result)

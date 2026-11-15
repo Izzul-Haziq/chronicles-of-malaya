@@ -77,6 +77,18 @@ func open_cct(url: String) -> void:
 	else:
 		OS.shell_open(url)  # editor / desktop fallback
 
+
+const DASHBOARD_URL := "https://chronicles-of-malaya.web.app/"
+
+
+## Opens the dashboard's story-progress page for this student. Shown even when
+## signed out — the site handles the login itself.
+func open_progress_page(chapter_id: String = "") -> void:
+	var url := DASHBOARD_URL + "#/progress"
+	if chapter_id != "":
+		url += "?chapter=" + chapter_id.uri_encode()
+	open_cct(url)
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		# Add your custom logic here (e.g., open pause menu or go to previous scene)

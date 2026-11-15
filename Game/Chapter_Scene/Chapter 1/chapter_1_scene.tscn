@@ -430,8 +430,6 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Area_Perigi" parent="Triggers" unique_id=1809897563 instance=ExtResource("11_qufys")]
 position = Vector2(-784, -1562)
-activation = 1
-interact_name = "Examine"
 interact_once = true
 once_flag = "area_perigi"
 dialogue_resource = ExtResource("8_g3qfd")

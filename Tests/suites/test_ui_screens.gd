@@ -67,6 +67,9 @@ func _test_end_screen() -> void:
 	check(screen.get_node_or_null("%Stats") is Label, "has a stats label")
 	check(screen.get_node("%ChapterSelectButton") is Button, "has a working Chapter select button")
 	check(screen.get_node("%MainMenuButton") is Button, "has a working Main menu button")
+	check(screen.get_node("%ProgressButton") is Button, "has the online progress button")
+	check(not screen.get_node("%ProgressButton").text.is_empty(),
+		"and the progress button is labelled")
 
 	var summary: String = screen.get_node("%Summary").text
 	check(summary.contains("Di dalam Hutan"), "recap lists a completed scene")

@@ -34,6 +34,10 @@ $> MissionManager.report_progress("found_forest")
 The text in quotes is the `target_id` of an Objective in `data/story.tres`. When every
 required objective of a Beat is done, the next Beat starts automatically.
 
+**Let the player see progress online** → nothing to do. Signed-in students sync to
+`progress/{uid}` a few seconds after each objective; the game's "Progress online" buttons and
+`#/progress` on the dashboard read it. See §21.
+
 ---
 
 ---
@@ -348,9 +352,10 @@ beats are `@export objectives: Array[StoryObjective]`. Nothing reads JSON any mo
 
 ## 10. Verification
 
-These checks are **kept**, not thrown away. Tests/ holds 218 regression assertions across four
-suites (story tree and dialogue wiring, saving and restart, the chapter scene, the two UI
-screens). Run them with:
+These checks are **kept**, not thrown away. `Tests/` holds 323 regression assertions across
+six suites (story tree and dialogue wiring, saving and restart, the save document and the
+cloud merge, the chapter scene, the two UI screens, the drag-and-drop minigame). Run them
+with:
 
 ```powershell
 godot --headless --path "<project>" "res://Tests/test_runner.tscn"
@@ -358,17 +363,21 @@ godot --headless --path "<project>" "res://Tests/test_runner.tscn"
 
 Exit code 0 = pass. See Tests/README.md. Your own save is backed up and restored around the run.
 
-- `story.tres` casts to `StoryBook`; 1 chapter, 3 beats, ids/titles/markers correct
+- `story.tres` casts to `StoryBook`; 1 chapter, 8 beats, ids/titles/markers correct
 - the beat `target_id`s match what the `.dialogue` files actually call
 - typed arrays survived serialisation (`objectives[0] is StoryObjective`)
 - `have` is **not** an exported property, so it cannot leak into the `.tres`
 - starts on `beat_1_forest`, HUD shows the first objective
-- **out-of-order**: reporting `hassan_talk` first records it and still stays on beat 1
-- 1 of 3 objectives → 33%; completing beat 1 advances to beat 2
+- **out-of-order**: reporting a later objective records it and still stays on beat 1
+- 1 of 12 objectives → 8%; completing beat 1 advances to beat 2
 - chapter completion + `is_finished()` work
 - save → wipe memory → reload restores the finished state
 - `reset_progress()` clears progress
-- with everything complete, `get_resume_marker()` still returns `MC_pos`
+- with everything complete, `get_resume_marker()` still returns the last marker
+- the save document has `schema` 3 and a per-chapter stats block, and a `schema` 2 file is
+  discarded
+- `ProgressSync.merge()` takes the max per objective / percent / playtime, the earliest
+  timestamp, and OR-s the flags — and merging a document with itself changes nothing
 
 Re-run any time with:
 
@@ -623,9 +632,9 @@ the second flip, leaving permanent night over everything.
 
 ## 18. Saving: version, prompt, and starting over
 
-**Save file:** `user://progress.cfg`, one section, now carrying `version = 2`.
+**Save file:** `user://progress.cfg`, one section, now carrying `schema = 3`.
 
-**Version check.** `load_progress()` compares the stored version to `SAVE_VERSION`. A save
+**Version check.** `load_progress()` compares the stored schema to `SAVE_VERSION`. A save
 from a different story layout is **deleted** rather than reinterpreted — mismatched
 objective ids are what "corrupt save" actually means. **Bump `SAVE_VERSION` whenever you add,
 remove or rename objectives, beats or flags.**
@@ -677,3 +686,109 @@ scene works for every chapter with no edits.
 | `%Summary` | one line per completed beat |
 | `%Stats` | `5 / 8 scenes · 62%` |
 | `%ChapterSelectButton` / `%MainMenuButton` | wired in `chapter_end.gd` |
+| `%ProgressButton` | opens the dashboard's story-progress page in the browser |
+
+The same button sits on the chapter-select screen (`chapter_select.tscn` → `ProgressButton`),
+so a player can check their progress without finishing a chapter first.
+
+---
+
+## 20. The save document
+
+One dictionary, used for **both** the local file and Firestore. Written by
+`MissionManager.get_save_data()`:
+
+```gdscript
+{
+  "schema": 3,
+  "updated_at": 1766400000,          # unix seconds
+  "flags": { "intro_seen": true, ... },
+  "chapters": {
+    "chapter_1": {
+      "objectives": { "found_forest": 1, "well": 2 },   # only non-zero ones
+      "best_percent": 62,          # monotonic — replaying never lowers it
+      "started_at": 1766400000,    # 0 = never
+      "last_played_at": 1766500000,
+      "completed_at": 1766600000,  # 0 = not finished
+      "play_seconds": 5400
+    }
+  }
+}
+```
+
+Ids, never indices: adding chapter 2 cannot disturb chapter 1's save, and reordering beats
+changes nothing. **Renaming an objective id orphans its saved progress** — the same rule as
+`SAVE_VERSION`.
+
+`MissionManager.get_report_data()` is the version that goes to Firestore. It has the same
+four top-level keys plus titles and totals per chapter, because the website has no
+`story.tres` to read them from:
+
+| Field | Purpose |
+|---|---|
+| `title`, `beats_total`, `objectives_total` | display only |
+| `percent`, `beats_done`, `objectives_done`, `current_beat`, `current_beat_title` | display only |
+| `best_percent`, `started_at`, `last_played_at`, `completed_at`, `play_seconds` | mergeable |
+| `objectives` | mergeable |
+| `total_percent` (top level) | display only |
+
+Anything display-only is **recomputed** from `story.tres` after a load, so it can never go
+stale in a way that matters.
+
+---
+
+## 21. Cloud sync
+
+`singleton/ProgressSync/progress_sync.gd`, registered as the autoload `ProgressSync`.
+
+| Piece | What it does |
+|---|---|
+| `FirebaseManager.push_progress(data)` | upserts `progress/{uid}` |
+| `FirebaseManager.pull_progress()` | reads `progress/{uid}` |
+| `ProgressSync.push_now()` | pushes the current save |
+| `ProgressSync.sync_on_login()` | pull → `merge()` → `load_save_data()` → push |
+
+**When it runs**
+
+* `FirebaseManager.Log_in_success` → `sync_on_login()` (the pull-and-merge).
+* `MissionManager.progress_changed` → marks dirty; a write happens **5 s later**
+  (`PUSH_DEBOUNCE`), so a whole conversation is one document write.
+
+**Conflict rule: merge by max.** Not "newest device wins". Every mergeable field is
+monotonic in the direction that protects the player:
+
+| Field | Merge |
+|---|---|
+| per-objective count | max |
+| `best_percent` | max |
+| `last_played_at` | max |
+| `play_seconds` | **max, not sum** (summing double-counts every re-sync) |
+| `started_at`, `completed_at` | earliest non-zero |
+| flags | OR |
+
+This needs no trustworthy clock, which matters on a phone.
+
+**Godot-side rules for `progress/{uid}`** (`Website/.../firestore.rules`): read for the
+student, an admin, or a teacher listed in `users/{uid}.TeacherID`; write only by the student
+and only in the shape above; delete admin-only.
+
+**Offline:** everything above is best-effort. `push_progress` returns `false` when there is
+no uid or no network, and nothing in the story system waits for it — the local save is
+always the one the game plays from.
+
+---
+
+## 22. Where the player can see progress online
+
+`#/progress` on the dashboard renders the same numbers the game has:
+
+| URL | Who |
+|---|---|
+| `#/progress` | the signed-in student's own progress |
+| `#/progress?uid=<student>` | a teacher on that student's roster, or an admin |
+| `#/progress?chapter=<id>` | highlights one chapter (what the game's button opens) |
+
+The printable student report (`#/report/student?uid=…`) gained a **Story progress** table:
+percent, scenes, current scene, playtime, last played, completed. Objectives are left out on
+purpose — a parent reading a PDF does not want 12 internal ids.
+
