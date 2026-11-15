@@ -54,19 +54,47 @@ func _on_login() -> void:
 ## Pulls the cloud document, merges it into the local save, and pushes the union
 ## back. Safe to call when offline (it just fails).
 func sync_on_login() -> void:
-	if FirebaseManager.uid == "":
+	var me := FirebaseManager.uid
+	if me == "":
 		return
 
 	var remote: Dictionary = await FirebaseManager.pull_progress()
-	if remote.is_empty():
-		# Nothing in the cloud yet: this device is the source of truth.
+
+	# The save file on this device may belong to a different student. Never merge
+	# across accounts: that would hand one student's chapter to another and then
+	# write it into their cloud document.
+	if account_action(MissionManager.save_owner, me, not remote.is_empty()) == "discard":
+		MissionManager.discard_for_new_account(me)
+		if not remote.is_empty():
+			MissionManager.load_save_data(remote)
 		await push_now()
 		return
 
-	var local: Dictionary = MissionManager.get_save_data()
-	var merged: Dictionary = merge(local, remote)
-	MissionManager.load_save_data(merged)     # adopt, then let MissionManager derive
-	await push_now()                          # write the union back
+	# Same account, or a device that only ever played offline: keep the local
+	# progress and merge it with the cloud copy.
+	MissionManager.take_ownership(me)
+	if not remote.is_empty():
+		MissionManager.load_save_data(merge(MissionManager.get_save_data(), remote))
+	await push_now()
+
+
+## What to do with the save on this device when `signing_in_uid` signs in.
+##
+##   "keep"    — it is theirs, or nobody's and the cloud has nothing to lose
+##   "discard" — it belongs to someone else; the cloud copy wins
+##
+## Pure, so the rule can be tested without Firestore.
+static func account_action(owner_uid: String, signing_in_uid: String, remote_exists: bool) -> String:
+	if signing_in_uid == "":
+		return "keep"
+	if owner_uid == signing_in_uid:
+		return "keep"
+	# Unstamped: a device that played before ever signing in. Adopt that progress
+	# only when the account has no cloud copy yet — otherwise the cloud copy is
+	# authoritative and the local file is leftovers from whoever used the phone.
+	if owner_uid == "":
+		return "discard" if remote_exists else "keep"
+	return "discard"
 
 
 ## Sends the current progress. Returns true when Firestore accepted it.

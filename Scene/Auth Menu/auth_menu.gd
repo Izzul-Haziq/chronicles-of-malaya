@@ -62,6 +62,7 @@ func _show_version_block_ui() -> void:
 			str(s.get("changelog", ""))
 		]
 		vb_update_btn.text = "Update Now"
+		vb_continue_btn.text = "Continue"
 		vb_update_btn.visible = true
 		vb_update_btn.pressed.connect(_on_version_update)
 		vb_continue_btn.visible = not forced

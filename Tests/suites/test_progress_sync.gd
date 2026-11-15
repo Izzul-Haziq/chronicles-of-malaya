@@ -198,3 +198,57 @@ func _round_trip_tests() -> void:
 	var saved_chapters: Dictionary = written.get_value("progress", "chapters", {})
 	eq(int(saved_chapters.get("chapter_1", {}).get("play_seconds", 0)), 300,
 		"playtime round-trips through the file")
+
+	_account_tests()
+
+
+func _account_tests() -> void:
+	# `user://progress.cfg` is per device, not per account. Two students sharing a
+	# phone must never see each other's chapter, and the merge must never run
+	# across accounts — that is how one student's progress ends up in another's
+	# cloud document.
+	print("=== account ownership: the decision rule ===")
+	eq(Sync.account_action("uid_a", "uid_a", true), "keep", "the same account keeps its save")
+	eq(Sync.account_action("uid_a", "uid_a", false), "keep", "even with nothing in the cloud")
+	eq(Sync.account_action("uid_a", "uid_b", true), "discard", "another account discards it")
+	eq(Sync.account_action("uid_a", "uid_b", false), "discard", "even with no cloud copy to fall back on")
+	eq(Sync.account_action("", "uid_a", false), "keep", "offline play is adopted by the first sign-in")
+	eq(Sync.account_action("", "uid_a", true), "discard",
+		"but not over an account that already has a cloud copy")
+	eq(Sync.account_action("uid_a", "", false), "keep", "no uid means nothing to decide")
+
+	print("=== account ownership: the owner is written to the file ===")
+	MissionManager.reset_progress()
+	eq(MissionManager.save_owner, "", "a wiped profile has no owner")
+
+	MissionManager.report_progress("found_forest")
+	MissionManager.set_flag("talk_hassan", true)
+	MissionManager.take_ownership("uid_a")
+	eq(MissionManager.save_owner, "uid_a", "the owner is stamped in memory")
+
+	var stamped := ConfigFile.new()
+	eq(stamped.load(MissionManager.SAVE_PATH), OK, "the stamped save exists")
+	eq(String(stamped.get_value("progress", "owner", "")), "uid_a", "and the owner is on disk")
+
+	MissionManager.save_owner = ""
+	check(MissionManager.load_progress(), "the save reloads")
+	eq(MissionManager.save_owner, "uid_a", "and the owner comes back with it")
+
+	print("=== account ownership: a different account starts clean ===")
+	MissionManager.discard_for_new_account("uid_b")
+	eq(MissionManager.save_owner, "uid_b", "the new account owns the device now")
+	eq(int(MissionManager.get_chapter_progress("chapter_1")["percent"]), 0,
+		"the first student's chapter is gone from memory")
+	check(not MissionManager.has_flag("talk_hassan"), "and so are their flags")
+
+	var clean := ConfigFile.new()
+	eq(clean.load(MissionManager.SAVE_PATH), OK, "a fresh save is written")
+	eq(String(clean.get_value("progress", "owner", "")), "uid_b", "stamped with the new account")
+	var clean_chapters: Dictionary = clean.get_value("progress", "chapters", {})
+	eq(int(clean_chapters.get("chapter_1", {}).get("objectives", {}).size()), 0,
+		"and carries none of the first student's objectives")
+
+	check(not MissionManager.has_save_for("chapter_1"),
+		"so the chapter card offers no false Continue")
+
+	MissionManager.reset_progress()
