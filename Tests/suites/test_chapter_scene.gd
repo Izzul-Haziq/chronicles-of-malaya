@@ -65,7 +65,10 @@ func _test_triggers() -> void:
 	var masuk := scene.get_node("Triggers/Masuk_Istana") as InteractableArea
 	var keluar := scene.get_node("Triggers/Keluar_Istana") as InteractableArea
 
-	eq(perigi.activation, InteractableArea.Activation.PRESS_INTERACT, "perigi is press-to-examine")
+	# The well fires on walk-in, on purpose: it is a spot on the ground, not
+	# something you aim at. Do NOT "fix" this back to PRESS_INTERACT without also
+	# giving Area_Perigi an `interact_name`.
+	eq(perigi.activation, InteractableArea.Activation.WALK_IN, "the well fires when you walk onto it")
 	eq(sultan.activation, InteractableArea.Activation.PRESS_INTERACT, "Sultan is press-to-talk")
 	eq(temenggung.activation, InteractableArea.Activation.WALK_IN, "Temenggung stops you on touch")
 	check(masuk != null, "the palace door carries the trigger script")
@@ -90,12 +93,15 @@ func _test_arrow() -> void:
 	var pak := scene.get_node("Entities/NPC_PakDaud") as NPC
 	var perigi := scene.get_node("Triggers/Area_Perigi") as InteractableArea
 
-	# A trigger with no npc gets no arrow (the hand button still works).
-	check(perigi.npc == null, "the perigi trigger has no npc")
-	perigi._on_body_entered(player)
-	check(perigi._prompt == null, "no arrow without an npc")
+	# A walk-in trigger on the ground has no npc, so it can never show an arrow.
+	# Set the range flag directly: `_on_body_entered` on a WALK_IN area starts the
+	# dialogue, which is not what this test is about.
+	check(perigi.npc == null, "the well has no npc")
+	perigi._player_in_range = true
+	perigi._refresh_arrow()
+	check(perigi._prompt == null, "a walk-in trigger shows no arrow")
 	check(perigi.can_play(), "but it is still interactable")
-	perigi._on_body_exited(player)
+	perigi._player_in_range = false
 
 	pak_area._on_body_entered(player)
 	check(pak_area._prompt != null, "arrow appears on an npc trigger")

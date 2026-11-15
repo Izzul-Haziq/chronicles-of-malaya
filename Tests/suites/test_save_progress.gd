@@ -28,7 +28,7 @@ func run() -> void:
 
 	var written := ConfigFile.new()
 	written.load(SAVE_PATH)
-	eq(int(written.get_value("progress", "version", -1)), MissionManager.SAVE_VERSION,
+	eq(int(written.get_value("progress", "schema", -1)), MissionManager.SAVE_VERSION,
 		"the save carries the current version")
 	check(MissionManager.load_progress(), "the current save loads")
 

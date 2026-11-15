@@ -99,3 +99,11 @@ size_flags_horizontal = 3
 text = "Main menu"
 
 [node name="SFX_button" parent="Panel/Margin/VBox/Buttons/MainMenuButton" instance=ExtResource("3_iicr2")]
+
+[node name="ProgressButton" type="Button" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "View progress online"
+
+[node name="SFX_button" parent="Panel/Margin/VBox/ProgressButton" instance=ExtResource("3_iicr2")]

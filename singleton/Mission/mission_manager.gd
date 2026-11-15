@@ -42,14 +42,24 @@ const SAVE_SECTION := "progress"
 ## Bumped whenever the story tree changes shape. A save written by an older
 ## version is discarded instead of being reinterpreted against a different
 ## chapter — that mismatch is what "corrupt save" actually looks like.
-const SAVE_VERSION := 2
+##
+## 3: per-chapter saves (chapters map) + per-chapter stats (best %, timestamps,
+##    playtime). 2 and earlier were a single flat chapter.
+const SAVE_VERSION := 3
 
 ## Array[StoryChapter] from story.tres.
 var chapters: Array = []
 ## Named booleans: "intro_seen", "in_melaka", "seen:/root/...".
 var flags: Dictionary = {}
 
+## Per-chapter bookkeeping that is not part of the story tree: best result, when
+## it was started/finished, and time played. Keyed by chapter id.
+##   { best_percent, started_at, last_played_at, completed_at, play_seconds }
+var chapter_stats: Dictionary = {}
+
 var _save_queued: bool = false
+## Wall-clock anchor for playtime, 0 when not playing.
+var _play_started_ms: int = 0
 ## Set once the tree is built, so autosave during load cannot write garbage.
 var _ready_ok: bool = false
 ## Beats/chapters already announced, so completion signals fire exactly once.
@@ -79,6 +89,7 @@ func load_story() -> Array:
 func _notification(what: int) -> void:
 	# Android can kill the process without warning; write on the way out.
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+		stop_play_session()
 		save_progress()
 
 
@@ -115,7 +126,16 @@ func chapter_by_id(chapter_id: String):
 ## Returns true when the chapter was reset.
 func begin_chapter(chapter_id: String) -> bool:
 	var chapter = chapter_by_id(chapter_id)
-	if chapter == null or not chapter.is_complete():
+	if chapter == null:
+		return false
+
+	# Record the first entry even when there is nothing to reset.
+	var stats := ensure_stats(chapter.id)
+	if int(stats.started_at) == 0:
+		stats.started_at = int(Time.get_unix_time_from_system())
+	stats.last_played_at = int(Time.get_unix_time_from_system())
+
+	if not chapter.is_complete():
 		return false
 	restart_chapter(chapter_id)
 	return true
@@ -127,6 +147,12 @@ func restart_chapter(chapter_id: String) -> void:
 	var chapter = chapter_by_id(chapter_id)
 	if chapter == null:
 		return
+
+	# Capture the finished result BEFORE zeroing, so the report keeps it.
+	var stats := ensure_stats(chapter.id)
+	stats.best_percent = maxi(int(stats.best_percent), chapter.percent())
+	if chapter.is_complete() and int(stats.completed_at) == 0:
+		stats.completed_at = int(Time.get_unix_time_from_system())
 
 	for objective in chapter.all_objectives():
 		objective.have = 0
@@ -248,11 +274,16 @@ func report_progress(target_id: String, amount: int = 1) -> void:
 		# call report_progress() on every replay without spamming the log.
 		return
 
-	_after_change()
+	_after_change(chapter)
 
 
-## Called after any progress edit: emit the right completion signals, then save.
-func _after_change() -> void:
+## Called after any progress edit: refresh the chapter's stats, emit the right
+## completion signals, then save.
+##
+## `reported` is the chapter the change happened in, captured before the change
+## could complete it — `get_current_chapter()` has already moved on to the next
+## chapter by then.
+func _after_change(reported = null) -> void:
 	var chapter = get_current_chapter()
 
 	if chapter != null:
@@ -267,6 +298,7 @@ func _after_change() -> void:
 		if chapters.all(func(c): return c.is_complete()):
 			all_missions_completed.emit()
 
+	_touch_chapter_stats(reported)
 	_refresh_signals()
 	_queue_save()
 
@@ -304,31 +336,106 @@ func clear_flag(flag_name: String) -> void:
 
 # ---------------------------------------------------------------- save / load
 
-## Shape written to disk AND handed to any future Firestore mirror.
+## Shape written to disk AND pushed to Firestore.
+##
+## Ids, not indices, and keyed per chapter so adding chapter 2 cannot disturb
+## chapter 1's saved progress.
 func get_save_data() -> Dictionary:
-	var chapter = _resume_chapter()
-	var beat = _resume_beat()
-	var objectives := {}
+	return {
+		"schema": SAVE_VERSION,
+		"updated_at": int(Time.get_unix_time_from_system()),
+		"flags": flags.duplicate(),
+		"chapters": _chapters_save_dict(),
+	}
+
+
+## Raw, mergeable per-chapter data: objective counts plus the stats block.
+func _chapters_save_dict() -> Dictionary:
+	var out := {}
 	for c in chapters:
+		if c == null:
+			continue
+		var objectives := {}
 		for o in c.all_objectives():
 			if o.have > 0:
 				objectives[o.id] = o.have
+		var stats := ensure_stats(c.id)
+		out[c.id] = {
+			"objectives": objectives,
+			"best_percent": int(stats.best_percent),
+			"started_at": int(stats.started_at),
+			"last_played_at": int(stats.last_played_at),
+			"completed_at": int(stats.completed_at),
+			"play_seconds": int(stats.play_seconds),
+		}
+	return out
+
+
+## Everything the website and the progress report need, in one read: derived
+## values (titles, totals) are included so the site does not need story.tres.
+func get_report_data() -> Dictionary:
+	var out := {}
+	var percent_sum := 0
+	for c in chapters:
+		if c == null:
+			continue
+		var stats := ensure_stats(c.id)
+		var beat = c.next_beat()
+		var objectives := {}
+		for o in c.all_objectives():
+			if o.have > 0:
+				objectives[o.id] = o.have
+		out[c.id] = {
+			# display
+			"title": c.title,
+			"percent": c.percent(),
+			"best_percent": int(stats.best_percent),
+			"beats_done": c.done_count(),
+			"beats_total": c.beats.size(),
+			"objectives_done": c.done_objectives(),
+			"objectives_total": c.total_objectives(),
+			"current_beat": beat.id if beat != null else "",
+			"current_beat_title": beat.title if beat != null else "",
+			"started_at": int(stats.started_at),
+			"last_played_at": int(stats.last_played_at),
+			"completed_at": int(stats.completed_at),
+			"play_seconds": int(stats.play_seconds),
+			# mergeable
+			"objectives": objectives,
+		}
+		percent_sum += int(stats.best_percent)
+
 	return {
-		"chapter_id": chapter.id if chapter != null else "",
-		"beat_id": beat.id if beat != null else "",
-		"objectives": objectives,
-		"flags": flags.duplicate(),
+		"schema": SAVE_VERSION,
 		"updated_at": int(Time.get_unix_time_from_system()),
+		# Mean of the per-chapter bests, rounded rather than truncated.
+		"total_percent": roundi(float(percent_sum) / float(maxi(chapters.size(), 1))),
+		"flags": flags.duplicate(),
+		"chapters": out,
 	}
 
 
 func load_save_data(data: Dictionary) -> void:
 	# Progress is keyed by id, so reordering beats cannot mis-place a save. This is
 	# why ids matter: renaming one silently orphans that objective's progress.
-	var stored: Dictionary = data.get("objectives", {})
+	var saved_chapters: Dictionary = data.get("chapters", {})
+	chapter_stats = {}
+
 	for c in chapters:
+		if c == null:
+			continue
+		var entry: Dictionary = saved_chapters.get(c.id, {})
+		var stored: Dictionary = entry.get("objectives", {})
 		for o in c.all_objectives():
 			o.have = clampi(int(stored.get(o.id, 0)), 0, o.required_amount)
+
+		chapter_stats[c.id] = {
+			"best_percent": int(entry.get("best_percent", c.percent())),
+			"started_at": int(entry.get("started_at", 0)),
+			"last_played_at": int(entry.get("last_played_at", 0)),
+			"completed_at": int(entry.get("completed_at", 0)),
+			"play_seconds": int(entry.get("play_seconds", 0)),
+		}
 
 	flags = {}
 	var stored_flags: Dictionary = data.get("flags", {})
@@ -344,6 +451,7 @@ func load_save_data(data: Dictionary) -> void:
 		if c.is_complete():
 			_announced[c.id] = true
 
+	_touch_chapter_stats()
 	_refresh_signals()
 	progress_changed.emit()
 
@@ -351,14 +459,13 @@ func load_save_data(data: Dictionary) -> void:
 func save_progress() -> void:
 	if not _ready_ok:
 		return
+	flip_play_time()
 	var data := get_save_data()
 	var cfg := ConfigFile.new()
-	cfg.set_value(SAVE_SECTION, "version", SAVE_VERSION)
-	cfg.set_value(SAVE_SECTION, "chapter_id", data["chapter_id"])
-	cfg.set_value(SAVE_SECTION, "beat_id", data["beat_id"])
-	cfg.set_value(SAVE_SECTION, "objectives", data["objectives"])
-	cfg.set_value(SAVE_SECTION, "flags", data["flags"])
+	cfg.set_value(SAVE_SECTION, "schema", data["schema"])
 	cfg.set_value(SAVE_SECTION, "updated_at", data["updated_at"])
+	cfg.set_value(SAVE_SECTION, "flags", data["flags"])
+	cfg.set_value(SAVE_SECTION, "chapters", data["chapters"])
 	var err := cfg.save(SAVE_PATH)
 	if err != OK:
 		push_warning("MissionManager: could not save progress (%d)" % err)
@@ -371,17 +478,93 @@ func load_progress() -> bool:
 
 	# A save from a different story layout cannot be trusted: the objective ids
 	# and beat markers may no longer mean the same thing. Throw it away.
-	var version := int(cfg.get_value(SAVE_SECTION, "version", -1))
+	var version := int(cfg.get_value(SAVE_SECTION, "schema", -1))
 	if version != SAVE_VERSION:
 		push_warning("MissionManager: discarding save version %d (current %d)" % [version, SAVE_VERSION])
 		wipe_save_file()
 		return false
 
 	load_save_data({
-		"objectives": cfg.get_value(SAVE_SECTION, "objectives", {}),
+		"chapters": cfg.get_value(SAVE_SECTION, "chapters", {}),
 		"flags": cfg.get_value(SAVE_SECTION, "flags", {}),
 	})
 	return true
+
+
+# ---------------------------------------------------------------- chapter stats
+
+## The stats block for one chapter, created on first use.
+func ensure_stats(chapter_id: String) -> Dictionary:
+	if not chapter_stats.has(chapter_id):
+		chapter_stats[chapter_id] = {
+			"best_percent": 0,
+			"started_at": 0,
+			"last_played_at": 0,
+			"completed_at": 0,
+			"play_seconds": 0,
+		}
+	return chapter_stats[chapter_id]
+
+
+## Refreshes best % / completed timestamp after any progress change. Best is
+## monotonic on purpose: replaying a chapter must not lower the report.
+##
+## `chapter_or_id` names the chapter the change belongs to — a StoryChapter or
+## its id. Without it this falls back to the current chapter (or the last one
+## once everything is finished).
+func _touch_chapter_stats(chapter_or_id = "") -> void:
+	var chapter = null
+	if chapter_or_id is StoryChapter:
+		chapter = chapter_or_id
+	elif String(chapter_or_id) != "":
+		chapter = chapter_by_id(String(chapter_or_id))
+	else:
+		chapter = get_current_chapter()
+	if chapter == null:
+		# Everything is finished: keep the last chapter's stats fresh instead.
+		chapter = _resume_chapter()
+	if chapter == null:
+		return
+
+	var stats := ensure_stats(chapter.id)
+	var now := int(Time.get_unix_time_from_system())
+	if int(stats.started_at) == 0:
+		stats.started_at = now
+	stats.last_played_at = now
+	stats.best_percent = maxi(int(stats.best_percent), chapter.percent())
+	if chapter.is_complete() and int(stats.completed_at) == 0:
+		stats.completed_at = now
+
+
+# ---------------------------------------------------------------- playtime
+# Wall-clock deltas, flushed on every save and on pause/close, so a long session
+# is not lost if Android kills the process.
+
+func start_play_session() -> void:
+	if _play_started_ms == 0:
+		_play_started_ms = Time.get_ticks_msec()
+
+
+## Adds the time since the last anchor to the current chapter and re-anchors.
+func flip_play_time() -> void:
+	if _play_started_ms == 0:
+		return
+	var elapsed := Time.get_ticks_msec() - _play_started_ms
+	_play_started_ms = Time.get_ticks_msec()
+	if elapsed <= 0:
+		return
+	var chapter = get_current_chapter()
+	if chapter == null:
+		chapter = _resume_chapter()
+	if chapter == null:
+		return
+	var stats := ensure_stats(chapter.id)
+	stats.play_seconds = int(stats.play_seconds) + int(elapsed / 1000.0)
+
+
+func stop_play_session() -> void:
+	flip_play_time()
+	_play_started_ms = 0
 
 
 ## Deletes user://progress.cfg and nothing else.
@@ -426,6 +609,8 @@ func reset_progress() -> void:
 		for o in c.all_objectives():
 			o.have = 0
 	flags.clear()
+	chapter_stats.clear()
+	_play_started_ms = 0
 	_announced.clear()
 	_refresh_signals()
 	progress_changed.emit()
@@ -442,11 +627,23 @@ func get_chapter_progress(chapter_id: String) -> Dictionary:
 	for c in chapters:
 		if c.id != chapter_id:
 			continue
+		var stats := ensure_stats(c.id)
 		return {
 			"done": c.done_count(),
 			"total": c.beats.size(),
 			"percent": c.percent(),
+			"best_percent": int(stats.best_percent),
 			"complete": c.is_complete(),
-			"started": c.percent() > 0,
+			"started": c.percent() > 0 or int(stats.best_percent) > 0,
+			# A finished chapter being played again: the card can say so instead of
+			# pretending the student never finished it.
+			"replaying": not c.is_complete() and int(stats.completed_at) > 0,
+			"completed_at": int(stats.completed_at),
+			"last_played_at": int(stats.last_played_at),
+			"play_seconds": int(stats.play_seconds),
 		}
-	return {"done": 0, "total": 0, "percent": 0, "complete": false, "started": false}
+	return {
+		"done": 0, "total": 0, "percent": 0, "best_percent": 0,
+		"complete": false, "started": false, "replaying": false,
+		"completed_at": 0, "last_played_at": 0, "play_seconds": 0,
+	}

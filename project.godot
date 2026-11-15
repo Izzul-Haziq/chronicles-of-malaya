@@ -37,6 +37,7 @@ QuizManager="*uid://h4bw5sii78o4"
 ConfirmScreen="*uid://d0gq8kb2e0goe"
 RetryScreen="*uid://b2yrxm1hhbj5v"
 MissionManager="*uid://dkoqyxrg02m3v"
+ProgressSync="*res://singleton/ProgressSync/progress_sync.gd"
 SoundManager="*uid://hyva5i4yoy12"
 MusicManager="*uid://odom4q40o4dm"
 
