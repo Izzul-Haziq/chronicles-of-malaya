@@ -7,6 +7,7 @@
 script = ExtResource("1_wyf06")
 smoothing_speed = 25.0
 zoomed_zoom = Vector2(1.25, 1.25)
+zoomed_out_zoom = Vector2(0.4, 0.4)
 zoom_speed = 4.0
 
 [node name="DialogueStateContext" type="Node" parent="." unique_id=578610787 node_paths=PackedStringArray("target")]

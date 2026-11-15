@@ -4,11 +4,11 @@
 
 [node name="DropZone" type="Control" unique_id=593451464]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 240.0
-offset_bottom = 80.0
+anchor_right = 0.375
+anchor_bottom = 0.22222222
 mouse_filter = 2
 script = ExtResource("1_zone")
+metadata/_edit_use_anchors_ = true
 
 [node name="Hint" type="Label" parent="." unique_id=2049534177]
 visible = false
