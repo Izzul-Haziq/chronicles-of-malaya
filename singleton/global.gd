@@ -90,9 +90,12 @@ func open_progress_page(chapter_id: String = "") -> void:
 	open_cct(url)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		# Add your custom logic here (e.g., open pause menu or go to previous scene)
-		ConfirmScreen.show_confirm(close_app,"Exit Game?")
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if ConfirmScreen.visible:
+			ConfirmScreen.cancel_pressed()
+		else:
+			ConfirmScreen.show_confirm(close_app, "Exit Game?")
+
 
 func _measure_teacher() -> void:
 	print("=== PERF SNAPSHOT (TEACHER) ===")
