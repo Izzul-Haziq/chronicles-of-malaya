@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://cskwhhmwgnmdv" path="res://Game/Chapter_Scene/src/manusia-6.png" id="31_0fhec"]
 [ext_resource type="Texture2D" uid="uid://cb36ydidjappq" path="res://Game/Chapter_Scene/src/manusia.png" id="32_jj0hi"]
 [ext_resource type="Texture2D" uid="uid://kfnxqnqpbcd0" path="res://Game/Chapter_Scene/src/Group 628.png" id="33_1leap"]
+[ext_resource type="Texture2D" uid="uid://buumkvat1y3y" path="res://Game/Chapter_Scene/src/Group 710.png" id="33_k65do"]
 [ext_resource type="Texture2D" uid="uid://ct8imh4a4y88m" path="res://Game/Chapter_Scene/src/1bendahara.png" id="34_pary1"]
 [ext_resource type="Texture2D" uid="uid://b6ni1jiwsmfbj" path="res://Game/Chapter_Scene/src/1temenggung.png" id="35_o7w6q"]
 
@@ -3506,4 +3507,12 @@ position = Vector2(-110, -35.66285)
 scale = Vector2(2.2219148, 2.0134451)
 texture = ExtResource("24_cr2q7")
 offset = Vector2(0, -16)
+flip_h = true
+
+[node name="Group710" type="Sprite2D" parent="NPC sprites" unique_id=934901782]
+y_sort_enabled = true
+position = Vector2(-111, -228)
+scale = Vector2(0.15053786, 0.13872997)
+texture = ExtResource("33_k65do")
+offset = Vector2(0, -200)
 flip_h = true
