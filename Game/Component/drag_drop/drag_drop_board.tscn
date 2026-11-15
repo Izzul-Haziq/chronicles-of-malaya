@@ -63,8 +63,8 @@ color = Color(0, 0, 0, 0.45)
 
 [node name="Content" type="Control" parent="." unique_id=1592562343]
 anchors_preset = 0
-offset_right = 1024.0
-offset_bottom = 768.0
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 
 [node name="Background" type="TextureRect" parent="Content" unique_id=167507487]

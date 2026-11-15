@@ -64,6 +64,9 @@ size = Vector2(44, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
 size = Vector2(722, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71ydx"]
+size = Vector2(85.89258, 102.80762)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bnfx"]
 size = Vector2(42, 22)
 
@@ -129,6 +132,7 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_PakDaud" unique_id=1293856144 node_paths=PackedStringArray("npc") instance=ExtResource("11_qufys")]
+position = Vector2(-41, -3)
 activation = 1
 interact_once = true
 once_flag = "talk_pak_daud"
@@ -137,7 +141,6 @@ dialogue_resource = ExtResource("15_0rfvx")
 dialogue_cue = "pak_daud"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC_PakDaud/InteractableArea" unique_id=66602116]
-position = Vector2(-44.5, -6)
 shape = SubResource("RectangleShape2D_pe0rn")
 
 [node name="DialogueStateContext" type="Node" parent="Entities/NPC_PakDaud/InteractableArea" unique_id=1716351112 node_paths=PackedStringArray("target")]
@@ -343,6 +346,8 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="NPC_Sultan" parent="Entities" unique_id=749835384 instance=ExtResource("9_f77u8")]
 position = Vector2(5529, -658)
+collision_layer = 0
+collision_mask = 0
 sprite_texture = ExtResource("13_qufys")
 
 [node name="DialogueStateContext" type="Node" parent="Entities/NPC_Sultan" unique_id=1688646817 node_paths=PackedStringArray("target")]
@@ -390,7 +395,6 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="InteractableArea" parent="Entities/NPC_Nilam2" unique_id=311381281 instance=ExtResource("11_qufys")]
 position = Vector2(-46, -8)
-activation = 1
 interact_once = true
 once_flag = "talk_nilam2"
 dialogue_resource = ExtResource("15_0rfvx")
@@ -426,6 +430,7 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Area_Perigi" parent="Triggers" unique_id=1809897563 instance=ExtResource("11_qufys")]
 position = Vector2(-784, -1562)
+activation = 1
 interact_name = "Examine"
 interact_once = true
 once_flag = "area_perigi"
@@ -439,6 +444,24 @@ shape = SubResource("RectangleShape2D_x3qhv")
 [node name="DialogueStateContext" type="Node" parent="Triggers/Area_Perigi" unique_id=895324331 node_paths=PackedStringArray("target")]
 script = ExtResource("9_shbdh")
 alias = "PerigiArea"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="Pasar" parent="Triggers" unique_id=349611485 instance=ExtResource("11_qufys")]
+position = Vector2(2823.0537, 2741.5962)
+show_prompt = false
+dialogue_resource = ExtResource("15_0rfvx")
+dialogue_cue = "pasar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Pasar" unique_id=988608381]
+shape = SubResource("RectangleShape2D_71ydx")
+
+[node name="PasarPoint" type="Node2D" parent="Triggers/Pasar" unique_id=430974055]
+position = Vector2(616.9463, -592.5962)
+
+[node name="DialogueStateContext" type="Node" parent="Triggers/Pasar/PasarPoint" unique_id=1915270210 node_paths=PackedStringArray("target")]
+script = ExtResource("9_shbdh")
+alias = "PasarPoint"
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 

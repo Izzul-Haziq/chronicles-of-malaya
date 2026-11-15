@@ -28,6 +28,15 @@ $> Aiman.input_enabled = true
 $> waypoint.set_target(HassanArea)
 => END
 
+~ pasar
+$> NilamNPC.sprite_show(false)
+$> Aiman.input_enabled = false
+$> camera.zoom_out_to(PasarPoint.global_position)
+Aiman: Wah, ada pasar!
+$> camera.return_to_player()
+$> Aiman.input_enabled = true
+=> END
+
 ~ Hassan
 $> waypoint.set_target()
 $> Aiman.input_enabled = false

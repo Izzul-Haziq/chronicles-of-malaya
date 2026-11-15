@@ -19,10 +19,12 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [node name="DropItem" type="PanelContainer" unique_id=1053600029]
-offset_right = 120.0
-offset_bottom = 40.0
+anchors_preset = -1
+anchor_right = 0.1875
+anchor_bottom = 0.11111111
 theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
 script = ExtResource("1_item")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="." unique_id=1418934846]
 layout_mode = 2
