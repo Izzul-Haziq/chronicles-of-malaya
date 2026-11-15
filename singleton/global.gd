@@ -77,6 +77,10 @@ func open_cct(url: String) -> void:
 	else:
 		OS.shell_open(url)  # editor / desktop fallback
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		# Add your custom logic here (e.g., open pause menu or go to previous scene)
+		ConfirmScreen.show_confirm(close_app,"Exit Game?")
 
 func _measure_teacher() -> void:
 	print("=== PERF SNAPSHOT (TEACHER) ===")
