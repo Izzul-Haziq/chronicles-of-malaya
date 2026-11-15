@@ -201,12 +201,60 @@ func _get_data(col: String, doc: String):
 	return await collection.get_doc(doc, true)   # cache-first
 
 
+# ---------------------------------------------------------------- story progress
+# progress/{uid} — one document per student, written by ProgressSync, read by the
+# dashboard's #/progress page and the printable report.
+
+const PROGRESS := "progress"
+
+
+## Upserts the whole progress document for the signed-in student.
+## Reuses `_upsert_doc`, which is create-if-missing + PATCH-if-present.
+func push_progress(data: Dictionary) -> bool:
+	if uid == "":
+		push_warning("push_progress: not signed in")
+		return false
+	if not _ensure_firestore_auth():
+		push_warning("push_progress: Firestore auth unavailable")
+		return false
+
+	var col : FirestoreCollection = Firebase.Firestore.collection(PROGRESS)
+	var existing = await col.get_doc(uid, true)      # cache-first: cheap after the first
+	var is_new: bool = not (existing is FirestoreDocument)
+	return await _upsert_doc(col, uid, data, is_new)
+
+
+## Latest progress document for `student_uid` (defaults to the signed-in user),
+## or {} when there is none. Timestamps are dropped, not converted — the report
+## only needs the numbers we wrote ourselves.
+func pull_progress(student_uid: String = "") -> Dictionary:
+	var target := student_uid if student_uid != "" else uid
+	if target == "":
+		return {}
+	if not _ensure_firestore_auth():
+		return {}
+
+	var col : FirestoreCollection = Firebase.Firestore.collection(PROGRESS)
+	var doc = await col.get_doc(target, false)       # network, so a fresh device sees it
+	if not (doc is FirestoreDocument):
+		return {}
+
+	_strip_timestamp_fields(doc)
+	var out := {}
+	for key in doc.keys():
+		out[key] = doc.get_value(key)
+	return out
+
+
 func logout_account() -> void:
 	_userdata_loaded = false
 	Firebase.Auth.logout()
 	UserData.clear()
 	clear_parsed_data()
 	Current_Join_Code = ""
+	# Stop ProgressSync: without this it would keep pushing the signed-out
+	# student's progress at the next account's document.
+	uid = ""
 	print("Logged out and userdata wiped")
 	SceneTransition.change_scene_to_packed(Global.AUTH_MENU)
 

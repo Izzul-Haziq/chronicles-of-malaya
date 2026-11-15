@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://cu87aero7l0b7"]
+
+[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="obj_bendahara_talk"]
+script = ExtResource("2_obj")
+id = "bendahara_talk"
+text = "Masuk kedalam Istana"
+target_id = "bendahara_talk"
+
+[sub_resource type="Resource" id="obj_sultan_talk"]
+script = ExtResource("2_obj")
+id = "sultan_talk"
+text = "Menghadap Sultan"
+target_id = "sultan_talk"
+
+[resource]
+script = ExtResource("1_beat")
+id = "beat_7_istana"
+title = "Di dalam Istana"
+resume_marker = "Istana_pos"
+resume_env = "melaka"
+objectives = Array[ExtResource("2_obj")]([SubResource("obj_bendahara_talk"), SubResource("obj_sultan_talk")])

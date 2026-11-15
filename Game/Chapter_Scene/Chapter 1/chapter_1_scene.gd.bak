@@ -1,0 +1,30 @@
+extends Node2D
+const IN_FOREST_1 = preload("uid://w57kbebmoac3")
+@onready var prologue_map: Node2D = $"Maps/Prologue Map"
+
+@onready var camera: GameCamera = $Camera
+@onready var player: CharacterBody2D = $Player
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	camera.target = player
+	camera.return_to_player()
+	opening()
+
+
+func opening():
+	prologue_map.change_enviroment()
+	player.input_enabled = false
+	DialogueManager.show_dialogue_balloon(IN_FOREST_1, "first_dialogue")
+	await DialogueManager.dialogue_ended
+	
+	player.input_enabled = true
+
+@onready var mc_pos: Marker2D = $MC_pos
+@onready var nilam_pos: Marker2D = $Nilam_pos
+@onready var npc: NPC = $NPC
+func transport_to_melaka(): ##TODO TEMPORARY PATCH
+	prologue_map.change_enviroment()
+	#collision_shape_2d.disabled = true
+	player.global_position = mc_pos.global_position
+	npc.global_position = nilam_pos.global_position

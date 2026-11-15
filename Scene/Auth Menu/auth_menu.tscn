@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_em785"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_utf2i"]
 [ext_resource type="Texture2D" uid="uid://srewrh83mwew" path="res://src/Local/Icon/logo_game_v2.png" id="6_gg23k"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="9_1hw5v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hw5v"]
 
@@ -229,6 +230,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_1hw5v")
 
 [node name="Dimmer" type="ColorRect" parent="VersionBlockUI" unique_id=1108402457]
 layout_mode = 1

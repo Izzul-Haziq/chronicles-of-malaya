@@ -2,7 +2,7 @@
 $> SceneTransition.fade_in(0.4)
 Aiman : Aku kat mana ni?
 Aiman: Aku kena cari jalan keluar dari sini.
-$> waypoint.set_target(NilamNPC)
+$> waypoint.set_target(NilamArea)
 => END
 
 ~ perigi
@@ -54,5 +54,5 @@ Aiman: Baiklah, Nilam. Terima kasih sebab dah ingatkan aku. Aku akan berhati-hat
 $> MissionManager.report_progress("well")
 $> camera.return_to_player()
 $> Aiman.input_enabled = true
-$> waypoint.set_target(Pak_Daud)
+$> waypoint.set_target(PakDaudArea)
 => END

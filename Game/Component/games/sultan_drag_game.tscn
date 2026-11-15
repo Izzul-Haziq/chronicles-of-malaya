@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://6ntqf8ops4gv"]
+
+[ext_resource type="Script" uid="uid://cbbgctt8ot2e8" path="res://Game/Component/drag_drop/drag_drop_board.gd" id="1_3v805"]
+[ext_resource type="Texture2D" uid="uid://cuqe1abs7ermq" path="res://icon.svg" id="2_a2meb"]
+[ext_resource type="PackedScene" path="res://Game/Component/drag_drop/drop_zone.tscn" id="3_7owod"]
+[ext_resource type="PackedScene" path="res://Game/Component/drag_drop/drop_item.tscn" id="4_xcelk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check"]
+bg_color = Color(0.35, 0.24, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check_hover"]
+bg_color = Color(0.46, 0.32, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DragDropBoard" type="Control" unique_id=362171656]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3v805")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=477330995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Content" type="Control" parent="." unique_id=1177231962]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Content" unique_id=2110045769]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("2_a2meb")
+
+[node name="Zones" type="Control" parent="Content" unique_id=707180013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DropZone" parent="Content/Zones" unique_id=593451464 instance=ExtResource("3_7owod")]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 154.0
+offset_right = 161.0
+offset_bottom = 196.0
+
+[node name="WordBank" type="Control" parent="Content" unique_id=282497605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DropItem" parent="Content/WordBank" unique_id=1053600029 instance=ExtResource("4_xcelk")]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 253.0
+offset_right = 150.0
+offset_bottom = 293.0
+
+[node name="CheckButton" type="Button" parent="." unique_id=192651440]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_check")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_check_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_check_hover")
+text = "Check"

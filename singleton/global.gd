@@ -10,6 +10,7 @@ var QUIZ_TEST = load("uid://dlqisbfgjajuv")
 var QUIZ_GAME = load("uid://bi357ay4m8ue")
 var QUIZ_MANAGE = load("uid://bbjear3n8q8x")
 var QUIZZES = load("uid://bqc6saalhctj1")
+var CHAPTER_END = load("res://Game/end_UI/chapter_end.tscn")
 
 var mc_name : String = "Aiman"
 
@@ -75,6 +76,25 @@ func open_cct(url: String) -> void:
 		Engine.get_singleton("CustomTabs").openUrl(url)
 	else:
 		OS.shell_open(url)  # editor / desktop fallback
+
+
+const DASHBOARD_URL := "https://chronicles-of-malaya.web.app/"
+
+
+## Opens the dashboard's story-progress page for this student. Shown even when
+## signed out — the site handles the login itself.
+func open_progress_page(chapter_id: String = "") -> void:
+	var url := DASHBOARD_URL + "#/progress"
+	if chapter_id != "":
+		url += "?chapter=" + chapter_id.uri_encode()
+	open_cct(url)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if ConfirmScreen.visible:
+			ConfirmScreen.cancel_pressed()
+		else:
+			ConfirmScreen.show_confirm(close_app, "Exit Game?")
 
 
 func _measure_teacher() -> void:
