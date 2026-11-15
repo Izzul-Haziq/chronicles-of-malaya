@@ -80,9 +80,11 @@ func _apply_sprite() -> void:
 @export_tool_button("Fit Sprite") var fit_sprite_action: Callable = _apply_sprite
 
 
+@onready var collsion: CollisionShape2D = $CollisionShape2D
 func sprite_show(sprite_visible: bool) -> void:
 	if sprite:
 		sprite.visible = sprite_visible
+		collsion.disabled = !sprite.visible
 
 
 func _ready() -> void:
