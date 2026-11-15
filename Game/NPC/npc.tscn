@@ -20,11 +20,14 @@ _data = {
 
 [node name="NPC" type="CharacterBody2D" unique_id=540155282]
 y_sort_enabled = true
+motion_mode = 1
 script = ExtResource("1_v7vck")
 sprite_texture = ExtResource("2_v7vck")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=81425317]
+scale = Vector2(0.6964286, 0.6964286)
 texture = ExtResource("2_v7vck")
+offset = Vector2(0, -56)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1362430901]
 position = Vector2(0, -3)
