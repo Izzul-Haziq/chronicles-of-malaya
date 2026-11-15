@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="obj_well"]
 script = ExtResource("2_obj")
 id = "well"
-text = "Memeriksa perigi lama itu"
+text = "Periksa perigi lama itu"
 target_id = "well"
 
 [resource]
