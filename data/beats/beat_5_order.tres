@@ -1,23 +1,19 @@
-[gd_resource type="Resource" script_class="StoryBeat" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="StoryBeat" format=3 uid="uid://ch3fpn21xvuwt"]
 
-[ext_resource type="Script" path="res://Script/story/story_beat.gd" id="1_beat"]
-[ext_resource type="Script" path="res://Script/story/story_objective.gd" id="2_obj"]
+[ext_resource type="Script" uid="uid://do4isvu2t22vf" path="res://Script/story/story_beat.gd" id="1_beat"]
+[ext_resource type="Script" uid="uid://bjurxesabmy27" path="res://Script/story/story_objective.gd" id="2_obj"]
 
 [sub_resource type="Resource" id="obj_temenggung_talk"]
 script = ExtResource("2_obj")
 id = "temenggung_talk"
-text = "Berjalan ke pasar"
+text = "Berjalan-jalan ke pasar"
 target_id = "temenggung_talk"
-required_amount = 1
-required = true
 
 [sub_resource type="Resource" id="obj_jurutulis_talk"]
 script = ExtResource("2_obj")
 id = "jurutulis_talk"
-text = "Berbual dengan Jurutulis"
+text = "Mengetahui berkenaan undang-undang Melaka"
 target_id = "jurutulis_talk"
-required_amount = 1
-required = true
 
 [resource]
 script = ExtResource("1_beat")
