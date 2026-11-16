@@ -120,6 +120,9 @@ Aiman: Apakah perbezaan antara kedua-duanya, jurutulis?
 Jurutulis: Hukum Kanun Melaka mengandungi 44 fasal yang merangkumi jenayah, bidang kuasa sultan dan pembesar, kekeluargaan serta ekonomi.
 Aiman: Bagaimanakah pula dengan Undang-Undang Laut Melaka?
 Jurutulis: Undang-undang ini mengatur hal pelayaran, tugas nakhoda, jenayah di atas kapal dan percukaian.
+Jurutulis: Sekarang, cuba kamu susunkan perkara-perkara ini mengikut undang-undang yang betul.
+$> Chapter1Scene.start_law_game()
+Jurutulis: Bagus sekali! Nampaknya kamu sudah memahami kedua-dua undang-undang ini.
 Aiman: Jadi, Hukum Kanun Melaka mengatur kehidupan masyarakat dan pemerintahan, manakala Undang-Undang Laut Melaka mengatur urusan pelayaran dan perdagangan di laut?
 Jurutulis: Benar sekali, Aiman . Kedua-dua undang-undang ini penting untuk menjamin keamanan, melancarkan perdagangan dan memelihara kemakmuran negeri Melaka.
 Aiman: Kini saya faham. Undang-undang yang tersusun merupakan salah satu asas penting dalam pemerintahan Kesultanan Melayu Melaka.
@@ -207,13 +210,19 @@ $> Aiman.input_enabled = false
 $> camera.follow(middle, 0.8)
 
 #$> locals.results = Chapter1Scene.SULTAN_DRAG_GAME.start()
-$> Chapter1Scene.start_sultan_game()
+#$> Chapter1Scene.start_sultan_game()
 
 Sultan: Kamu kelihatan mempunyai banyak persoalan. Apakah yang ingin kamu ketahui tentang negeri Melaka?
 Aiman: Ampun, Tuanku. Patik ingin memahami bagaimana negeri Melaka ditadbir sehingga menjadi sebuah kerajaan yang makmur.
 Sultan: Sepanjang berada di Melaka, apakah yang telah kamu pelajari?
 Aiman: Patik telah mempelajari kehidupan rakyat, kegiatan perdagangan, tugas pembesar serta kepentingan undang-undang dalam pemerintahan.
-Sultan: Pada pandanganmu, apakah yang menjadikan sesebuah kerajaan itu kuat?
+
+Sultan: Menarik. Mari kita uji sejauh mana pemahamanmu tentang negeri Melaka.
+
+$> Chapter1Scene.start_sultan_game()
+
+Sultan: Bagus! Sekarang, setelah kamu memahami perkara tersebut, apakah yang menjadikan sesebuah kerajaan itu kuat?
+
 Aiman: Ampun, Tuanku. Patik sedar bahawa kekuatan kerajaan bukan hanya bergantung pada Sultan, tetapi juga pada rakyat, pembesar, undang-undang dan wilayah pengaruh.
 Sultan: Benar. Pemerintahan yang teratur, kesetiaan rakyat dan undang-undang yang dipatuhi penting untuk menjamin keamanan serta kemakmuran negeri.
 Aiman: Terima kasih, Tuanku. Kini patik memahami kepentingan ciri-ciri negara bangsa dalam mengukuhkan Kesultanan Melayu Melaka.

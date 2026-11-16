@@ -158,6 +158,7 @@ wander_enabled = true
 position = Vector2(4606, 3015)
 npc_name = "NPC_Hassan"
 sprite_texture = ExtResource("14_35gwm")
+sprite_flip_h = true
 
 [node name="DialogueStateContext" type="Node" parent="Entities/NPC_Hassan" unique_id=1447234978 node_paths=PackedStringArray("target")]
 script = ExtResource("9_shbdh")
@@ -540,16 +541,16 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 [node name="Markers" type="Node2D" parent="." unique_id=214848249]
 
 [node name="Hassan_pos" type="Marker2D" parent="Markers" unique_id=1991963851]
-position = Vector2(4486, 3015)
+position = Vector2(4772, 3140)
 
 [node name="Temenggung_pos" type="Marker2D" parent="Markers" unique_id=1526315290]
-position = Vector2(4787, 2043)
+position = Vector2(4756, 2112)
 
 [node name="Hulubalang_pos" type="Marker2D" parent="Markers" unique_id=396940129]
-position = Vector2(5688, 1019)
+position = Vector2(6013, 1105)
 
 [node name="Istana_pos" type="Marker2D" parent="Markers" unique_id=319072400]
-position = Vector2(5483, -619)
+position = Vector2(5483, -567)
 
 [node name="Perigi2_pos" type="Marker2D" parent="Markers" unique_id=1084308181]
 position = Vector2(7620, 1708)

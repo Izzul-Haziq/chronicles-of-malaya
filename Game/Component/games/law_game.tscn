@@ -1,0 +1,349 @@
+[gd_scene format=3 uid="uid://b51eolfqgtli3"]
+
+[ext_resource type="Script" uid="uid://cbbgctt8ot2e8" path="res://Game/Component/drag_drop/drag_drop_board.gd" id="1_3tu84"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_u474v"]
+[ext_resource type="Texture2D" uid="uid://dmjx5yhy4agak" path="res://Game/Component/games/law_game.png" id="3_vtth6"]
+[ext_resource type="PackedScene" uid="uid://dlj8d6dwal2dc" path="res://Game/Component/drag_drop/drop_zone.tscn" id="4_vaxcq"]
+[ext_resource type="PackedScene" uid="uid://c27jug6w3q3rn" path="res://Game/Component/drag_drop/drop_item.tscn" id="5_lfvn2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check"]
+bg_color = Color(0.35, 0.24, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check_hover"]
+bg_color = Color(0.46, 0.32, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.99, 0.87, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.24, 0.12, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="DragDropBoard" type="Control" unique_id=455473960]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_u474v")
+script = ExtResource("1_3tu84")
+wrong_behavior = 1
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=436798734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Content" type="Control" parent="." unique_id=1592562343]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Content" unique_id=167507487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_vtth6")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/Background" unique_id=2001329281]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 38.0
+offset_right = 155.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 12
+text = "Hukum Kanun
+Melaka"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Content/Background" unique_id=341150967]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 38.0
+offset_right = 370.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 12
+text = "Undang-undang
+Laut Melaka"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Zones" type="Control" parent="Content" unique_id=1762979529]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DropZoneKanun1" parent="Content/Zones" unique_id=593451464 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.0828125
+anchor_top = 0.2888889
+anchor_right = 0.2453125
+anchor_bottom = 0.39166668
+zone_id = "kanun1"
+
+[node name="DropZoneKanun2" parent="Content/Zones" unique_id=1304212427 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.0828125
+anchor_top = 0.42222223
+anchor_right = 0.2453125
+anchor_bottom = 0.525
+zone_id = "kanun2"
+
+[node name="DropZoneKanun3" parent="Content/Zones" unique_id=464575071 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.0828125
+anchor_top = 0.5611111
+anchor_right = 0.2453125
+anchor_bottom = 0.6638889
+zone_id = "kanun3"
+
+[node name="DropZoneKanun4" parent="Content/Zones" unique_id=1452788769 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.0828125
+anchor_top = 0.69722223
+anchor_right = 0.2453125
+anchor_bottom = 0.8
+zone_id = "kanun4"
+
+[node name="DropZoneLaut1" parent="Content/Zones" unique_id=1433360528 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.4125
+anchor_top = 0.2888889
+anchor_right = 0.575
+anchor_bottom = 0.39166668
+zone_id = "Laut1"
+
+[node name="DropZoneLaut2" parent="Content/Zones" unique_id=466591991 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.4125
+anchor_top = 0.42222223
+anchor_right = 0.575
+anchor_bottom = 0.525
+zone_id = "Laut2"
+
+[node name="DropZoneLaut3" parent="Content/Zones" unique_id=1618997995 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.4125
+anchor_top = 0.5611111
+anchor_right = 0.575
+anchor_bottom = 0.6638889
+zone_id = "Laut3"
+
+[node name="DropZoneLaut4" parent="Content/Zones" unique_id=324138303 instance=ExtResource("4_vaxcq")]
+layout_mode = 1
+anchor_left = 0.4125
+anchor_top = 0.69722223
+anchor_right = 0.575
+anchor_bottom = 0.8
+zone_id = "Laut4"
+
+[node name="WordBank" type="Control" parent="Content" unique_id=1750571031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DropItemLaut1" parent="Content/WordBank" unique_id=1053600029 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.6734375
+anchor_top = 0.59722227
+anchor_right = 0.8296875
+anchor_bottom = 0.6861111
+text = "Percukaian"
+font_size = 12
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+
+[node name="DropItemLaut5" parent="Content/WordBank" unique_id=189836275 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.6734375
+anchor_top = 0.48333332
+anchor_right = 0.8296875
+anchor_bottom = 0.57222223
+text = "Jenayah"
+font_size = 12
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4", "kanun1", "kanun2", "kanun3", "kanun4"])
+
+[node name="DropItemLaut2" parent="Content/WordBank" unique_id=2010263351 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.8375
+anchor_top = 0.5972222
+anchor_right = 0.984375
+anchor_bottom = 0.6861111
+text = "Perlayaran"
+font_size = 11
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+
+[node name="DropItemLaut3" parent="Content/WordBank" unique_id=1998607374 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.675
+anchor_top = 0.3527778
+anchor_right = 0.8265625
+anchor_bottom = 0.4555556
+text = "Peranan
+Nakhoda"
+font_size = 10
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+
+[node name="DropItemKanun1" parent="Content/WordBank" unique_id=1879290028 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.8390625
+anchor_top = 0.48333332
+anchor_right = 0.9859375
+anchor_bottom = 0.57500005
+text = "Kekeluargaan"
+font_size = 9
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+
+[node name="DropItemKanun2" parent="Content/WordBank" unique_id=2036580719 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.8390625
+anchor_top = 0.3638889
+anchor_right = 0.9859375
+anchor_bottom = 0.45555556
+text = "Ekonomi"
+font_size = 9
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+
+[node name="DropItemKanun3" parent="Content/WordBank" unique_id=513259921 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.7484375
+anchor_top = 0.2361111
+anchor_right = 0.934375
+anchor_bottom = 0.32777783
+text = "Peranan 
+Sultan dan Pembesar"
+font_size = 8
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+
+[node name="DropItemKanun4" parent="Content/WordBank" unique_id=234398665 instance=ExtResource("5_lfvn2")]
+layout_mode = 1
+anchor_left = 0.7640625
+anchor_top = 0.70555556
+anchor_right = 0.9203125
+anchor_bottom = 0.7944444
+text = "Jenayah"
+font_size = 12
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4", "Laut1", "Laut2", "Laut3", "Laut4"])
+
+[node name="CheckButton" type="Button" parent="." unique_id=1505751255]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -127.0
+offset_top = 316.0
+offset_right = -5.0
+offset_bottom = 354.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_check")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_check_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_check_hover")
+text = "Check"
+
+[node name="ResultPanel" type="Control" parent="." unique_id=2117209673]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ResultPanel" unique_id=1066620631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="ResultPanel" unique_id=54151864]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -72.0
+offset_right = 130.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result")
+
+[node name="Layout" type="VBoxContainer" parent="ResultPanel/Panel" unique_id=352930797]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultLabel" type="Label" parent="ResultPanel/Panel/Layout" unique_id=1041958679]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.25, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 18
+text = "Complete!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="ResultPanel/Panel/Layout" unique_id=245367749]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_check")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_check_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_check_hover")
+text = "Continue"

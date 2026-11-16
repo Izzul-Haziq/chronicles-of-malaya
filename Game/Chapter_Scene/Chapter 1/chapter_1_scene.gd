@@ -113,3 +113,7 @@ func _exit_tree() -> void:
 func start_sultan_game():
 	var result: Dictionary = await DragDropBoard.play("res://Game/Component/games/Sultan_game.tscn")
 	print(result)
+
+func start_law_game():
+	var result: Dictionary = await DragDropBoard.play("res://Game/Component/games/law_game.tscn")
+	print(result)

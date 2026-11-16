@@ -112,7 +112,7 @@ static func play(scene: Variant, parent: Node = null) -> Dictionary:
 
 	var layer := CanvasLayer.new()
 	layer.name = "DragDropGameLayer"
-	layer.layer = 128
+	layer.layer = 4
 	host.add_child(layer)
 
 	var board := packed.instantiate() as DragDropBoard
