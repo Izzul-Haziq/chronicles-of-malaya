@@ -19,13 +19,18 @@ const ACCOUNT_GATE_SCENE := preload("res://Scene/Account Gate/account_gate.tscn"
 
 
 # ---------------------------------------------------------------- ACCOUNT GATE
-# The game is for students (Role 0). A teacher belongs on the website, and an
-# account whose role could not be read must NOT be assumed to be a student —
-# that is the offline hole these two functions close.
+# The game is for students (Role 0). The three staff account types belong on the
+# website, and an account whose role could not be read must NOT be assumed to be
+# a student — that is the offline hole these functions close.
 
 ## True only when the account is known to be a student.
 func is_student_account() -> bool:
-	return FirebaseManager.Role == 0
+	return FirebaseManager.Role == FirebaseManager.ROLE_STUDENT
+
+
+## True for teacher, coordinator and admin: staff work on the website.
+func is_staff_account() -> bool:
+	return FirebaseManager.Role >= FirebaseManager.ROLE_TEACHER and FirebaseManager.Role <= FirebaseManager.ROLE_ADMIN
 
 
 ## Sends a non-student account to the matching screen. Returns true when it
@@ -33,10 +38,10 @@ func is_student_account() -> bool:
 func route_account() -> bool:
 	if is_student_account():
 		return false
-	if FirebaseManager.Role == 1:
+	if is_staff_account():
 		SceneTransition.change_scene_to_packed(TEACHER_BLOCK_SCENE)
 	else:
-		# 2 = pending, or the role could not be read at all.
+		# Unknown / unreadable role: pending, or offline. Never a student.
 		SceneTransition.change_scene_to_packed(ACCOUNT_GATE_SCENE)
 	return true
 

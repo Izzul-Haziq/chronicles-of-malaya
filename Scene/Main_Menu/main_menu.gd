@@ -50,7 +50,7 @@ func update_user():
 
 
 ## The menu is student-only. Wait for the profile read (or the offline cache) to
-## resolve before deciding, otherwise the default Role of 2 would bounce a real
+## resolve before deciding, otherwise the default unknown role would bounce a real
 ## student to the gate on the first frame.
 func _wait_for_role() -> void:
 	var waited := 0.0
