@@ -145,8 +145,7 @@ custom_minimum_size = Vector2(220, 76)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 22
-text = "Chapter's 
-Quiz"
+text = "Kuiz Bab"
 
 [node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/ChQuizButton" unique_id=2081772962 instance=ExtResource("4_ja0rb")]
 

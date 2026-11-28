@@ -340,7 +340,7 @@ func get_quiz(quiz_id: String) -> Dictionary:
 	quiz["id"] = quiz_id
 
 	var q_docs = await _query_question_docs(quiz_id)
-	if q_docs == null:                             # ← ADD
+	if q_docs == null:
 		push_error("FirestoreService: failed to load questions for '%s'" % quiz_id)
 		return {}
 

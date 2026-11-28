@@ -53,10 +53,10 @@ Analysis" — rename this heading; the content is the development approach and c
 
 | Layer | What was built | Size |
 |---|---|---|
-| Game | GDScript: auth/profile, quiz player, story engine, NPC + interaction, chapter flow, chapter-end screen, drag-and-drop minigame, cloud sync | 81 `.gd` files / 8,777 LOC, 59 scenes |
-| Dashboard | Vanilla ES modules, no build step: router, 13 views, Firestore data layer, print layout | 26 `.js` files / 7,845 LOC, 2,377 lines CSS |
+| Game | GDScript: auth/profile, quiz player, story engine, NPC + interaction, chapter flow, chapter-end screen, drag-and-drop minigame, cloud sync | 81 `.gd` files / 8,996 LOC, 59 scenes |
+| Dashboard | Vanilla ES modules, no build step: router, 14 views, Firestore data layer, print layout | 26 `.js` files / 8,147 LOC, 2,377 lines CSS |
 | Backend | Firestore collections + security rules (no Cloud Functions, Spark plan) | 368 rule lines |
-| Content | Story as Godot Resources (1 chapter, 8 beats, 12 objectives), 2 dialogue files (323 lines), 17 interactive areas | — |
+| Content | Story as Godot Resources (1 chapter, 8 beats, 12 objectives), 2 dialogue files (323 lines), 15 trigger areas | — |
 
 ### 4.2.4 Experiments (each one changed a design decision)
 
@@ -87,7 +87,7 @@ Analysis" — rename this heading; the content is the development approach and c
 |---|---|---|
 | Requirement analysis | Actor list, 21 use cases | `01-DIAGRAMS.md` §2 |
 | Environment configuration | Godot + Firebase + hosting + emulator | Rules suite runs locally |
-| Core programming | Game + dashboard | 8,777 + 7,845 LOC |
+| Core programming | Game + dashboard | 8,996 + 8,147 LOC |
 | Content authoring | 8 beats / 12 objectives / 323 dialogue lines | `test_story_dialogue.gd` (122 checks) |
 | Integration | Save ↔ cloud ↔ dashboard | `test_progress_sync.gd` (73 checks) |
 | Quality plan | Regression suite + rules suite | 343 + 119 assertions |

@@ -46,7 +46,7 @@ theme_override_constants/separation = 30
 [node name="ChapterCard" parent="ScrollContainer/HBoxContainer" unique_id=710949093 instance=ExtResource("1_16daw")]
 layout_mode = 2
 Chapter_Image = ExtResource("4_v1ken")
-Chapter_name = "Chapter 1: Warisan Negara  Bangsa"
+Chapter_name = "Bab 1: Warisan Negara  Bangsa"
 Chapter_Scene = ExtResource("4_o3alg")
 chapter_id = "chapter_1"
 

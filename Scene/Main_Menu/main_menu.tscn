@@ -233,21 +233,21 @@ alignment = 1
 [node name="StartButton" type="Button" parent="MainView/VBoxContainer" unique_id=754788075]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "Start"
+text = "Mula"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/StartButton" unique_id=2081772962 instance=ExtResource("6_j1m5m")]
 
 [node name="SettingsButton" type="Button" parent="MainView/VBoxContainer" unique_id=624883314]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "Settings"
+text = "Tetapan"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/SettingsButton" unique_id=1063156320 instance=ExtResource("6_j1m5m")]
 
 [node name="ExitButton" type="Button" parent="MainView/VBoxContainer" unique_id=1939535198]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "Exit"
+text = "Keluar"
 
 [node name="SFX_button" parent="MainView/VBoxContainer/ExitButton" unique_id=702621304 instance=ExtResource("6_j1m5m")]
 
@@ -260,7 +260,8 @@ anchor_right = 0.9703125
 anchor_bottom = 0.94722223
 grow_horizontal = 0
 grow_vertical = 0
-text = "Log out"
+theme_override_font_sizes/font_size = 11
+text = "Log Keluar"
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="MainView/LogoutButton" unique_id=1703619613 instance=ExtResource("6_j1m5m")]
@@ -289,6 +290,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="StartMenu" type="Control" parent="." unique_id=1042006688]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -131,7 +131,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme = SubResource("Theme_l8rjg")
 theme_override_font_sizes/font_size = 10
-text = "Progress"
 
 [node name="Unavailable" type="Control" parent="." unique_id=1826772469]
 visible = false
@@ -172,7 +171,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_l8rjg")
 theme_override_font_sizes/font_size = 17
-text = "Coming Soon"
+text = "Akan Datang"
 metadata/_edit_use_anchors_ = true
 
 [node name="Enter" type="Button" parent="." unique_id=2065817897]

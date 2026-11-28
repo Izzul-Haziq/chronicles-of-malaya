@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://dvp7yobsky5k0" path="res://Game/Chapter_Scene/src/1Hulubalang.png" id="18_pdrrl"]
 [ext_resource type="Texture2D" uid="uid://ct8imh4a4y88m" path="res://Game/Chapter_Scene/src/1bendahara.png" id="19_1um7v"]
 [ext_resource type="Script" uid="uid://cxufnfp5kofpa" path="res://Game/Component/Interactable Area/interactable_area.gd" id="20_mmgd4"]
+[ext_resource type="Script" uid="uid://d4fe5uqgttsxy" path="res://Game/Chapter_Scene/Chapter 1/audio_bgm.gd" id="24_3v02r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
 texture = ExtResource("4_csvd8")
@@ -577,3 +578,7 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Game UI" parent="." unique_id=747073086 instance=ExtResource("15_uicig")]
+
+[node name="AudioBGM" type="Node" parent="." unique_id=1065790336 node_paths=PackedStringArray("player")]
+script = ExtResource("24_3v02r")
+player = NodePath("../Entities/Player")

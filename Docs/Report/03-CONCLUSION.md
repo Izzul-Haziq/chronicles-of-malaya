@@ -18,7 +18,7 @@ Points only; write the prose yourself.
 
 | # | Objective | Status | Evidence |
 |---|---|---|---|
-| 1 | Educational game for Bab 1 | **Achieved for Bab 1 only** | 1 complete chapter: 8 beats, 12 objectives, 323 dialogue lines, 17 interactive areas; playable start → chapter end → report. 9 of 10 chapters are not implemented (~10% of the syllabus). |
+| 1 | Educational game for Bab 1 | **Achieved for Bab 1 only** | 1 complete chapter: 8 beats, 12 objectives, 323 dialogue lines, 15 trigger areas; playable start → chapter end → report. 9 of 10 chapters are not implemented (~10% of the syllabus). |
 | 2 | Teacher visibility | **Achieved** | Progress syncs to `progress/{uid}`; teacher opens `#/progress?uid=…`, and the printable student report gained a Story-progress table |
 | 3 | Zero-cost infrastructure | **Achieved** | Spark plan only: no Cloud Functions, no server; hosting + Firestore + Auth; report PDF is the browser's own print dialog |
 | 4 | Maintainable content | **Achieved with a caveat** | Story is authored in the Inspector as Resources (no code), but the chapter scene layout and dialogue wiring still need the editor; there is no hot-update channel, so a content change needs a new APK |
