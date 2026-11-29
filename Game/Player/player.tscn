@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d346o2mrbqyhl" path="res://Game/Player/player.gd" id="1_s3asc"]
 [ext_resource type="Texture2D" uid="uid://cgr0dqf74qx71" path="res://Game/Player/sprite/player_sheet.png" id="2_letr6"]
-[ext_resource type="AudioStream" uid="uid://cwd1l75l5ysag" path="res://Game/Player/SFX/walking.wav" id="4_vytja"]
+[ext_resource type="AudioStream" uid="uid://bj611msymlmw6" path="res://Game/Player/SFX/walking sfx.wav" id="3_vytja"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="5_segth"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3qhv"]
@@ -40,7 +40,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_p2hw7"]
 resource_name = "walking"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -81,8 +81,8 @@ shape = SubResource("RectangleShape2D_x3qhv")
 libraries/ = SubResource("AnimationLibrary_ch4ko")
 
 [node name="WalkingAudio" type="AudioStreamPlayer" parent="." unique_id=553803662]
-stream = ExtResource("4_vytja")
-volume_db = -17.0
+stream = ExtResource("3_vytja")
+volume_db = -7.0
 pitch_scale = 0.75
 bus = &"SFX"
 

@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="2_bfh33"]
 
 [node name="Confirm Screen" type="CanvasLayer" unique_id=952592499]
+layer = 6
 script = ExtResource("1_m881f")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=754079854]

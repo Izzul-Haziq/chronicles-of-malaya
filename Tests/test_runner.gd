@@ -17,6 +17,7 @@ const SUITES: Array[Script] = [
 	preload("res://Tests/suites/test_drag_drop.gd"),
 	preload("res://Tests/suites/test_progress_sync.gd"),
 	preload("res://Tests/suites/test_account_routing.gd"),
+	preload("res://Tests/suites/test_result_screen_report.gd"),
 ]
 
 const SAVE_PATH := "user://progress.cfg"
