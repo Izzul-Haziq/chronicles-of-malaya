@@ -10,6 +10,11 @@ extends Control
 const GradeUtil = preload("res://Script/grade.gd")
 const MISSED_CARD = preload("res://Quiz/result Screen/missed_question_card.tscn")
 
+## The reason keys, in the same order as the popup items in
+## result_screen.tscn. Mirrors REPORT_REASONS in public/data.js;
+## the rules reject anything outside this list.
+const REPORT_REASON_KEYS := ["wrong_subject", "wrong_answer", "typo", "other"]
+
 const GOOD := Color(0.478, 0.89, 0.663)
 const AMBER := Color(0.95, 0.72, 0.31)
 const BAD := Color(1.0, 0.616, 0.584)
@@ -37,6 +42,10 @@ func _ready() -> void:
 
 	if result_dict == {}:
 		return
+
+	# Built in code: the result scene is a fixed layout, and adding a node beats
+	# hand-editing the .tscn, which has silently dropped properties here before.
+	_prepare_report_button()
 
 	# A result that was never stored (submit failed while offline) has no id, so
 	# the web review would open an empty page.
@@ -159,8 +168,66 @@ func button_connect():
 		SceneTransition.change_scene_to_packed.bind(back if back != null else Global.QUIZ_MAIN)
 	)
 	review_button.pressed.connect(Review_Result)
+	report_button.pressed.connect(_open_report)
+	report_cancel.pressed.connect(_close_report)
+	report_send.pressed.connect(_send_report)
 
 
 func Review_Result():
 	Global.open_cct("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
 	#OS.shell_open("https://chronicles-of-malaya.web.app/#/result?resultId=%s&from=student" % result_dict.get("resultId", ""))
+
+
+# ---------------------------------------------------------------- QUIZ REPORT
+# The button and the dialog are authored in result_screen.tscn; this script only
+# wires them and writes the report. Approving a quiz once cannot catch one that
+# drifts afterwards, so the student who played it is the second pair of eyes.
+
+@onready var report_button: Button = %ReportButton
+@onready var report_overlay: Control = %ReportOverlay
+@onready var report_reason: OptionButton = %Reason
+@onready var report_note: LineEdit = %Note
+@onready var report_status: Label = %Status
+@onready var report_send: Button = %SendButton
+@onready var report_cancel: Button = %CancelButton
+
+
+## A report needs a stored result: an attempt that failed to save has no id to
+## report against, so the button is hidden instead of failing when tapped.
+func _prepare_report_button() -> void:
+	if str(result_dict.get("resultId", "")) == "":
+		report_button.hide()
+
+
+func _open_report() -> void:
+	report_status.hide()
+	report_overlay.show()
+
+
+func _close_report() -> void:
+	report_overlay.hide()
+
+
+func _send_report() -> void:
+	if report_send.disabled:
+		return
+
+	# The popup order is fixed in the scene; the keys are what the rules accept.
+	var index := clampi(report_reason.selected, 0, REPORT_REASON_KEYS.size() - 1)
+	var reason : String = REPORT_REASON_KEYS[index]
+
+	report_send.disabled = true
+	report_send.text = "Sending..."
+
+	var sent : bool = await FirebaseManager.report_quiz(result_dict, reason, report_note.text)
+	if sent:
+		report_overlay.hide()
+		report_button.text = "Report sent"
+		report_button.disabled = true
+		return
+
+	report_send.disabled = false
+	report_send.text = "Send"
+	report_status.text = ("Could not send this report. It may already have been "
+		+ "reported, or you may be offline.")
+	report_status.show()

@@ -11,8 +11,17 @@ var UserData : Dictionary
 
 var userAuthExist : bool = false
 
+# Role is the account type: 0 student, 1 teacher, 2 academic coordinator,
+# 3 admin. Anything else — missing, unreadable, or a value this build does not
+# know — is ROLE_UNKNOWN and must never be treated as a student.
+const ROLE_STUDENT := 0
+const ROLE_TEACHER := 1
+const ROLE_COORDINATOR := 2
+const ROLE_ADMIN := 3
+const ROLE_UNKNOWN := -1
+
 # Parsed user data — initialised so clear_parsed_data() can never crash.
-var Role : int = 2              # 0 = Student, 1 = Teacher, 2 = Abnormal
+var Role : int = ROLE_UNKNOWN
 var Username : String = ""
 var Email : String = ""
 var Register_Time : Dictionary[String, int] = {}
@@ -121,7 +130,7 @@ func pull_userdata(_auths = null) -> void:
 		parse_data(UserData)
 	else:
 		# Offline, or the profile could not be read. Do NOT parse the empty
-		# dictionary: that would set Role = 2 and discard the last verified role,
+		# dictionary: that would set Role = ROLE_UNKNOWN and discard the last verified role,
 		# which is the only thing that can tell a teacher from a student offline.
 		push_error("pull_userdata: no user document for uid %s" % uid)
 		ProfileKnown = false
@@ -172,7 +181,7 @@ func _load_role_cache() -> bool:
 	# A shared device may hold another account's cache.
 	if str(cfg.get_value(ROLE_CACHE_SECTION, "uid", "")) != uid:
 		return false
-	var cached = cfg.get_value(ROLE_CACHE_SECTION, "role", 2)
+	var cached = cfg.get_value(ROLE_CACHE_SECTION, "role", ROLE_UNKNOWN)
 	if not (cached is int) or (int(cached) != 0 and int(cached) != 1):
 		return false
 	
@@ -262,8 +271,8 @@ func logout_account() -> void:
 # ---------------------------------------------------------------- USER DATA
 
 func parse_data(user_data : Dictionary) -> void:
-	var r = user_data.get("Role", 2)
-	Role = int(r) if r != null else 2
+	var r = user_data.get("Role", ROLE_UNKNOWN)
+	Role = int(r) if r != null else ROLE_UNKNOWN
 
 	Username = user_data.get("Username", "")
 	Email    = user_data.get("Email", "")
@@ -285,7 +294,7 @@ func parse_data(user_data : Dictionary) -> void:
 
 
 func clear_parsed_data() -> void:
-	Role = 2
+	Role = ROLE_UNKNOWN
 	Username = ""
 	Email = ""
 	Register_Time.clear()
@@ -323,6 +332,7 @@ const MAX_CONCURRENT_WRITES := 3
 const QUIZZES       := "quizzes"
 const RESULTS       := "results"
 const RESULT_DETAILS = "resultDetails"
+const QUIZ_REPORTS  := "quizReports"
 const TEACHER_FIELD := "teacherId"
 
 
@@ -494,6 +504,41 @@ func add_result(data: Dictionary) -> String:
 			push_warning("add_result: snapshot for %s was not stored" % result_id)
 
 	return result_id
+
+
+## Files a report for a saved attempt.
+##
+## The document id IS the result id: the rules reject a second report for the same
+## attempt, which the result screen shows as "already reported". Returns false when
+## nothing was written (no result id, offline, or a duplicate).
+func report_quiz(result: Dictionary, reason: String, note: String) -> bool:
+	_ensure_firestore_auth()
+	var result_id := str(result.get("resultId", ""))
+	if result_id == "":
+		return false
+
+	var payload := {
+		"quizId": str(result.get("quizId", "")),
+		"teacherId": str(result.get("teacherId", "")),
+		"studentId": str(result.get("studentId", uid)),
+		# The coordinator resolves the name from the quiz document, so a snapshot
+		# is not worth a second read here.
+		"quizNameSnapshot": "",
+		"reason": reason,
+		"note": note.strip_edges().substr(0, 300),
+		"status": "open",
+	}
+
+	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZ_REPORTS)
+	# ONE write. collection.add() already commits (a POST), so a follow-up
+	# commit() to attach a ServerTimestampTransform is a PATCH — and the rules let
+	# only a coordinator update a report. Doing it that way stored the report and
+	# then failed on the timestamp, which read as "could not send" while the
+	# coordinator could see it. The timestamp is left out on purpose: the
+	# coordinator dates a report from the attempt's own server-stamped
+	# submitted_at.
+	var doc = await col.add(result_id, payload)
+	return doc is FirestoreDocument
 
 
 func list_results(quiz_id: String, teacher_id: String) -> Variant:   # ← was Array

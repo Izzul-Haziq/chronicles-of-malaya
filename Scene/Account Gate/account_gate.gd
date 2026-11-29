@@ -2,8 +2,8 @@ extends Control
 
 ## Shown instead of the game when the account is not known to be a student:
 ##
-##   Role 2 + profile read ok  -> the account is pending / needs repair
-##   Role 2 + read failed      -> offline, role unknown
+##   unknown role + profile read ok  -> the account is pending / needs repair
+##   unknown role + read failed      -> offline, role unknown
 ##
 ## Either way the game does not open, because "unknown" must not be treated as
 ## "student". If the read starts working again, Retry re-routes the account.
@@ -46,15 +46,16 @@ func _retry() -> void:
 
 	await FirebaseManager.reload_userdata()
 
-	# Route on the result rather than calling route_account() blindly: for role 2
-	# that would reload this same scene and throw away the message below.
-	if FirebaseManager.Role == 0:
+	# Route on the result rather than calling route_account() blindly: for an
+	# unresolved role that would reload this same scene and throw away the
+	# message below.
+	if FirebaseManager.Role == FirebaseManager.ROLE_STUDENT:
 		status_label.hide()
 		retry_button.disabled = false
 		SceneTransition.change_scene_to_packed(Global.MAIN_MENU)
 		return
-	if FirebaseManager.Role == 1:
-		Global.route_account()          # sends a teacher to the block screen
+	if Global.is_staff_account():
+		Global.route_account()          # sends staff to the block screen
 		return
 
 	retry_button.disabled = false
