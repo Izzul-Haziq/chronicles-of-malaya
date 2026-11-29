@@ -239,6 +239,16 @@ text = "Review Result"
 [node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReviewButton" unique_id=1332162307 instance=ExtResource("6_7ypix")]
 mouse_filter = 1
 
+[node name="ReportButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+mouse_filter = 1
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Report a problem"
+
+[node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReportButton" instance=ExtResource("6_7ypix")]
+mouse_filter = 1
+
 [node name="ReturnButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=600956522]
 mouse_filter = 1
 unique_name_in_owner = true
@@ -248,3 +258,103 @@ text = "Return"
 
 [node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReturnButton" unique_id=2081772962 instance=ExtResource("6_7ypix")]
 mouse_filter = 1
+
+[node name="ReportOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dimmer" type="ColorRect" parent="ReportOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.62)
+
+[node name="Center" type="CenterContainer" parent="ReportOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Panel" type="PanelContainer" parent="ReportOverlay/Center"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="ReportOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="Body" type="VBoxContainer" parent="ReportOverlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Report a problem"
+
+[node name="Prompt" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
+theme_override_font_sizes/font_size = 11
+text = "Send this attempt to the academic coordinator. One report per attempt."
+autowrap_mode = 2
+
+[node name="Reason" type="OptionButton" parent="ReportOverlay/Center/Panel/Margin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 4
+popup/item_0/text = "This is not a history (Sejarah) quiz"
+popup/item_0/id = 0
+popup/item_1/text = "An answer is marked wrong"
+popup/item_1/id = 1
+popup/item_2/text = "A typo or an unclear question"
+popup/item_2/id = 2
+popup/item_3/text = "Something else"
+popup/item_3/id = 3
+selected = 0
+
+[node name="Note" type="LineEdit" parent="ReportOverlay/Center/Panel/Margin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Which question? (optional)"
+max_length = 300
+
+[node name="Status" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.616, 0.584, 1)
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="ReportOverlay/Center/Panel/Margin/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="CancelButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+
+[node name="SendButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Send"

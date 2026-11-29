@@ -530,12 +530,15 @@ func report_quiz(result: Dictionary, reason: String, note: String) -> bool:
 	}
 
 	var col : FirestoreCollection = Firebase.Firestore.collection(QUIZ_REPORTS)
+	# ONE write. collection.add() already commits (a POST), so a follow-up
+	# commit() to attach a ServerTimestampTransform is a PATCH — and the rules let
+	# only a coordinator update a report. Doing it that way stored the report and
+	# then failed on the timestamp, which read as "could not send" while the
+	# coordinator could see it. The timestamp is left out on purpose: the
+	# coordinator dates a report from the attempt's own server-stamped
+	# submitted_at.
 	var doc = await col.add(result_id, payload)
-	if not doc is FirestoreDocument:
-		return false
-	doc.add_field_transform(ServerTimestampTransform.new(result_id, true, "createdAt"))
-	var res = await col.commit(doc)
-	return res is Dictionary and res.has("writeResults")
+	return doc is FirestoreDocument
 
 
 func list_results(quiz_id: String, teacher_id: String) -> Variant:   # ← was Array

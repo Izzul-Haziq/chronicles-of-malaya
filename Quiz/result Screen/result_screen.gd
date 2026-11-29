@@ -10,14 +10,10 @@ extends Control
 const GradeUtil = preload("res://Script/grade.gd")
 const MISSED_CARD = preload("res://Quiz/result Screen/missed_question_card.tscn")
 
-## What a student may pick. Mirrors REPORT_REASONS in public/data.js — the rules
-## reject anything outside this list.
-const REPORT_REASONS := [
-	["wrong_subject", "This is not a history (Sejarah) quiz"],
-	["wrong_answer", "An answer is marked wrong"],
-	["typo", "A typo or an unclear question"],
-	["other", "Something else"],
-]
+## The reason keys, in the same order as the popup items in
+## result_screen.tscn. Mirrors REPORT_REASONS in public/data.js;
+## the rules reject anything outside this list.
+const REPORT_REASON_KEYS := ["wrong_subject", "wrong_answer", "typo", "other"]
 
 const GOOD := Color(0.478, 0.89, 0.663)
 const AMBER := Color(0.95, 0.72, 0.31)
@@ -49,7 +45,7 @@ func _ready() -> void:
 
 	# Built in code: the result scene is a fixed layout, and adding a node beats
 	# hand-editing the .tscn, which has silently dropped properties here before.
-	_build_report_button()
+	_prepare_report_button()
 
 	# A result that was never stored (submit failed while offline) has no id, so
 	# the web review would open an empty page.
@@ -172,6 +168,9 @@ func button_connect():
 		SceneTransition.change_scene_to_packed.bind(back if back != null else Global.QUIZ_MAIN)
 	)
 	review_button.pressed.connect(Review_Result)
+	report_button.pressed.connect(_open_report)
+	report_cancel.pressed.connect(_close_report)
+	report_send.pressed.connect(_send_report)
 
 
 func Review_Result():
@@ -180,95 +179,55 @@ func Review_Result():
 
 
 # ---------------------------------------------------------------- QUIZ REPORT
-# Approving a quiz once cannot catch one that drifts afterwards, so the student
-# who played it is the second pair of eyes. One report per attempt: the document
-# id is the result id, so the rules refuse a duplicate.
+# The button and the dialog are authored in result_screen.tscn; this script only
+# wires them and writes the report. Approving a quiz once cannot catch one that
+# drifts afterwards, so the student who played it is the second pair of eyes.
 
-var report_button : Button
-var _report_dialog : ConfirmationDialog
-var _report_reason : OptionButton
-var _report_note : LineEdit
-var _report_status : Label
+@onready var report_button: Button = %ReportButton
+@onready var report_overlay: Control = %ReportOverlay
+@onready var report_reason: OptionButton = %Reason
+@onready var report_note: LineEdit = %Note
+@onready var report_status: Label = %Status
+@onready var report_send: Button = %SendButton
+@onready var report_cancel: Button = %CancelButton
 
 
-func _build_report_button() -> void:
+## A report needs a stored result: an attempt that failed to save has no id to
+## report against, so the button is hidden instead of failing when tapped.
+func _prepare_report_button() -> void:
 	if str(result_dict.get("resultId", "")) == "":
-		return                      # nothing was stored, so nothing to report
-
-	report_button = Button.new()
-	report_button.text = "Report"
-	report_button.focus_mode = Control.FOCUS_NONE
-	var row := review_button.get_parent()
-	if row != null:
-		row.add_child(report_button)
-	else:
-		add_child(report_button)
-	report_button.pressed.connect(_open_report_dialog)
+		report_button.hide()
 
 
-func _build_report_dialog() -> void:
-	_report_dialog = ConfirmationDialog.new()
-	_report_dialog.title = "Report a problem"
-	_report_dialog.ok_button_text = "Send"
-	_report_dialog.cancel_button_text = "Cancel"
-
-	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(340, 0)
-	box.add_theme_constant_override("separation", 10)
-
-	var prompt := Label.new()
-	prompt.text = "What is wrong with this quiz?"
-	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(prompt)
-
-	_report_reason = OptionButton.new()
-	for entry in REPORT_REASONS:
-		_report_reason.add_item(str(entry[1]))
-	_report_reason.select(0)        # nothing selected until an item is chosen
-	box.add_child(_report_reason)
-
-	_report_note = LineEdit.new()
-	_report_note.placeholder_text = "Which question? (optional)"
-	_report_note.max_length = 300
-	box.add_child(_report_note)
-
-	_report_status = Label.new()
-	_report_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_report_status.add_theme_color_override("font_color", BAD)
-	_report_status.hide()
-	box.add_child(_report_status)
-
-	_report_dialog.add_child(box)
-	add_child(_report_dialog)
-	_report_dialog.confirmed.connect(_send_report)
+func _open_report() -> void:
+	report_status.hide()
+	report_overlay.show()
 
 
-func _open_report_dialog() -> void:
-	if _report_dialog == null:
-		_build_report_dialog()
-	_report_status.hide()
-	_report_dialog.popup_centered()
+func _close_report() -> void:
+	report_overlay.hide()
 
 
 func _send_report() -> void:
-	if report_button == null or report_button.disabled:
+	if report_send.disabled:
 		return
 
-	var reason : String = str(REPORT_REASONS[_report_reason.selected][0])
-	report_button.disabled = true
-	report_button.text = "Sending..."
+	# The popup order is fixed in the scene; the keys are what the rules accept.
+	var index := clampi(report_reason.selected, 0, REPORT_REASON_KEYS.size() - 1)
+	var reason : String = REPORT_REASON_KEYS[index]
 
-	var sent : bool = await FirebaseManager.report_quiz(result_dict, reason, _report_note.text)
+	report_send.disabled = true
+	report_send.text = "Sending..."
+
+	var sent : bool = await FirebaseManager.report_quiz(result_dict, reason, report_note.text)
 	if sent:
+		report_overlay.hide()
 		report_button.text = "Report sent"
+		report_button.disabled = true
 		return
 
-	# The dialog has already closed by the time the write resolves, so re-open it
-	# with the reason instead of failing silently.
-	report_button.disabled = false
-	report_button.text = "Report"
-	_report_status.text = ("Could not send this report. It may already have been "
+	report_send.disabled = false
+	report_send.text = "Send"
+	report_status.text = ("Could not send this report. It may already have been "
 		+ "reported, or you may be offline.")
-	_report_status.show()
-	await get_tree().process_frame
-	_report_dialog.popup_centered()
+	report_status.show()
