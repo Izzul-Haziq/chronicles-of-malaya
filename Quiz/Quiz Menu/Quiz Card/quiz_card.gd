@@ -10,6 +10,7 @@ signal history_requested(quiz_id: String, quiz_name: String)
 
 @export var Quiz_name : String
 @export var is_locked : bool = false
+@export var manual_setup : bool = false
 @export_tool_button("Update") var update_call : Callable = update
 @onready var enter: Button = %Enter
 @onready var history: Button = %History
@@ -35,6 +36,8 @@ func _ready() -> void:
 
 func button_setup():
 	var is_owner : bool = Quiz_Dict.get("teacherId") == FirebaseManager.uid
+	enter.disabled = lock.visible
+	history.disabled = lock.visible
 	if is_owner:
 		enter.text = "Edit"
 		enter.pressed.connect(edit_quiz)
@@ -47,7 +50,8 @@ func button_setup():
 		progress_label.text = ""          # never show the scene placeholder
 		history.pressed.connect(_request_history)
 		enter.pressed.connect(enter_quiz)
-		await refresh_attempt_state()
+		if !manual_setup:
+			await refresh_attempt_state()
 
 func _request_history() -> void:
 	# The same button serves two jobs; which one is decided by the last state.
@@ -67,8 +71,9 @@ func update() -> void:
 	# exactly when a student who is out of attempts wants it. The disabled Enter
 	# button ("No attempts left") and the progress label already say the same
 	# thing, so the overlay is preview-only now.
-	lock.visible = is_locked if Engine.is_editor_hint() else false
-	if not Engine.is_editor_hint():
+	lock.visible = is_locked or !quiz_ID#if Engine.is_editor_hint() else false
+		
+	if not Engine.is_editor_hint() and !lock.visible:
 		if FirebaseManager.uid == Quiz_Dict.get("teacherId"):
 			progress_label.text = "Last updated: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
 
