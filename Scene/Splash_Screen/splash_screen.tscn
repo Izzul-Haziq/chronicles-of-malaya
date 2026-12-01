@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://8uimatb3cpm4" path="res://Scene/Splash_Screen/icon-dark.png" id="1_2fai8"]
 [ext_resource type="Script" uid="uid://dxgwpxwcekjso" path="res://Scene/Splash_Screen/splash_screen.gd" id="1_b87mt"]
-[ext_resource type="Texture2D" uid="uid://cdftdd4velqd7" path="res://logo_game.png" id="3_rv8br"]
+[ext_resource type="Texture2D" uid="uid://drb5hl1pf4v6l" path="res://Icon.png" id="3_lvh1l"]
 [ext_resource type="Texture2D" uid="uid://cgd8yg3thvt0g" path="res://Scene/Splash_Screen/original-large.png" id="4_lvh1l"]
 [ext_resource type="FontFile" uid="uid://383wbvj0nrgn" path="res://src/Local/Font/Tengoku.ttf" id="4_pg7p7"]
 [ext_resource type="Texture2D" uid="uid://bawhielviohi7" path="res://Scene/Splash_Screen/made-with-godot-light.png" id="5_pg7p7"]
@@ -204,7 +204,7 @@ offset_right = 91.25
 offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_rv8br")
+texture = ExtResource("3_lvh1l")
 expand_mode = 3
 stretch_mode = 5
 
@@ -223,7 +223,7 @@ offset_right = 85.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_rv8br")
+texture = ExtResource("3_lvh1l")
 expand_mode = 3
 stretch_mode = 5
 
