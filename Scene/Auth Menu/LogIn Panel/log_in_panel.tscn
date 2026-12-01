@@ -51,7 +51,7 @@ alignment = 1
 [node name="LabelSignup" type="Label" parent="MarginContainer/VContainer" unique_id=639600778]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "LOG IN"
+text = "Log Masuk"
 horizontal_alignment = 1
 
 [node name="EmailLineEdit" type="LineEdit" parent="MarginContainer/VContainer" unique_id=386210929]
@@ -70,7 +70,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
-placeholder_text = "Password"
+placeholder_text = "Kata Laluan"
 virtual_keyboard_type = 6
 
 [node name="ViewPassword" type="CheckButton" parent="MarginContainer/VContainer/HBoxContainer" unique_id=1418691225]
@@ -83,7 +83,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 10
-text = "Log in"
+text = "Log Masuk"
 
 [node name="SFX_button" parent="MarginContainer/VContainer/LogInButton" unique_id=2081772962 instance=ExtResource("4_cdli1")]
 
@@ -108,7 +108,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
-text = "Don't have account? [url=https://chronicles-of-malaya.web.app/#/signup][color=deep_sky_blue]Create account here![/color][/url]"
+text = "Tiada akaun? [url=https://chronicles-of-malaya.web.app/#/signup][color=deep_sky_blue]Buat akaun di sini![/color][/url]"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/VContainer/LogInButton" to="." method="_on_log_in_button_pressed"]

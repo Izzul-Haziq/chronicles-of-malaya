@@ -99,7 +99,7 @@ func _notification(what: int) -> void:
 		if ConfirmScreen.visible:
 			ConfirmScreen.cancel_pressed()
 		else:
-			ConfirmScreen.show_confirm(close_app, "Exit Game?")
+			ConfirmScreen.show_confirm(close_app, "Keluar Game?")
 
 
 func _measure_teacher() -> void:

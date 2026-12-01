@@ -107,9 +107,9 @@ func _apply_attempt_state(used: int, limit: int) -> void:
 		# Silence here was indistinguishable from "you never played this quiz".
 		enter.disabled = false
 		_retry_mode = true
-		progress_label.text = "Couldn't load attempts"
+		progress_label.text = "Tidak dapat memuatkan percubaan"
 		progress_label.add_theme_color_override("font_color", WARN)
-		history.text = "Retry"
+		history.text = "Cuba lagi"
 		history.add_theme_color_override("font_color", WARN)
 		history.show()
 		return

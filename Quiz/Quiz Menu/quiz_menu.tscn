@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_mjaof"]
 [ext_resource type="Texture2D" uid="uid://bg4s515pradwf" path="res://src/Local/UI/back icon.png" id="4_mjaof"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="6_luym8"]
-[ext_resource type="PackedScene" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.tscn" id="7_hist"]
+[ext_resource type="PackedScene" uid="uid://v7yjsv023ljn" path="res://Quiz/Quiz Menu/Attempt History/attempt_history.tscn" id="7_hist"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kisjk"]
 
@@ -113,36 +113,80 @@ theme_override_constants/separation = 15
 [node name="TitleLabel" type="Label" parent="MarginContainer/Vbox" unique_id=219689102]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Chapter's Quiz"
+text = "Kuiz Bab"
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Vbox" unique_id=276077480]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="QuestionContainer" type="VBoxContainer" parent="MarginContainer/Vbox/ScrollContainer" unique_id=873605089]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Vbox/ScrollContainer" unique_id=282528321]
+layout_mode = 2
+
+[node name="QuestionContainer" type="VBoxContainer" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer" unique_id=873605089]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Quiz Card" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=749115647 instance=ExtResource("2_bb013")]
+[node name="Quiz Card" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=749115647 instance=ExtResource("2_bb013")]
 layout_mode = 2
 quiz_ID = "b868a1743200748a6386"
-Quiz_name = "CHAPTER 1 : [p]Warisan Negara Bangsa"
+Quiz_name = "Bab 1 : [p]Warisan Negara Bangsa"
+manual_setup = true
 
-[node name="Quiz Card2" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=110611508 instance=ExtResource("2_bb013")]
+[node name="Quiz Card2" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=110611508 instance=ExtResource("2_bb013")]
 layout_mode = 2
-Quiz_name = "Chapter 2 Quiz"
+Quiz_name = "Bab 2 : [p]Kebangkitan Nasionalisme"
 is_locked = true
+manual_setup = true
 
-[node name="Quiz Card3" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=1772917841 instance=ExtResource("2_bb013")]
+[node name="Quiz Card3" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=1772917841 instance=ExtResource("2_bb013")]
 layout_mode = 2
-Quiz_name = "Chapter 3 Quiz"
+Quiz_name = "Bab 3 :[p]Konflik Dunia dan Pendudukan [p]Jepun Di Negara Kita"
 is_locked = true
+manual_setup = true
 
-[node name="Quiz Card4" parent="MarginContainer/Vbox/ScrollContainer/QuestionContainer" unique_id=224085516 instance=ExtResource("2_bb013")]
+[node name="Quiz Card4" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=224085516 instance=ExtResource("2_bb013")]
 layout_mode = 2
-Quiz_name = "Chapter 4 Quiz"
+Quiz_name = "Bab 4 :[p]Era Peraliahn Kuasa British [p]Di Negara Kita"
 is_locked = true
+manual_setup = true
+
+[node name="Quiz Card5" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=208096366 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 5 :[p]Persekutuan Naha Melayu 1948"
+is_locked = true
+manual_setup = true
+
+[node name="Quiz Card6" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=1474202259 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 6 :[p]Ancaman Komunis Dan [p]Perisytiharan Darurat"
+is_locked = true
+manual_setup = true
+
+[node name="Quiz Card7" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=2111541084 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 7 :[p]Usaha Ke Arah Kemerdekaan"
+is_locked = true
+manual_setup = true
+
+[node name="Quiz Card8" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=1808052356 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 8 :[p]Pilihan Raya"
+is_locked = true
+manual_setup = true
+
+[node name="Quiz Card9" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=420735309 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 9 :[p]Perlembagaan Persekutuan [p]Tanah Melayu 1957"
+is_locked = true
+manual_setup = true
+
+[node name="Quiz Card10" parent="MarginContainer/Vbox/ScrollContainer/CenterContainer/QuestionContainer" unique_id=983726975 instance=ExtResource("2_bb013")]
+layout_mode = 2
+Quiz_name = "Bab 10 :[p]Pemasyhuran Kemerdekaan"
+is_locked = true
+manual_setup = true
 
 [node name="BackButton" type="Button" parent="." unique_id=1174876003]
 layout_mode = 1
@@ -159,7 +203,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="BackButton" unique_id=2081772962 instance=ExtResource("6_luym8")]
 
-[node name="AttemptHistory" parent="." instance=ExtResource("7_hist")]
+[node name="AttemptHistory" parent="." unique_id=620095885 instance=ExtResource("7_hist")]
 unique_name_in_owner = true
 layout_mode = 1
 
