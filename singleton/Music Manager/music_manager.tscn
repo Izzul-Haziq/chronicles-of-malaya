@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://odom4q40o4dm"]
 
 [ext_resource type="Script" uid="uid://4aef6070agmm" path="res://singleton/Music Manager/music_manager.gd" id="1_hh80r"]
-[ext_resource type="AudioStream" uid="uid://dvlik6jjhq41v" path="res://src/Local/Audio/Music/Quiz Time!.mp3" id="2_n2mtt"]
 [ext_resource type="AudioStream" uid="uid://pv042lysqo5r" path="res://src/Local/Audio/Music/BGM.mp3" id="3_01mgq"]
+[ext_resource type="AudioStream" uid="uid://drolhqlu4jut2" path="res://src/Local/Audio/Music/Quiz music.wav" id="3_u44gs"]
 
 [node name="MusicManager" type="Node" unique_id=1748958783]
 script = ExtResource("1_hh80r")
@@ -16,5 +16,5 @@ scene_music = Dictionary[String, String]({
 })
 tracks = Dictionary[String, AudioStream]({
 "BGM": ExtResource("3_01mgq"),
-"quiz": ExtResource("2_n2mtt")
+"quiz": ExtResource("3_u44gs")
 })

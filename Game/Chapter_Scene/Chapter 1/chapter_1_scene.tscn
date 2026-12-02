@@ -24,6 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://ct8imh4a4y88m" path="res://Game/Chapter_Scene/src/1bendahara.png" id="19_1um7v"]
 [ext_resource type="Script" uid="uid://cxufnfp5kofpa" path="res://Game/Component/Interactable Area/interactable_area.gd" id="20_mmgd4"]
 [ext_resource type="Script" uid="uid://d4fe5uqgttsxy" path="res://Game/Chapter_Scene/Chapter 1/audio_bgm.gd" id="24_3v02r"]
+[ext_resource type="AudioStream" uid="uid://0s3c2g6cqkdt" path="res://src/Local/Audio/Music/forest ambient.mp3" id="25_ln6gq"]
+[ext_resource type="AudioStream" uid="uid://uhqjrdkqj1t6" path="res://src/Local/Audio/Music/RPG OST field1.mp3" id="26_lr7xf"]
+[ext_resource type="AudioStream" uid="uid://balwsles2etat" path="res://src/Local/Audio/Music/Rpg ost castle 2.mp3" id="27_kyy8n"]
+[ext_resource type="AudioStream" uid="uid://d1bnms7lsffd" path="res://src/Local/Audio/SFX/choir.wav" id="28_qf0vi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6roc"]
 texture = ExtResource("4_csvd8")
@@ -73,6 +77,15 @@ size = Vector2(42, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rc328"]
 size = Vector2(32, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urvia"]
+size = Vector2(8314, 1866)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr7xf"]
+size = Vector2(9763, 3955)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iejmu"]
+size = Vector2(554, 282)
 
 [node name="Chapter 1 Scene" type="Node2D" unique_id=1651592403]
 y_sort_enabled = true
@@ -600,6 +613,43 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Game UI" parent="." unique_id=747073086 instance=ExtResource("15_uicig")]
 
-[node name="AudioBGM" type="Node" parent="." unique_id=1065790336 node_paths=PackedStringArray("player")]
+[node name="AudioBGM" type="Node" parent="." unique_id=1065790336 node_paths=PackedStringArray("player", "area_music")]
 script = ExtResource("24_3v02r")
 player = NodePath("../Entities/Player")
+area_music = {
+NodePath("../BGM/Forest"): ExtResource("25_ln6gq"),
+NodePath("../BGM/Melaka"): ExtResource("26_lr7xf"),
+NodePath("../BGM/Istana"): ExtResource("27_kyy8n")
+}
+
+[node name="BGM" type="Node2D" parent="." unique_id=333916867]
+
+[node name="Forest" type="Area2D" parent="BGM" unique_id=2114779567]
+position = Vector2(-3735, -1586)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BGM/Forest" unique_id=100565138]
+shape = SubResource("RectangleShape2D_urvia")
+
+[node name="Melaka" type="Area2D" parent="BGM" unique_id=1461977810]
+position = Vector2(5379, 2553)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BGM/Melaka" unique_id=266405164]
+position = Vector2(-1639.5, -210.5)
+shape = SubResource("RectangleShape2D_lr7xf")
+
+[node name="Istana" type="Area2D" parent="BGM" unique_id=1295852731]
+position = Vector2(5527, -622)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BGM/Istana" unique_id=1414921221]
+shape = SubResource("RectangleShape2D_iejmu")
+
+[node name="Entering_melaka_sfx" type="AudioStreamPlayer" parent="." unique_id=997196833]
+stream = ExtResource("28_qf0vi")
+volume_db = -18.0
+bus = &"SFX"
+
+[node name="DialogueStateContext" type="Node" parent="Entering_melaka_sfx" unique_id=2112178543 node_paths=PackedStringArray("target")]
+script = ExtResource("9_shbdh")
+alias = "SFXMelaka"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"

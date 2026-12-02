@@ -146,7 +146,7 @@ anchor_left = 0.0828125
 anchor_top = 0.69722223
 anchor_right = 0.2453125
 anchor_bottom = 0.8
-zone_id = "Jenayah"
+zone_id = "Jenayah1"
 
 [node name="DropZoneLaut1" parent="Content/Zones" unique_id=1433360528 instance=ExtResource("4_vaxcq")]
 layout_mode = 1
@@ -178,7 +178,7 @@ anchor_left = 0.4125
 anchor_top = 0.69722223
 anchor_right = 0.575
 anchor_bottom = 0.8
-zone_id = "Jenayah"
+zone_id = "Jenayah2"
 
 [node name="WordBank" type="Control" parent="Content" unique_id=1750571031]
 layout_mode = 1
@@ -207,7 +207,7 @@ anchor_right = 0.8296875
 anchor_bottom = 0.57222223
 text = "Jenayah"
 font_size = 12
-accepted_zone_ids = Array[String](["Jenayah"])
+accepted_zone_ids = Array[String](["Jenayah1", "Jenayah2"])
 
 [node name="DropItemLaut2" parent="Content/WordBank" unique_id=2010263351 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -269,7 +269,7 @@ anchor_right = 0.9203125
 anchor_bottom = 0.7944444
 text = "Jenayah"
 font_size = 12
-accepted_zone_ids = Array[String](["Jenayah"])
+accepted_zone_ids = Array[String](["Jenayah1", "Jenayah2"])
 
 [node name="CheckButton" type="Button" parent="." unique_id=1505751255]
 visible = false

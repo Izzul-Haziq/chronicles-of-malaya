@@ -52,18 +52,22 @@ chapter_id = "chapter_1"
 
 [node name="ChapterCard2" parent="ScrollContainer/HBoxContainer" unique_id=1665892204 instance=ExtResource("1_16daw")]
 layout_mode = 2
+Chapter_name = ""
 is_unavailable = true
 
 [node name="ChapterCard3" parent="ScrollContainer/HBoxContainer" unique_id=917135861 instance=ExtResource("1_16daw")]
 layout_mode = 2
+Chapter_name = ""
 is_unavailable = true
 
 [node name="ChapterCard4" parent="ScrollContainer/HBoxContainer" unique_id=270685883 instance=ExtResource("1_16daw")]
 layout_mode = 2
+Chapter_name = ""
 is_unavailable = true
 
 [node name="ChapterCard5" parent="ScrollContainer/HBoxContainer" unique_id=1643429846 instance=ExtResource("1_16daw")]
 layout_mode = 2
+Chapter_name = ""
 is_unavailable = true
 
 [node name="BackButton" type="Button" parent="." unique_id=951536262]
@@ -91,7 +95,7 @@ anchor_bottom = 0.9722222
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 12
-text = "Progress online"
+text = "Laporan Kemajuan"
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="ProgressButton" unique_id=1840110938 instance=ExtResource("7_ihvvy")]

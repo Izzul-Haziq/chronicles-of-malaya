@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0s3c2g6cqkdt"
+path="res://.godot/imported/forest ambient.mp3-50a69e9dbb8e283fd8558aa4d95b5ae3.mp3str"
+
+[deps]
+
+source_file="res://src/Local/Audio/Music/forest ambient.mp3"
+dest_files=["res://.godot/imported/forest ambient.mp3-50a69e9dbb8e283fd8558aa4d95b5ae3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

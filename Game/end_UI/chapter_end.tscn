@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://oifedb20miga"]
 
 [ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="1_gb32j"]
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="2_xe5ve"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="3_iicr2"]
-[ext_resource type="Script" path="res://Game/end_UI/chapter_end.gd" id="4_end"]
+[ext_resource type="Script" uid="uid://bnxyiriigs7vl" path="res://Game/end_UI/chapter_end.gd" id="4_end"]
 
-[node name="Chapter_End" type="Control"]
+[node name="Chapter_End" type="Control" unique_id=11534639]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,95 +15,105 @@ grow_vertical = 2
 theme = ExtResource("1_gb32j")
 script = ExtResource("4_end")
 
-[node name="BlurBG" parent="." instance=ExtResource("2_xe5ve")]
+[node name="BlurBG" parent="." unique_id=542079015 instance=ExtResource("2_xe5ve")]
 layout_mode = 1
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1564072441]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -229.0
+offset_top = -134.0
+offset_right = 229.0
+offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=2025471232]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 14
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1838112739]
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="Heading" type="Label" parent="Panel/Margin/VBox"]
+[node name="Heading" type="Label" parent="Panel/Margin/VBox" unique_id=1697561397]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Chapter 1 complete!"
+text = "Bab 1 selesai!"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Stats" type="Label" parent="Panel/Margin/VBox"]
+[node name="Stats" type="Label" parent="Panel/Margin/VBox" unique_id=159450059]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 
-[node name="Divider" type="HSeparator" parent="Panel/Margin/VBox"]
+[node name="Divider" type="HSeparator" parent="Panel/Margin/VBox" unique_id=197608563]
 layout_mode = 2
 
-[node name="SummaryTitle" type="Label" parent="Panel/Margin/VBox"]
+[node name="SummaryTitle" type="Label" parent="Panel/Margin/VBox" unique_id=1884927055]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
+text = "Objectig yang anda selesaikan"
 horizontal_alignment = 1
-text = "Scenes you played"
 
-[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox" unique_id=1432445222]
 layout_mode = 2
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
 
-[node name="Summary" type="Label" parent="Panel/Margin/VBox/Scroll"]
+[node name="Summary" type="Label" parent="Panel/Margin/VBox/Scroll" unique_id=357259281]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
-autowrap_mode = 3
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="Panel/Margin/VBox"]
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox" unique_id=267337281]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/VBox"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=146997165]
 layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 15
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/VBox/VBoxContainer" unique_id=110386466]
+layout_mode = 2
+size_flags_vertical = 6
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ChapterSelectButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+[node name="ChapterSelectButton" type="Button" parent="Panel/Margin/VBox/VBoxContainer/Buttons" unique_id=166583311]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Chapter select"
+text = "Pilihan bab"
 
-[node name="SFX_button" parent="Panel/Margin/VBox/Buttons/ChapterSelectButton" instance=ExtResource("3_iicr2")]
+[node name="SFX_button" parent="Panel/Margin/VBox/VBoxContainer/Buttons/ChapterSelectButton" unique_id=1658964921 instance=ExtResource("3_iicr2")]
 
-[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox/VBoxContainer/Buttons" unique_id=1843729990]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Main menu"
+text = "Menu utama"
 
-[node name="SFX_button" parent="Panel/Margin/VBox/Buttons/MainMenuButton" instance=ExtResource("3_iicr2")]
+[node name="SFX_button" parent="Panel/Margin/VBox/VBoxContainer/Buttons/MainMenuButton" unique_id=1112088485 instance=ExtResource("3_iicr2")]
 
-[node name="ProgressButton" type="Button" parent="Panel/Margin/VBox"]
+[node name="ProgressButton" type="Button" parent="Panel/Margin/VBox/VBoxContainer" unique_id=755311215]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 6
 theme_override_font_sizes/font_size = 11
-text = "View progress online"
+text = "Lihat Laporan Kemajuan"
 
-[node name="SFX_button" parent="Panel/Margin/VBox/ProgressButton" instance=ExtResource("3_iicr2")]
+[node name="SFX_button" parent="Panel/Margin/VBox/VBoxContainer/ProgressButton" unique_id=251697137 instance=ExtResource("3_iicr2")]

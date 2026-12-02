@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://drj13wkav8x12" path="res://Scene/Dialogue ballon/balloon.gd" id="1_roptm"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_n8x2y"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_nnqel"]
+[ext_resource type="AudioStream" uid="uid://k6sv3t8yxjh5" path="res://src/Local/Audio/SFX/clickSFX.wav" id="4_n8x2y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -202,6 +203,16 @@ text = "Response example"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
+
+[node name="TalkSound" type="AudioStreamPlayer" parent="." unique_id=789963737]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="AdvanceSound" type="AudioStreamPlayer" parent="." unique_id=1680115958]
+unique_name_in_owner = true
+stream = ExtResource("4_n8x2y")
+volume_db = -10.0
+bus = &"SFX"
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

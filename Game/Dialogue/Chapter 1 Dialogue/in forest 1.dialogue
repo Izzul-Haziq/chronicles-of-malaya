@@ -37,7 +37,7 @@ Aiman: Betul ni!? Terima kasih, Nilam.
 Nilam: Sama-sama! Mari, ikut aku. 
 Nilam: Kita akan masuk melalui perigi ni untuk pergi ke zaman Kesultanan Melayu Melaka.
 
-
+$> SFXMelaka.play()
 $> SceneTransition.shining(2.0)
 $> Chapter1Scene.transport_to_melaka()
 #$> SceneTransition.fade_in()

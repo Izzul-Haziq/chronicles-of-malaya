@@ -26,13 +26,13 @@ func open(chapter_title: String, completed: bool) -> String:
 	title_label.text = chapter_title
 
 	if completed:
-		text_label.text = "You already finished this chapter.\nStart it again from the beginning?"
+		text_label.text = "Anda sudah menyelesaikan bab ini.\nMulakannya semula dari awal?"
 		continue_button.visible = false
-		restart_button.text = "Start over"
+		restart_button.text = "Mulakan semula"
 	else:
-		text_label.text = "You have a save in this chapter.\nContinue where you left off, or start from the beginning?"
+		text_label.text = "Anda mempunyai satu simpanan dalam bab ini.\nSambung dari tempat terakhir anda berhenti, atau mula dari awal?"
 		continue_button.visible = true
-		restart_button.text = "Start over"
+		restart_button.text = "Mulakan semula"
 
 	show()
 	return await chosen

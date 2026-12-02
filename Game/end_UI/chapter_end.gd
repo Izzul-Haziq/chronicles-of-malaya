@@ -43,7 +43,7 @@ func refresh() -> void:
 	var total: int = chapter.beats.size()
 	var done: int = chapter.done_count()
 	summary.text = "\n".join(met)
-	stats.text = "%d / %d scenes · %d%%" % [done, total, chapter.percent()]
+	stats.text = "%d / %d Objectif · %d%%" % [done, total, chapter.percent()]
 
 	# Two frames: the buttons only report their styled minimum size after layout.
 	await get_tree().process_frame

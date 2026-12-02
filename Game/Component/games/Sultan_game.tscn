@@ -55,7 +55,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ama7f")
 script = ExtResource("2_md6gf")
-wrong_behavior = 1
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=436798734]
 layout_mode = 1
@@ -187,7 +186,7 @@ accepted_zone_ids = Array[String](["bendahara"])
 
 [node name="DropItem4" parent="Content/WordBank" unique_id=755007606 instance=ExtResource("5_k7adr")]
 layout_mode = 1
-anchor_top = 0.020833334
+anchor_top = -0.020833334
 anchor_right = 0.0
 anchor_bottom = -0.020833334
 offset_left = 499.0

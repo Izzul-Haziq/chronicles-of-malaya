@@ -82,6 +82,8 @@ func _ready() -> void:
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
 
+	dialogue_label.spoke.connect(_on_dialogue_label_spoke)
+	
 	if auto_start:
 		if not is_instance_valid(dialogue_resource):
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
@@ -132,6 +134,12 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
+	
+	match dialogue_line.character:
+		"Aiman":
+			talk_sound.stream = preload("res://src/Local/Audio/SFX/bleep022.wav")
+		_:
+			talk_sound.stream = preload("res://src/Local/Audio/SFX/bleep025.wav")
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -169,10 +177,21 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	advance_sound.play()
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
 #region Signals
+
+func _on_dialogue_label_spoke(letter: String, letter_index: int, _speed: float) -> void:
+	# Skip spaces and punctuation, like RPG Maker
+	if letter in [" ", ".", ",", "!", "?", "\n", "-"]:
+		return
+	# Play every 2nd letter so it doesn't sound machine-gunned
+	if letter_index % 2 != 0:
+		return
+	talk_sound.pitch_scale = randf_range(0.95, 1.1)
+	talk_sound.play()
 
 
 func _on_mutation_cooldown_timeout() -> void:
@@ -215,3 +234,6 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 
 
 #endregion
+
+@onready var talk_sound: AudioStreamPlayer = %TalkSound
+@onready var advance_sound: AudioStreamPlayer = %AdvanceSound

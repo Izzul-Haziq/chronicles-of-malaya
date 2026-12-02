@@ -80,7 +80,7 @@ func update() -> void:
 	var info := _progress()
 	var unlocked := _unlocked()
 
-	normal.visible = unlocked
+	#normal.visible = unlocked
 	unavailable.visible = not unlocked
 
 	if progress:
@@ -108,7 +108,7 @@ func _progress_text(info: Dictionary) -> String:
 	if total == 0:
 		return ""
 	if bool(info.get("complete", false)):
-		return "Completed"
+		return "Selesai"
 	if not bool(info.get("started", false)):
-		return "Not started"
-	return "Scene %d / %d · %d%%" % [int(info.get("done", 0)) + 1, total, int(info.get("percent", 0))]
+		return "Belum bermula"
+	return "Objektif %d / %d · %d%%" % [int(info.get("done", 0)) + 1, total, int(info.get("percent", 0))]
