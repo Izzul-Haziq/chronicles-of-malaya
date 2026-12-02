@@ -63,7 +63,7 @@ layout_mode = 2
 [node name="SummaryTitle" type="Label" parent="Panel/Margin/VBox" unique_id=1884927055]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "Objectig yang anda selesaikan"
+text = "Objectif yang anda selesaikan"
 horizontal_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox" unique_id=1432445222]

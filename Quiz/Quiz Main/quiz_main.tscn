@@ -269,7 +269,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-placeholder_text = "Kod"
+placeholder_text = "Kod 7 aksara "
 alignment = 1
 max_length = 7
 
