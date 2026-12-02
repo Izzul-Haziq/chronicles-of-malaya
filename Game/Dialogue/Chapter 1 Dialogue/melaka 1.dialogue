@@ -62,6 +62,15 @@ $> Aiman.input_enabled = true
 $> waypoint.set_target(LaksamanaArea)
 => END
 
+~ SkipMap
+#$> waypoint.set_target()
+$> Aiman.input_enabled = false
+$> SceneTransition.fade_out()
+$> Aiman.global_position = SkipNodePoint.global_position
+$> SceneTransition.fade_in()
+$> Aiman.input_enabled = true
+=> END
+
 ~ Laksamana
 $> waypoint.set_target()
 $> Aiman.input_enabled = false

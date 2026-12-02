@@ -26,7 +26,7 @@ func _ready() -> void:
 func button_update():
 	# FirebaseManager.TeacherID is the parsed array; the raw UserData field can be
 	# null, which cannot be tested with is_empty().
-	join_button.text = "Join Class"
+	join_button.text = "Sertai Kelas"
 	quizzes_button.disabled = FirebaseManager.TeacherID.is_empty()
 
 

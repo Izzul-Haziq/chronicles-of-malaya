@@ -55,7 +55,7 @@ theme_override_constants/separation = 20
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Resume"
+text = "Teruskan"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=2081772962 instance=ExtResource("2_ekdhu")]
 
@@ -63,7 +63,7 @@ text = "Resume"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Settings"
+text = "Tetapan"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=108635913 instance=ExtResource("2_ekdhu")]
 
@@ -71,8 +71,8 @@ text = "Settings"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Back to 
-Main Menu"
+text = "Kembali ke
+Main menu"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=1642164685 instance=ExtResource("2_ekdhu")]
 

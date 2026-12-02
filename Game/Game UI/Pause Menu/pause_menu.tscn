@@ -55,21 +55,21 @@ theme_override_constants/separation = 20
 [node name="ResumeButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=423257073]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Resume"
+text = "Teruskan"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/ResumeButton" unique_id=2081772962 instance=ExtResource("3_7w28h")]
 
 [node name="SettingsButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=2119404543]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Settings"
+text = "Tetapan"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/SettingsButton" unique_id=728228315 instance=ExtResource("3_7w28h")]
 
 [node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=1403124209]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Back to 
+text = "Kembali ke
 Main Menu"
 
 [node name="SFX_button" parent="Panel/MarginContainer/VBoxContainer/MainMenuButton" unique_id=208829548 instance=ExtResource("3_7w28h")]

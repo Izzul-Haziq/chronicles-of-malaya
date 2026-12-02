@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Chronicles of Malaya"
-config/version="0.0.9"
+config/version="0.0.10"
 run/main_scene="uid://c6843jtrq610l"
 config/auto_accept_quit=false
 config/quit_on_go_back=false

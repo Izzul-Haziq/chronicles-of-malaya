@@ -23,6 +23,7 @@ offset_bottom = 40.0
 mouse_filter = 1
 script = ExtResource("1_1fdlf")
 Quiz_name = "Title"
+manual_setup = null
 
 [node name="Panel" type="Panel" parent="." unique_id=1147131464]
 layout_mode = 1

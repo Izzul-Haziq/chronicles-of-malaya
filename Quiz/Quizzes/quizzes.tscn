@@ -112,7 +112,7 @@ theme_override_constants/separation = 15
 [node name="TitleLabel" type="Label" parent="MarginContainer/Vbox" unique_id=1577196131]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Quizzes"
+text = "Kuiz Cikgu"
 horizontal_alignment = 1
 
 [node name="ClassTitle" type="Label" parent="MarginContainer/Vbox" unique_id=43348272]
@@ -120,7 +120,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "Choose a class"
+text = "Pilih kelas"
 horizontal_alignment = 1
 
 [node name="ClassContainer" type="VBoxContainer" parent="MarginContainer/Vbox" unique_id=1193586986]

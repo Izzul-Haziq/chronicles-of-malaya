@@ -76,6 +76,7 @@ unique_name_in_owner = true
 [node name="event_point" type="AnimatedSprite2D" parent="Goal" unique_id=1834023149]
 unique_name_in_owner = true
 position = Vector2(0, -25)
+scale = Vector2(2.375, 2.25)
 sprite_frames = SubResource("SpriteFrames_x3qhv")
 autoplay = "default"
 

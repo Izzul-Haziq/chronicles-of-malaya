@@ -50,7 +50,7 @@ func refresh() -> void:
 	# null, which cannot be assigned to an Array-typed variable.
 	var ids: Array = FirebaseManager.TeacherID
 	if ids.is_empty():
-		_note("You have not joined a class yet.")
+		_note("Anda belum menyertai kelas.")
 		return
 
 	if ids.size() == 1:
@@ -104,7 +104,7 @@ func load_quiz_card(teacher_id: String, gen: int = -1) -> void:
 		# Text and a Back target, so the prompt is not a dead end when offline.
 		RetryScreen.show_retry(
 			load_quiz_card.bind(teacher_id),
-			"Could not load this class's quizzes.",
+			"Tidak dapat memuatkan kuiz kelas ini.",
 			_on_back_button_pressed
 		)
 		return
@@ -115,7 +115,7 @@ func load_quiz_card(teacher_id: String, gen: int = -1) -> void:
 			shown += 1
 
 	if shown == 0:
-		_note("This class has no published quizzes yet.")
+		_note("Kelas ini belum mempunyai kuiz yang diterbitkan.")
 	print("Quiz cards: %d shown of %d" % [shown, quizzes.size()])
 
 

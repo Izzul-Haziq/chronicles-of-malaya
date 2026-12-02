@@ -195,7 +195,7 @@ func get_chapter_title() -> String:
 	if chapter == null:
 		return ""
 	var index: int = chapters.find(chapter) + 1
-	return "Chapter %d: %s" % [index, chapter.title]
+	return "Bab %d: %s" % [index, chapter.title]
 
 
 func get_beat_title() -> String:

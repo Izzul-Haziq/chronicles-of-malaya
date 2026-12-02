@@ -197,7 +197,7 @@ anchor_right = 0.8296875
 anchor_bottom = 0.6861111
 text = "Percukaian"
 font_size = 12
-accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3"])
 
 [node name="DropItemLaut5" parent="Content/WordBank" unique_id=189836275 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -217,7 +217,7 @@ anchor_right = 0.984375
 anchor_bottom = 0.6861111
 text = "Perlayaran"
 font_size = 11
-accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3"])
 
 [node name="DropItemLaut3" parent="Content/WordBank" unique_id=1998607374 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -228,7 +228,7 @@ anchor_bottom = 0.4555556
 text = "Peranan
 Nakhoda"
 font_size = 10
-accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3", "Laut4"])
+accepted_zone_ids = Array[String](["Laut1", "Laut2", "Laut3"])
 
 [node name="DropItemKanun1" parent="Content/WordBank" unique_id=1879290028 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -238,7 +238,7 @@ anchor_right = 0.9859375
 anchor_bottom = 0.57500005
 text = "Kekeluargaan"
 font_size = 9
-accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3"])
 
 [node name="DropItemKanun2" parent="Content/WordBank" unique_id=2036580719 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -248,7 +248,7 @@ anchor_right = 0.9859375
 anchor_bottom = 0.45555556
 text = "Ekonomi"
 font_size = 9
-accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3"])
 
 [node name="DropItemKanun3" parent="Content/WordBank" unique_id=513259921 instance=ExtResource("5_lfvn2")]
 layout_mode = 1
@@ -259,7 +259,7 @@ anchor_bottom = 0.32777783
 text = "Peranan 
 Sultan dan Pembesar"
 font_size = 8
-accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3", "kanun4"])
+accepted_zone_ids = Array[String](["kanun1", "kanun2", "kanun3"])
 
 [node name="DropItemKanun4" parent="Content/WordBank" unique_id=234398665 instance=ExtResource("5_lfvn2")]
 layout_mode = 1

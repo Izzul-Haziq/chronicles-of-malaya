@@ -47,22 +47,22 @@ func _show_version_block_ui() -> void:
 			sig.disconnect(c.callable)
 
 	if s.get("maintenance", false):
-		vb_title.text = "Under Maintenance"
-		vb_message.text = str(s.get("message", "We'll be back shortly."))
-		vb_update_btn.text = "Retry"
+		vb_title.text = "Sedang diselenggara"
+		vb_message.text = str(s.get("message", "Kami akan kembali sebentar lagi."))
+		vb_update_btn.text = "Cuba semula"
 		vb_update_btn.visible = true
 		vb_update_btn.pressed.connect(_on_version_retry)
 		vb_continue_btn.visible = false
 
 	else:
 		var forced: bool = s.get("forced", false)
-		vb_title.text = "Update Required" if forced else "Update Available"
-		vb_message.text = "Version %s is available.\n\n%s" % [
+		vb_title.text = "Kemaskini diperlukan" if forced else "Kemas kini tersedia"
+		vb_message.text = "Version %s tersedia.\n\n%s" % [
 			str(s.get("latest", "")),
 			str(s.get("changelog", ""))
 		]
-		vb_update_btn.text = "Update Now"
-		vb_continue_btn.text = "Continue"
+		vb_update_btn.text = "Kemas kini sekarang"
+		vb_continue_btn.text = "Teruskan"
 		vb_update_btn.visible = true
 		vb_update_btn.pressed.connect(_on_version_update)
 		vb_continue_btn.visible = not forced

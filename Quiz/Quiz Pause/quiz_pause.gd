@@ -6,7 +6,7 @@ extends Control
 
 func _ready() -> void:
 	hide()
-	main_menu_button.pressed.connect(ConfirmScreen.show_confirm.bind(main_menu, "Are you sure you want to quit?"))
+	main_menu_button.pressed.connect(ConfirmScreen.show_confirm.bind(main_menu, "Adakah anda pasti anda mahu keluar?"))
 	settings_button.pressed.connect(settings.show)
 	resume_button.pressed.connect(resume)
 

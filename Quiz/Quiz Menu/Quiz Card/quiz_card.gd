@@ -75,7 +75,7 @@ func update() -> void:
 		
 	if not Engine.is_editor_hint() and !lock.visible:
 		if FirebaseManager.uid == Quiz_Dict.get("teacherId"):
-			progress_label.text = "Last updated: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
+			progress_label.text = "Dikemas kini terakhir: %s" %[FirebaseManager.format_time_short(Quiz_Dict, "updated_at")]
 
 
 ## Reads the attempt count and hands it to _apply_attempt_state().

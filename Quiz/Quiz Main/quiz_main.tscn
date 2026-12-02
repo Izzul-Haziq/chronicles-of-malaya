@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nlalrrslqkoy" path="res://Scene/Blur BG/blur_bg.tscn" id="3_xx3va"]
 [ext_resource type="PackedScene" uid="uid://dvgaesxfmvepq" path="res://Component/SFX Button/sfx_button.tscn" id="4_ja0rb"]
 [ext_resource type="Script" uid="uid://coe4do1vjk8cb" path="res://Quiz/Quiz Main/class_join.gd" id="5_xx3va"]
+[ext_resource type="Theme" uid="uid://cvjhv8xkv866f" path="res://src/Local/Theme/MainMenuTheme.tres" id="6_hh26m"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hw5v"]
 
@@ -154,7 +155,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 76)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Quizzes"
+text = "Kuiz Cikgu"
 
 [node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/QuizzesButton" unique_id=1646585986 instance=ExtResource("4_ja0rb")]
 
@@ -203,7 +204,7 @@ offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 16
-text = "Join Class"
+text = "Sertai Kelas"
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="JoinButton" unique_id=1219184436 instance=ExtResource("4_ja0rb")]
@@ -242,6 +243,7 @@ offset_right = 160.0
 offset_bottom = 89.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_hh26m")
 script = ExtResource("5_xx3va")
 
 [node name="MarginContainer" type="MarginContainer" parent="ClassJoin Popup/ClassJoin" unique_id=1762893990]
@@ -258,7 +260,7 @@ theme_override_constants/separation = 20
 [node name="JoinClassLabel" type="Label" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer" unique_id=1925649074]
 layout_mode = 2
 size_flags_vertical = 0
-text = "Enter Teacher code"
+text = "Maskkan Kod Cikgu"
 horizontal_alignment = 1
 
 [node name="JoinCodeEdit" type="LineEdit" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer" unique_id=787019277]
@@ -267,7 +269,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-placeholder_text = "Enter Code"
+placeholder_text = "Kod"
 alignment = 1
 max_length = 7
 
@@ -277,7 +279,7 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
-text = "Join class"
+text = "Sertai"
 
 [node name="SFX_button" parent="ClassJoin Popup/ClassJoin/MarginContainer/VBoxContainer/JoinClassButton" unique_id=1346636581 instance=ExtResource("4_ja0rb")]
 
