@@ -51,7 +51,7 @@ func _ready() -> void:
 	# the web review would open an empty page.
 	if str(result_dict.get("resultId", "")) == "":
 		review_button.disabled = true
-		review_button.text = "Not saved — no online review"
+		review_button.text = "Tidak disimpan, tiada ulasan dalam talian"
 
 	score = float(result_dict.get("score", 0.0))
 	total = float(result_dict.get("total", 0.0))
@@ -59,13 +59,13 @@ func _ready() -> void:
 	var percents := GradeUtil.percentile(score, total)
 
 	if percents < 0.0:
-		total_label.text = "Score: %s" % GradeUtil.number_text(score)
+		total_label.text = "Skor: %s" % GradeUtil.number_text(score)
 		rating_label.text = GradeUtil.label_for(-1.0)
 		score_value.text = GradeUtil.number_text(score)
 		_hide_review_sections()
 	else:
 		update_bar(percents, 0.8)
-		total_label.text = "Score: %s / %s" % [GradeUtil.number_text(score), GradeUtil.number_text(total)]
+		total_label.text = "Skor: %s / %s" % [GradeUtil.number_text(score), GradeUtil.number_text(total)]
 		rating_label.text = get_quiz_rating(percents)
 		rating_label.add_theme_color_override("font_color", _grade_colour(rating_label.text))
 		score_value.text = "%d%%" % int(round(percents))
@@ -85,8 +85,8 @@ func _build_breakdown() -> void:
 		_hide_review_sections()
 		# Results recorded before get_answers() existed have no snapshot, so there
 		# is nothing to show. Say so instead of leaving an empty area.
-		note_label.text = ("Detailed review is not available for this attempt — it was "
-			+ "recorded before the quiz stored a snapshot of its questions.")
+		note_label.text = ("Ulasan terperinci tidak tersedia untuk percubaan ini, "
+			+ "ia dirakam sebelum kuiz menyimpan snapshot soalan-soalannya.")
 		note_label.show()
 		return
 
@@ -133,11 +133,11 @@ func _hide_review_sections() -> void:
 
 func _grade_colour(grade: String) -> Color:
 	match grade:
-		"Excellent":
+		"Cemerlang":
 			return GOOD
-		"Good":
+		"Baik":
 			return GOOD
-		"Passed":
+		"Lulus":
 			return AMBER
 		_:
 			return BAD

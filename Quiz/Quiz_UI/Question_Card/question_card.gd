@@ -36,7 +36,7 @@ func setup(question_dict : Dictionary):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	qnumber.text = "Question %d" % question_number
+	qnumber.text = "Soalan %d" % question_number
 	if image_url: get_image()
 	question_text.text = question
 	

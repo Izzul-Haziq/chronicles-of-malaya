@@ -35,7 +35,7 @@ func setup(result: Dictionary, fallback_number: int) -> void:
 	var attempt_no := int(result.get("attempt", 0))
 	if attempt_no <= 0:
 		attempt_no = fallback_number
-	attempt_label.text = "Attempt %d" % attempt_no
+	attempt_label.text = "Cubaan %d" % attempt_no
 
 	if GradeUtil.has_percent(percent):
 		var grade := GradeUtil.label_for(percent)
@@ -56,7 +56,7 @@ func setup(result: Dictionary, fallback_number: int) -> void:
 	# partials, so this reads "to review", not "wrong".
 	var to_review: Array = result.get("wrongAnswer", [])
 	if to_review.size() > 0:
-		parts.append("%d to review" % to_review.size())
+		parts.append("%d untuk diulas" % to_review.size())
 	parts.append(FirebaseManager.format_time_short(result, "submitted_at"))
 	details_label.text = " · ".join(parts)
 
@@ -71,11 +71,11 @@ func _on_review_pressed() -> void:
 
 func _grade_colour(grade: String) -> Color:
 	match grade:
-		"Excellent":
+		"Cemerlang":
 			return EXCELLENT_GREEN
-		"Good":
+		"Baik":
 			return GOOD_GREEN
-		"Passed":
+		"Lulus":
 			return GOLD
 		_:
 			return FAILED_RED

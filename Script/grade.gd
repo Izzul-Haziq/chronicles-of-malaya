@@ -29,12 +29,12 @@ static func label_for(percent: float) -> String:
 	if percent < 0.0:
 		return "—"
 	if percent < 50.0:
-		return "Failed"
+		return "Baik"
 	if percent < 65.0:
-		return "Passed"
+		return "Lulus"
 	if percent < 85.0:
-		return "Good"
-	return "Excellent"
+		return "Baik"
+	return "Cemerlang"
 
 
 ## True when a percentage should be shown at all.

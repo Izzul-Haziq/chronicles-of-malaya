@@ -104,6 +104,6 @@ theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-text = "Review"
+text = "Ulasan"
 
 [node name="SFX_button" parent="Box/ReviewButton" unique_id=2081772962 instance=ExtResource("2_8f385")]

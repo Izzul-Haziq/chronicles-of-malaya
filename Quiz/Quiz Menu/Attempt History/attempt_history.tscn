@@ -150,7 +150,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.905, 0.694, 0.322, 1)
 theme_override_font_sizes/font_size = 20
-text = "Attempts"
+text = "Cubaan"
 autowrap_mode = 2
 
 [node name="CloseButton" type="Button" parent="Sheet/Pad/VBox/Header" unique_id=784291676]
@@ -164,7 +164,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_close")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_close")
 theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
-text = "Close"
+text = "Tutup"
 
 [node name="SFX_button" parent="Sheet/Pad/VBox/Header/CloseButton" unique_id=2081772962 instance=ExtResource("2_tvnrh")]
 
@@ -173,7 +173,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 12
-text = "Newest first"
+text = "Yang terbaru dahulu"
 
 [node name="Scroll" type="ScrollContainer" parent="Sheet/Pad/VBox" unique_id=1452438960]
 unique_name_in_owner = true
@@ -196,7 +196,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 14
-text = "You have not attempted this quiz yet."
+text = "Anda belum mencuba kuiz ini lagi."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2

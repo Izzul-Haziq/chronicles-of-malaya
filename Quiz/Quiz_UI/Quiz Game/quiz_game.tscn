@@ -1566,17 +1566,17 @@ unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3703125
-anchor_top = 0.9361111
+anchor_top = 0.92777777
 anchor_right = 0.6265625
 anchor_bottom = 0.98888886
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 theme_override_styles/normal = SubResource("StyleBoxFlat_flgqo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jcohf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ncn0f")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_o6f4q")
-text = "Submit"
+text = "Hantar"
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX_button" parent="SubmitButton" unique_id=470008534 instance=ExtResource("6_ncn0f")]

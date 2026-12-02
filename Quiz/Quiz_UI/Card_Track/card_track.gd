@@ -114,9 +114,9 @@ func _update_buttons() -> void:
 func update_page_number():
 	var count := track.get_child_count()
 	if count == 0:
-		index_label.text = "No questions"
+		index_label.text = ""
 	else:
-		index_label.text = "Question %d of %d" % [index + 1, count]
+		index_label.text = "Soalan  %d daripada %d" % [index + 1, count]
 
 func clear_cards() -> void:
 	if _tween:

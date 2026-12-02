@@ -41,12 +41,11 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Scroll" type="ScrollContainer" parent="PanelContainer"]
+[node name="Scroll" type="ScrollContainer" parent="PanelContainer" unique_id=1385508751]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer/Scroll" unique_id=1929676512]
-mouse_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 12
@@ -55,19 +54,22 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer" unique_id=1434440907]
-mouse_filter = 1
 layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1333739967]
-mouse_filter = 1
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/font_size = 22
-text = "Result"
+text = "Keputusan"
 horizontal_alignment = 1
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1246791176]
-mouse_filter = 1
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1809134012]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1246791176]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(76, 76)
 layout_mode = 2
@@ -80,141 +82,141 @@ texture_over = ExtResource("3_pkum2")
 texture_progress = ExtResource("4_7ypix")
 tint_under = Color(1, 1, 1, 0.2901961)
 
-[node name="TotalLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1841672472]
-mouse_filter = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/HBoxContainer" unique_id=15633420]
+layout_mode = 2
+alignment = 1
+
+[node name="TotalLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1841672472]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/font_size = 18
-text = "Score: -/-"
+text = "Skor: -/-"
 horizontal_alignment = 1
 
-[node name="RatingLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=461093164]
-mouse_filter = 1
+[node name="RatingLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=461093164]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/font_size = 16
 text = "Passed"
 horizontal_alignment = 1
 
-[node name="StatsRow" type="HBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
-mouse_filter = 1
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=666336665]
+layout_mode = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1145931982]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="ScoreTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
-mouse_filter = 1
+[node name="ScoreTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow" unique_id=1072576655]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
 
-[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile"]
-mouse_filter = 1
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile" unique_id=374737040]
 layout_mode = 2
 
-[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox"]
-mouse_filter = 1
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox" unique_id=556602903]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 10
-text = "Score"
+text = "Skor"
 horizontal_alignment = 1
 
-[node name="ScoreValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox"]
-mouse_filter = 1
+[node name="ScoreValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/ScoreTile/VBox" unique_id=1875064427]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/font_size = 16
 text = "-/-"
 horizontal_alignment = 1
 
-[node name="CorrectTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
-mouse_filter = 1
+[node name="CorrectTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow" unique_id=1270252942]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
 
-[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile"]
-mouse_filter = 1
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile" unique_id=1326631581]
 layout_mode = 2
 
-[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox"]
-mouse_filter = 1
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox" unique_id=340982641]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 10
-text = "Correct"
+text = "Betul"
 horizontal_alignment = 1
 
-[node name="CorrectValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox"]
-mouse_filter = 1
+[node name="CorrectValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/CorrectTile/VBox" unique_id=608749495]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.478, 0.89, 0.663, 1)
 theme_override_font_sizes/font_size = 16
 text = "-"
 horizontal_alignment = 1
 
-[node name="MissedTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow"]
-mouse_filter = 1
+[node name="MissedTile" type="PanelContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow" unique_id=1832121657]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_tile")
 
-[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile"]
-mouse_filter = 1
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile" unique_id=1779455587]
 layout_mode = 2
 
-[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox"]
-mouse_filter = 1
+[node name="Caption" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox" unique_id=415191171]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 10
-text = "To review"
+text = "Untuk disemak"
 horizontal_alignment = 1
 
-[node name="MissedValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox"]
-mouse_filter = 1
+[node name="MissedValue" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/StatsRow/MissedTile/VBox" unique_id=19932538]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(1, 0.616, 0.584, 1)
 theme_override_font_sizes/font_size = 16
 text = "-"
 horizontal_alignment = 1
 
-[node name="DotsRow" type="HFlowContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
-mouse_filter = 1
+[node name="DotsRow" type="HFlowContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1336597718]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 alignment = 1
 
-[node name="MissedSection" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
-mouse_filter = 1
+[node name="MissedSection" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=838278545]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="MissedTitle" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection"]
-mouse_filter = 1
+[node name="MissedTitle" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection" unique_id=777066699]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.905, 0.694, 0.322, 1)
 theme_override_font_sizes/font_size = 14
-text = "Missed questions"
+text = "Soalan yang salah"
 
-[node name="MissedList" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection"]
-mouse_filter = 1
+[node name="MissedList" type="VBoxContainer" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/MissedSection" unique_id=1568051799]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="NoteLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
+[node name="NoteLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1117793461]
 unique_name_in_owner = true
 visible = false
-mouse_filter = 1
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 12
 text = "Detailed review is not available for this attempt."
@@ -222,44 +224,41 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="PlayerLabel" type="Label" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=1431057026]
-mouse_filter = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+mouse_filter = 1
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
 [node name="ReviewButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=746581254]
-mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Review Result"
+mouse_filter = 1
+text = "Ulasan Keputusan"
 
 [node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReviewButton" unique_id=1332162307 instance=ExtResource("6_7ypix")]
-mouse_filter = 1
 
-[node name="ReportButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer"]
-mouse_filter = 1
+[node name="ReportButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=676038733]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 1
 text = "Report a problem"
 
-[node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReportButton" instance=ExtResource("6_7ypix")]
-mouse_filter = 1
+[node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReportButton" unique_id=997927329 instance=ExtResource("6_7ypix")]
 
 [node name="ReturnButton" type="Button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer" unique_id=600956522]
-mouse_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Return"
+mouse_filter = 1
+text = "Kembali"
 
 [node name="SFX_button" parent="PanelContainer/Scroll/MarginContainer/VBoxContainer/ReturnButton" unique_id=2081772962 instance=ExtResource("6_7ypix")]
-mouse_filter = 1
 
-[node name="ReportOverlay" type="Control" parent="."]
+[node name="ReportOverlay" type="Control" parent="." unique_id=291853709]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -268,57 +267,55 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Dimmer" type="ColorRect" parent="ReportOverlay"]
+[node name="Dimmer" type="ColorRect" parent="ReportOverlay" unique_id=1262464568]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0, 0, 0, 0.62)
 
-[node name="Center" type="CenterContainer" parent="ReportOverlay"]
+[node name="Center" type="CenterContainer" parent="ReportOverlay" unique_id=280420361]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
-[node name="Panel" type="PanelContainer" parent="ReportOverlay/Center"]
+[node name="Panel" type="PanelContainer" parent="ReportOverlay/Center" unique_id=2028937022]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="ReportOverlay/Center/Panel"]
+[node name="Margin" type="MarginContainer" parent="ReportOverlay/Center/Panel" unique_id=1434229786]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 14
 
-[node name="Body" type="VBoxContainer" parent="ReportOverlay/Center/Panel/Margin"]
+[node name="Body" type="VBoxContainer" parent="ReportOverlay/Center/Panel/Margin" unique_id=1522040540]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Title" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=1724253641]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Report a problem"
 
-[node name="Prompt" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Prompt" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=1195562774]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.706, 0.729, 0.788, 1)
 theme_override_font_sizes/font_size = 11
 text = "Send this attempt to the academic coordinator. One report per attempt."
 autowrap_mode = 2
 
-[node name="Reason" type="OptionButton" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Reason" type="OptionButton" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=944008026]
 unique_name_in_owner = true
 layout_mode = 2
+selected = 0
 item_count = 4
 popup/item_0/text = "This is not a history (Sejarah) quiz"
 popup/item_0/id = 0
@@ -328,15 +325,14 @@ popup/item_2/text = "A typo or an unclear question"
 popup/item_2/id = 2
 popup/item_3/text = "Something else"
 popup/item_3/id = 3
-selected = 0
 
-[node name="Note" type="LineEdit" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Note" type="LineEdit" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=546934597]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Which question? (optional)"
 max_length = 300
 
-[node name="Status" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Status" type="Label" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=1125181796]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -344,17 +340,17 @@ theme_override_colors/font_color = Color(1, 0.616, 0.584, 1)
 theme_override_font_sizes/font_size = 11
 autowrap_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="ReportOverlay/Center/Panel/Margin/Body"]
+[node name="Buttons" type="HBoxContainer" parent="ReportOverlay/Center/Panel/Margin/Body" unique_id=1433594829]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="CancelButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons"]
+[node name="CancelButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons" unique_id=2056158085]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Cancel"
 
-[node name="SendButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons"]
+[node name="SendButton" type="Button" parent="ReportOverlay/Center/Panel/Margin/Body/Buttons" unique_id=619405191]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Send"

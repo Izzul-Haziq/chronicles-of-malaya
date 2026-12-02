@@ -82,7 +82,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_hist")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_hist")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_hist")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_hist")
-text = "View previous attempts"
+text = "Lihat percubaan sebelum ini"
 flat = true
 alignment = 0
 
@@ -95,7 +95,7 @@ size_flags_horizontal = 10
 size_flags_vertical = 4
 mouse_filter = 1
 theme_override_font_sizes/font_size = 14
-text = "Enter"
+text = "Masuk"
 
 [node name="SFX_button" parent="Panel/MarginContainer/HBoxContainer/Enter" unique_id=1256007438 instance=ExtResource("4_h0y88")]
 

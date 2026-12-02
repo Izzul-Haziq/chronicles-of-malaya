@@ -24,6 +24,9 @@ func _ready() -> void:
 		return
 	
 	await get_quiz_dict()
+	
+	if Questions.size() == 1:
+		submit_button.show()
 
 func get_quiz_dict():
 	# Clear any previously loaded cards (handles retry case)
@@ -31,7 +34,7 @@ func get_quiz_dict():
 		if is_instance_valid(card):
 			card.queue_free()
 	questions_cards.clear()
-	card_track.clear_cards()          # see note below
+	card_track.clear_cards()
 
 	LoadingOverlay.is_loading(true)
 	Quiz = await QuizManager.load_quiz_with_retry(q_id)
@@ -40,7 +43,7 @@ func get_quiz_dict():
 		RetryScreen.show_retry(get_quiz_dict)
 		return
 
-	Questions = Quiz.get("questions", [])      # ← defensive (Bug 3)
+	Questions = Quiz.get("questions", [])
 	for q in Questions:
 		init_card(q)
 

@@ -128,26 +128,26 @@ func _apply_attempt_state(used: int, limit: int) -> void:
 	# disabled forever.
 	is_locked = false
 	enter.disabled = false
-	enter.text = "Enter"
+	enter.text = "Masuk"
 
 	if used == 0:
-		_plain_progress("Not attempted yet")
+		_plain_progress("Belum dicuba lagi")
 		return
 
 	if limit > 0 and used >= limit:
 		is_locked = true
 		enter.disabled = true
-		enter.text = "No attempts left"
-		_plain_progress("Attempts used: %d of %d" % [used, limit])
+		enter.text = "Tiada cubaan lagi"
+		_plain_progress("Cubaan yang digunakan: %d of %d" % [used, limit])
 		return
 
-	_plain_progress("Attempts: %d of %d" % [used, limit] if limit > 0 else "Attempts: %d" % used)
+	_plain_progress("Cubaan: %d of %d" % [used, limit] if limit > 0 else "Cubaan: %d" % used)
 	update()
 
 func _plain_progress(text: String) -> void:
 	progress_label.text = text
 	progress_label.add_theme_color_override("font_color", MUTED)
-	history.text = "View previous attempts"
+	history.text = "Lihat percubaan sebelum ini"
 	history.remove_theme_color_override("font_color")
 
 
