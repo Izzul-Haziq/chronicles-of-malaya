@@ -8,6 +8,8 @@ Players explore chapters, talk to NPCs, complete story objectives and answer his
 
 **Live dashboard:** https://chronicles-of-malaya.web.app/
 
+![Chronicles of Malaya key art](src/Local/Art/FYP_GAME_BACKGROUND.png)
+
 ## Features
 
 - **Story chapters** - Prologue and Chapter 1, driven by a Beat -> Objective story system (`data/story.tres`, 8 beats from the forest to the Istana and back)
