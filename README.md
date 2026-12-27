@@ -27,7 +27,7 @@ Players explore chapters, talk to NPCs, complete story objectives and answer his
 | Engine | Godot 4.7 (GL Compatibility), GDScript |
 | Backend | Firebase Authentication + Cloud Firestore via the [godot-firebase](addons/godot-firebase) addon |
 | Dialogue | [Dialogue Manager](addons/dialogue_manager) addon |
-| Targets | Android (`export_presets.cfg`, package `com.swe121.chronicalofmalaya`) and Windows Desktop |
+| Targets | Android |
 
 ## Repository layout
 
@@ -65,4 +65,4 @@ Exit code `0` means every suite passed. See `Tests/README.md` for what is covere
 - [godot-firebase](addons/godot-firebase) addon by GodotNutsOrg - MIT (see `addons/godot-firebase/LICENSE`)
 - [Dialogue Manager](addons/dialogue_manager) addon by Nathan Hoad - MIT (see `addons/dialogue_manager/LICENSE`)
 - Third-party art, music and fonts - see the terms/license files in their folders (e.g. `src/Pixel Crawler - Free Pack/Terms.txt`)
-- Built as part of a Software Engineering (SET) final project.
+- Built as part of a Software Engineering final year project.
